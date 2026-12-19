@@ -1,2 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://swayfocus.com/</loc></url><url><loc>https://swayfocus.com/privacy.html</loc></url><url><loc>https://swayfocus.com/support.html</loc></url><url><loc>https://swayfocus.com/terms.html</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://swayfocus.com/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swayfocus.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://swayfocus.com/en/"/>
+  </url>
+  <url>
+    <loc>https://swayfocus.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swayfocus.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://swayfocus.com/en/"/>
+  </url>
+  <url><loc>https://swayfocus.com/privacy.html</loc></url>
+  <url><loc>https://swayfocus.com/support.html</loc></url>
+  <url><loc>https://swayfocus.com/terms.html</loc></url>
+</urlset>

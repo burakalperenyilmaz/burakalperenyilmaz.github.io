@@ -1,366 +1,263 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sway Focus — Focus with less friction</title>
-  <meta name="description" content="Sway is an AI guided focus coach that helps you build realistic routines, reduce phone distraction, and start again without pressure." />
+  <title>Sway — Coach de foco com IA e bloqueio de apps</title>
+  <meta name="description" content="O Sway bloqueia os apps que distraem, inicia suas rotinas sozinho e testa o que aprende sobre você nos seus blocos de foco reais. Grátis na App Store." />
   <meta name="theme-color" content="#020403" />
   <meta name="robots" content="index, follow" />
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/app-icon.png" />
+  <meta name="apple-itunes-app" content="app-id=6758890250" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/app-icon.png" />
   <link rel="canonical" href="https://swayfocus.com/" />
-  
-  <!-- Premium Google Fonts -->
+  <link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/" />
+  <link rel="alternate" hreflang="en" href="https://swayfocus.com/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://swayfocus.com/en/" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="styles.css" />
-  
-  <!-- Open Graph -->
-  <meta property="og:title" content="Sway Focus — Focus with less friction" />
-  <meta property="og:description" content="AI guided routines for calmer screen time." />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <meta property="og:title" content="Sway — Coach de foco com IA e bloqueio de apps" />
+  <meta property="og:description" content="O coach de foco que aprende com você. Grátis para iPhone." />
   <meta property="og:image" content="https://swayfocus.com/assets/og-image.png" />
   <meta property="og:url" content="https://swayfocus.com/" />
   <meta property="og:type" content="website" />
-  
-  <!-- Twitter -->
+  <meta property="og:locale" content="pt_BR" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Sway Focus — Focus with less friction" />
-  <meta name="twitter:description" content="AI guided routines for calmer screen time." />
+  <meta name="twitter:title" content="Sway — Coach de foco com IA e bloqueio de apps" />
+  <meta name="twitter:description" content="O coach de foco que aprende com você. Grátis para iPhone." />
   <meta name="twitter:image" content="https://swayfocus.com/assets/og-image.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Sway: Screen Time & AI Focus", "operatingSystem": "iOS", "applicationCategory": "ProductivityApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://apps.apple.com/app/id6758890250", "description": "O Sway bloqueia os apps que distraem, inicia suas rotinas sozinho e testa o que aprende sobre você nos seus blocos de foco reais. Grátis na App Store.", "inLanguage": "pt-BR"}</script>
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
   <div class="site">
-    <!-- Navbar -->
-    <nav class="nav" aria-label="Primary navigation">
+    <nav class="nav" aria-label="Primary">
       <div class="container nav-inner">
-        <a href="/" class="logo" aria-label="Sway home">
-          <img src="assets/app-icon.png" alt="Sway app icon" />
+        <a href="/" class="logo" aria-label="Sway">
+          <img src="/assets/app-icon.png" alt="" width="42" height="42" />
           <span>SWA<b>Y</b></span>
         </a>
         <div class="nav-links">
-          <a href="#flow">Flow</a>
-          <a href="#screens">Screens</a>
-          <a href="#why">Why Sway</a>
-          <a href="#privacy">Privacy</a>
-          <a class="nav-pill" href="#early-access">Early access</a>
+          <a href="#rotinas">Rotinas</a>
+          <a href="#aprende">Como aprende</a>
+          <a href="#telas">Telas</a>
+          <a href="#privacidade">Privacidade</a>
+        </div>
+        <div class="nav-end">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <a href="/" data-lang="pt" aria-current="true" hreflang="pt-BR">PT</a>
+            <a href="/en/" data-lang="en" hreflang="en">EN</a>
+          </div>
+          <a class="nav-pill" href="https://apps.apple.com/app/id6758890250" rel="noopener">Baixar</a>
         </div>
       </div>
     </nav>
 
-    <main>
-      <!-- Hero Section -->
+    <div class="lang-hint" id="langHint" hidden>
+      <div class="container lang-hint-inner">
+        <span>Read this page in English?</span>
+        <a href="/en/" data-lang="en">English →</a>
+        <button type="button" id="langHintClose" aria-label="Fechar">×</button>
+      </div>
+    </div>
+
+    <main id="main">
       <header class="hero">
         <div class="orbit" aria-hidden="true"></div>
         <div class="container hero-grid">
           <div class="reveal">
-            <div class="eyebrow">
-              <span class="dot"></span>iPhone focus coach coming soon
-            </div>
-            <h1>Focus with <span class="glow-text">less friction.</span></h1>
-            <p class="hero-copy">
-              Sway is an AI focus coach that helps you build realistic routines, block distractions when needed, and start working without the pressure.
-            </p>
+            <div class="eyebrow"><span class="dot"></span>Disponível na App Store para iPhone</div>
+            <h1>O coach de foco que <span class="glow-text">aprende com você.</span></h1>
+            <p class="hero-copy">O Sway bloqueia os apps que te distraem, coloca suas rotinas para rodar sozinhas e testa o que aprende sobre você nos seus blocos de foco reais.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="#early-access">Join early access</a>
-              <a class="btn btn-secondary" href="#screens">See the product</a>
+              <a class="btn-store" href="https://apps.apple.com/app/id6758890250" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Baixar na</small>App Store</span></a>
+              <a class="btn btn-secondary" href="#aprende">Veja como funciona</a>
             </div>
-            <div class="note">Early product preview. Screens and features may change before App Store release.</div>
+            <div class="note">Grátis para baixar · Premium opcional · iPhone</div>
           </div>
-          <div class="hero-visual reveal" aria-label="Sway app screenshots">
-            <div class="visual-glow"></div>
-            <div class="side-phone side-left" aria-hidden="true">
-              <div class="phone-glare"></div>
-              <img src="assets/app-store-mockup-6-1290x2796.png" alt="Insights screenshot" />
-            </div>
-            <div class="phone">
-              <div class="phone-glare"></div>
-              <img src="assets/app-store-mockup-1-1290x2796 (1).png" alt="Sway home screen preview with focus coach and session cards" />
-            </div>
-            <div class="side-phone side-right" aria-hidden="true">
-              <div class="phone-glare"></div>
-              <img src="assets/app-store-mockup-7-1290x2796.png" alt="Routines screenshot" />
-            </div>
-            <div class="hero-badge">Real interface direction from the current Sway build</div>
+          <div class="hero-visual reveal">
+            <div class="visual-glow" aria-hidden="true"></div>
+            <div class="side-phone side-left"><img src="/assets/screen-analysis-pt.webp" width="892" height="1896" alt="Tela de Análise com as previsões do Sway: confirmada, errada e em aberto" loading="lazy" decoding="async" /></div>
+            <div class="phone"><img src="/assets/screen-home-pt.webp" width="892" height="1896" alt="Tela inicial do Sway com o próximo bloco e a escolha do coach" fetchpriority="high" decoding="async" /></div>
+            <div class="side-phone side-right"><img src="/assets/screen-letter-pt.webp" width="892" height="1896" alt="Carta semanal do Sway com blocos, foco e o que ele aprendeu" loading="lazy" decoding="async" /></div>
           </div>
         </div>
       </header>
 
-      <!-- Principles Strip -->
-      <div class="strip" aria-label="Sway product principles">
+      <div class="strip">
         <div class="container strip-inner">
-          <div class="strip-item">
-            <strong>AI coaching</strong>Practical suggestions, not long lectures.
-          </div>
-          <div class="strip-item">
-            <strong>Realistic sessions</strong>Small enough to start today.
-          </div>
-          <div class="strip-item">
-            <strong>Routine rhythm</strong>Morning, afternoon, evening flows.
-          </div>
-          <div class="strip-item">
-            <strong>Privacy minded</strong>Careful with sensitive focus context.
-          </div>
+          <div class="strip-item"><strong>Bloqueio de apps</strong>Os apps que você escolher, bloqueados na hora certa.</div>
+          <div class="strip-item"><strong>Rotinas automáticas</strong>Começam no horário, sem você abrir o app.</div>
+          <div class="strip-item"><strong>Previsões testadas</strong>O Sway diz quando acertou e quando errou.</div>
+          <div class="strip-item"><strong>Privacidade no aparelho</strong>Dados brutos de tempo de tela ficam no iPhone.</div>
         </div>
       </div>
 
-      <!-- Feature Section: Daily Rhythm -->
-      <section id="flow">
+      <section id="rotinas">
         <div class="container editorial reveal">
-          <div class="editorial-media">
-            <div class="editorial-phone">
-              <div class="phone-glare"></div>
-              <img src="assets/app-store-mockup-2-1290x2796 (1).png" alt="Sway routines screen with plan and routine cards" />
-            </div>
-          </div>
+          <div class="editorial-media"><div class="editorial-phone"><img src="/assets/screen-shield-pt.webp" width="892" height="1896" alt="Tela de bloqueio: Instagram está descansando durante a rotina Foco da manhã" loading="lazy" decoding="async" /></div></div>
           <div class="editorial-copy">
-            <div class="kicker">Daily rhythm</div>
-            <h2>Turn focus into a rhythm you can repeat.</h2>
-            <p class="section-copy">
-              Sway doesn't lock your phone; it creates a daily flow that survives real life. A morning focus block, an afternoon scroll break, an evening screen reset. Simple to start, flexible enough to keep.
-            </p>
+            <div class="kicker">Rotinas</div>
+            <h2>Rotinas que começam sozinhas.</h2>
+            <p class="section-copy">Crie uma rotina uma vez e o Sway cuida do resto. No horário, ela começa e os apps que você escolheu são bloqueados, sem depender de motivação nem de lembrar de abrir o app.</p>
             <div class="copy-list">
-              <div class="copy-line">Today’s plan shows what comes next without burying you in settings.</div>
-              <div class="copy-line">Routines give focus a place in the day instead of relying on motivation.</div>
-              <div class="copy-line">Coach suggestions help you adjust without rebuilding everything from zero.</div>
+              <div class="copy-line">Bloco de foco de manhã, pausa à tarde, desligamento à noite.</div>
+              <div class="copy-line">Se a rotina começou sozinha, ela conta. Não abrir o Sway não é falha.</div>
+              <div class="copy-line">O objetivo é simples: menos celular no automático, mais hábito de verdade.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Feature Section: AI Plan -->
-      <section>
+      <section id="aprende">
         <div class="container editorial reveal">
           <div class="editorial-copy order-first">
-            <div class="kicker">AI plan</div>
-            <h2>A plan you edit, not blindly follow.</h2>
-            <p class="section-copy">
-              Your AI coach suggests a focus plan based on your day. You stay in control—review the suggestion, edit your blocks, and let Sway handle the boundaries.
-            </p>
-            <div class="copy-list">
-              <div class="copy-line">Starting block, routines, and first session are visible at a glance.</div>
-              <div class="copy-line">Review the reasoning behind your plan before committing.</div>
-              <div class="copy-line">No exaggerated promises, no aggressive productivity pressure.</div>
+            <div class="kicker">Como aprende</div>
+            <h2>Previsões sobre você, testadas na vida real.</h2>
+            <p class="section-copy">O Sway observa seus blocos de foco e forma até 3 previsões sobre como você funciona. Depois testa cada uma nos blocos seguintes e diz com honestidade: confirmada ou “eu errei”.</p>
+            <div class="steps">
+              <div class="step"><span>01</span><div><strong>Observa</strong>Seus blocos reais, não um questionário longo.</div></div>
+              <div class="step"><span>02</span><div><strong>Prevê</strong>Até 3 previsões sobre o seu ritmo de foco.</div></div>
+              <div class="step"><span>03</span><div><strong>Testa</strong>Cada previsão é confirmada ou descartada pelos próximos blocos.</div></div>
             </div>
           </div>
-          <div class="editorial-media alt">
-            <div class="editorial-phone">
-              <div class="phone-glare"></div>
-              <img src="assets/app-store-mockup-3-1290x2796 (1).png" alt="Sway AI focus plan sheet preview" />
+          <div class="editorial-media"><div class="editorial-phone"><img src="/assets/screen-analysis-pt.webp" width="892" height="1896" alt="Tela de Análise com as previsões do Sway: confirmada, errada e em aberto" loading="lazy" decoding="async" /></div></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container editorial reveal">
+          <div class="editorial-media"><div class="editorial-phone"><img src="/assets/screen-experiment-pt.webp" width="892" height="1896" alt="Experimento de 3 dias sugerido pelo Sway e seu resultado" loading="lazy" decoding="async" /></div></div>
+          <div class="editorial-copy">
+            <div class="kicker">Experimentos</div>
+            <h2>Três dias para testar uma ideia.</h2>
+            <p class="section-copy">Quando um padrão aparece, o Sway sugere um experimento curto, como deixar o celular em outro cômodo. Depois mostra o antes e o durante, e você decide se vira regra.</p>
+            <div class="copy-list">
+              <div class="copy-line">Um comentário diário curto sobre os seus blocos.</div>
+              <div class="copy-line">Toda semana, uma carta com o que o Sway aprendeu sobre você.</div>
+              <div class="copy-line">O que funciona vira regra. O que não funciona fica para trás.</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Product Preview Gallery -->
-      <section id="screens">
+      <section id="telas">
         <div class="container reveal">
           <div class="section-head">
-            <div class="kicker">Product preview</div>
-            <h2>Five core moments. One calm focus system.</h2>
-            <p class="section-copy">
-              These screens are symbolic previews from the current build. The final App Store release may refine layout, copy, and features.
-            </p>
+            <div class="kicker">Telas</div>
+            <h2>Cinco momentos. Um sistema de foco calmo.</h2>
+            <p class="section-copy">Um olhar sobre o Sway no iPhone.</p>
           </div>
           <div class="gallery-wrap">
             <div class="screens">
               <article class="screen-tile">
-                <div class="phone-glare"></div>
-                <img src="assets/app-store-mockup-1-1290x2796 (1).png" alt="Sway home screen preview" />
-                <div class="screen-caption">
-                  <h3>Home</h3>
-                  <p>Coach pick, focus sessions, and mini player.</p>
-                </div>
+                <img src="/assets/screen-home-pt.webp" width="892" height="1896" alt="Tela inicial do Sway com o próximo bloco e a escolha do coach" loading="lazy" decoding="async" />
+                <div class="screen-caption"><h3>Início</h3><p>O próximo bloco e a escolha do coach.</p></div>
               </article>
               <article class="screen-tile">
-                <div class="phone-glare"></div>
-                <img src="assets/app-store-mockup-4-1290x2796.png" alt="Sway insights screen preview" />
-                <div class="screen-caption">
-                  <h3>Insights</h3>
-                  <p>Coach analysis without pressure.</p>
-                </div>
+                <img src="/assets/screen-analysis-pt.webp" width="892" height="1896" alt="Tela de Análise com as previsões do Sway: confirmada, errada e em aberto" loading="lazy" decoding="async" />
+                <div class="screen-caption"><h3>Previsões</h3><p>Confirmadas, erradas ou em aberto.</p></div>
               </article>
               <article class="screen-tile">
-                <div class="phone-glare"></div>
-                <img src="assets/app-store-mockup-2-1290x2796 (1).png" alt="Sway routines screen preview" />
-                <div class="screen-caption">
-                  <h3>Routines</h3>
-                  <p>A practical plan for the day.</p>
-                </div>
+                <img src="/assets/screen-experiment-pt.webp" width="892" height="1896" alt="Experimento de 3 dias sugerido pelo Sway e seu resultado" loading="lazy" decoding="async" />
+                <div class="screen-caption"><h3>Experimentos</h3><p>Três dias, antes e durante.</p></div>
               </article>
               <article class="screen-tile">
-                <div class="phone-glare"></div>
-                <img src="assets/app-store-mockup-3-1290x2796 (1).png" alt="Sway AI focus plan preview" />
-                <div class="screen-caption">
-                  <h3>AI plan</h3>
-                  <p>Clear plan, visible reasons, user control.</p>
-                </div>
+                <img src="/assets/screen-letter-pt.webp" width="892" height="1896" alt="Carta semanal do Sway com blocos, foco e o que ele aprendeu" loading="lazy" decoding="async" />
+                <div class="screen-caption"><h3>Carta semanal</h3><p>O que o Sway aprendeu na semana.</p></div>
               </article>
               <article class="screen-tile">
-                <div class="phone-glare"></div>
-                <img src="assets/app-store-mockup-5-1290x2796 (1).png" alt="Sway sleep mode screen preview" />
-                <div class="screen-caption">
-                  <h3>Sleep</h3>
-                  <p>Bedtime windows and softer distractions.</p>
-                </div>
+                <img src="/assets/screen-shield-pt.webp" width="892" height="1896" alt="Tela de bloqueio: Instagram está descansando durante a rotina Foco da manhã" loading="lazy" decoding="async" />
+                <div class="screen-caption"><h3>Bloqueio</h3><p>Apps descansam durante a rotina.</p></div>
               </article>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Statement / Why Sway -->
-      <section id="why">
+      <section>
         <div class="container statement reveal">
           <div class="statement-card">
-            <img src="assets/app-icon.png" alt="Sway Logo" />
-            <h3>The moment before you drift is where Sway works.</h3>
+            <img src="/assets/app-icon.png" alt="" width="84" height="84" loading="lazy" />
+            <h3>O momento antes de você se distrair é onde o Sway trabalha.</h3>
           </div>
           <div class="explain">
-            <article class="explain-row">
-              <span>01</span>
-              <h3>Less pressure</h3>
-              <p>Sway does not try to shame you into discipline. It helps you start again with a small, usable next step.</p>
-            </article>
-            <article class="explain-row">
-              <span>02</span>
-              <h3>Better timing</h3>
-              <p>Focus routines are easier when they match your real day. Sway turns intention into scheduled rhythm.</p>
-            </article>
-            <article class="explain-row">
-              <span>03</span>
-              <h3>Clear coaching</h3>
-              <p>AI suggestions stay short, calm, and actionable so the product feels like a coach, not a dashboard.</p>
-            </article>
+            <article class="explain-row"><span>01</span><h3>Menos pressão</h3><p>O Sway não tenta te envergonhar. Ajuda você a recomeçar com um próximo passo pequeno.</p></article>
+            <article class="explain-row"><span>02</span><h3>Aprende com você</h3><p>Cada bloco ensina algo. O Sway transforma isso em previsões e experimentos.</p></article>
+            <article class="explain-row"><span>03</span><h3>Honesto quando erra</h3><p>Quando uma previsão não se confirma, o Sway diz “eu errei” e ajusta.</p></article>
           </div>
         </div>
       </section>
 
-      <!-- Privacy -->
-      <section id="privacy">
+      <section id="privacidade">
         <div class="container reveal">
           <div class="privacy-panel">
             <div class="privacy-grid">
               <div>
-                <div class="kicker">Privacy</div>
-                <h2>Focus data deserves restraint.</h2>
-                <p class="section-copy">
-                  Sway is designed to minimize sensitive data sharing and avoid sending raw screen time details to AI. Coaching should rely on limited context and the goals you choose.
-                </p>
+                <div class="kicker">Privacidade</div>
+                <h2>Regras decidem. A IA só escreve.</h2>
+                <p class="section-copy">Os achados e veredictos do Sway são decididos por regras que rodam no seu iPhone. A IA só escolhe o que mostrar e escreve com clareza. Ela não inventa conclusões sobre você.</p>
               </div>
               <div class="privacy-list">
-                <div class="privacy-item">
-                  <strong>Minimum useful context</strong>AI guidance should use only what is needed to create helpful coaching.
-                </div>
-                <div class="privacy-item">
-                  <strong>User stays in control</strong>Sway can suggest adjustments, but routines and sessions remain user directed.
-                </div>
-                <div class="privacy-item">
-                  <strong>No guilt based design</strong>The product is built around recovery, not shame.
-                </div>
+                <div class="privacy-item"><strong>Tempo de tela fica no aparelho</strong>Os dados brutos do Tempo de Uso e os nomes dos apps não são enviados para a IA.</div>
+                <div class="privacy-item"><strong>Só o necessário</strong>A IA recebe dados agregados e os objetivos que você informa, com o seu consentimento.</div>
+                <div class="privacy-item"><strong>Você pode desligar</strong>O processamento de IA na nuvem pode ser desativado nos Ajustes.</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- FAQ -->
       <section id="faq">
         <div class="container faq reveal">
           <div class="section-head">
             <div class="kicker">FAQ</div>
-            <h2>Before launch.</h2>
-            <p class="section-copy">
-              Short answers for early users, testers, and App Store visitors.
-            </p>
+            <h2>Perguntas rápidas.</h2>
+            <p class="section-copy">Respostas curtas antes de você baixar.</p>
           </div>
           <div class="faq-list">
-            <details open>
-              <summary>Is Sway just another screen time blocker?</summary>
-              <p>No. Sway is positioned as a focus coach and routine system. Focus protections may support the experience, but the core idea is calmer behavior change.</p>
-            </details>
-            <details>
-              <summary>How does Sway use AI?</summary>
-              <p>Sway uses AI to create coaching suggestions, starter plans, routine adjustments, and simple explanations that help users take the next focus step.</p>
-            </details>
-            <details>
-              <summary>Does Sway send screen time data to AI?</summary>
-              <p>Sway is designed to avoid sending raw screen time details to AI. Coaching should use limited context and the goals or choices provided by the user.</p>
-            </details>
-            <details>
-              <summary>Who is Sway for?</summary>
-              <p>Sway is for students, makers, developers, remote workers, and anyone trying to rebuild focus routines without pressure.</p>
-            </details>
-            <details>
-              <summary>Is Sway available now?</summary>
-              <p>Sway is being prepared for release. Join early access to hear about TestFlight and App Store availability.</p>
-            </details>
+            <details open><summary>O Sway é só mais um bloqueador de apps?</summary><p>Não. O bloqueio é uma parte. O Sway é um coach de foco: rotinas que começam sozinhas, previsões sobre o seu ritmo, experimentos curtos e uma carta semanal.</p></details>
+            <details><summary>Como o Sway usa IA?</summary><p>Regras no seu iPhone decidem os achados e se uma previsão se confirmou ou não. A IA escolhe o que mostrar e escreve o comentário diário e a carta semanal.</p></details>
+            <details><summary>O Sway envia meus dados de tempo de tela para a IA?</summary><p>Não. Os dados brutos do Tempo de Uso e os nomes dos apps ficam no aparelho. A IA recebe apenas dados agregados e os objetivos que você informa, e o processamento na nuvem pode ser desativado nos Ajustes.</p></details>
+            <details><summary>E se eu não abrir o app?</summary><p>Suas rotinas começam no horário e os apps escolhidos são bloqueados mesmo assim. Uma rotina que começou sozinha conta.</p></details>
+            <details><summary>Quanto custa?</summary><p>O Sway é grátis para baixar. Leituras detalhadas, experimentos e a carta semanal fazem parte do Premium, uma assinatura opcional.</p></details>
+            <details><summary>Em quais idiomas?</summary><p>Português, inglês, espanhol, francês, alemão, japonês, chinês simplificado e turco.</p></details>
           </div>
         </div>
       </section>
 
-      <!-- CTA waitlist -->
-      <section class="cta" id="early-access">
+      <section class="cta" id="download">
         <div class="container reveal">
           <div class="cta-panel">
-            <img src="assets/app-icon.png" alt="Sway app icon" />
-            <h2>Start with one calmer focus block.</h2>
-            <p>Join early access for launch updates, TestFlight availability, and the first App Store release.</p>
-            <form class="waitlist" id="waitlist">
-              <input type="email" placeholder="Email address" aria-label="Email address" required />
-              <button class="btn btn-primary" type="submit">Join early access</button>
-            </form>
-            <div class="form-msg" id="formMsg">Preview only. Connect this form before collecting real emails.</div>
+            <img src="/assets/app-icon.png" alt="" width="78" height="78" loading="lazy" />
+            <h2>Comece com um bloco de foco mais calmo.</h2>
+            <p>Baixe o Sway, escolha os apps que te distraem e deixe sua primeira rotina rodar sozinha.</p>
+            <a class="btn-store btn-store-lg" href="https://apps.apple.com/app/id6758890250" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Baixar na</small>App Store</span></a>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
     <footer class="footer">
       <div class="container footer-inner">
         <a href="/" class="logo">
-          <img src="assets/app-icon.png" alt="Sway app icon" />
+          <img src="/assets/app-icon.png" alt="" width="42" height="42" loading="lazy" />
           <span>SWA<b>Y</b></span>
         </a>
         <div class="footer-links">
-          <a href="privacy.html">Privacy</a>
-          <a href="support.html">Support</a>
-          <a href="terms.html">Terms</a>
-          <a href="mailto:hello@swayfocus.com">Contact</a>
+          <a href="/privacy.html">Privacidade</a>
+          <a href="/support.html">Suporte</a>
+          <a href="/terms.html">Termos</a>
+          <a href="mailto:hello@swayfocus.com">Contato</a>
+          <a href="/en/" data-lang="en" hreflang="en">English</a>
         </div>
+        <div class="footer-copy">© 2026 Sway</div>
       </div>
     </footer>
   </div>
-
-  <!-- IntersectionObserver and Form Scripts -->
-  <script>
-    // Scroll Reveal Animation using IntersectionObserver
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealOnScroll = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-          observer.unobserve(entry.target); // Trigger animation once
-        }
-      });
-    }, {
-      threshold: 0.1,
-      rootMargin: "0px 0px -40px 0px"
-    });
-
-    revealElements.forEach(el => revealOnScroll.observe(el));
-
-    // Waitlist Form Script
-    const form = document.getElementById("waitlist");
-    const msg = document.getElementById("formMsg");
-    form.addEventListener("submit", function(event) {
-      event.preventDefault();
-      msg.classList.add("visible");
-      form.reset();
-    });
-  </script>
+  <script src="/site.js" defer></script>
 </body>
 </html>
