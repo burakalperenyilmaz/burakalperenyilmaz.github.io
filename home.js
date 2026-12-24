@@ -24,7 +24,7 @@
     $$("[data-lang]").forEach(function (a) { a.addEventListener("click", function () { set(a.getAttribute("data-lang")); }); });
     var browser = (navigator.language || "").toLowerCase().indexOf("pt") === 0 ? "pt" : "en", hint = $("#langHint");
     if (get() || browser === cfg.lang) return;
-    hint.hidden = false; $("#langHintClose").addEventListener("click", function () { set(cfg.lang); hint.hidden = true; });
+    hint.hidden = false; addEventListener("scroll", function gone() { if (scrollY > innerHeight * .6) { hint.hidden = true; removeEventListener("scroll", gone); } }, { passive: true }); $("#langHintClose").addEventListener("click", function () { set(cfg.lang); hint.hidden = true; });
   })();
 
   // ---- nav: steps aside on the way down
@@ -33,7 +33,7 @@
     addEventListener("scroll", function () {
       var y = scrollY, film = $("#film").offsetHeight - innerHeight;
       if (Math.abs(y - last) < 6) return;
-      nav.classList.toggle("away", y > last && y > 120); nav.classList.toggle("solid", y > film + innerHeight * .9); last = y;
+      nav.classList.toggle("away", y > last && y > 120); nav.classList.toggle("solid", y > film + innerHeight * 1.05); last = y;
     }, { passive: true });
   })();
 
@@ -46,27 +46,37 @@
     $$(".mode-row,.price-a").forEach(function (el) { io2.observe(el); });
   })();
 
-  // ---- one day
+  // ---- one day. Every bit of scroll moves the clock; the sky (sea.js) and the phone follow it.
   (function () {
-    var sec = $("#dia"), input = $("#hour"), skies = $$(".sky", sec), stops = $$(".stops li", sec), scr = $$(".scr", sec), clock = $("[data-clock]", sec), stage = $(".stage", sec), timer = $("[data-timer]", sec), arc = $(".arc", sec);
-    var mins = [420, 540, 780, 1110, 1365], dark = [0, 1, 1, 0, 0], now = -1, busy = false, manual = 0;
-    var pad = function (n) { return ("0" + n).slice(-2); };
-    function show(p) { // p: 0..4
-      var i = Math.floor(clamp(p, 0, 3.9999)), f = p - i, k = clamp((f - .32) / .36); k = k * k * (3 - 2 * k);
-      skies.forEach(function (s, j) { s.style.opacity = j === i ? 1 : j === i + 1 ? k : 0; });
-      var near = k > .5 ? i + 1 : i, m = Math.round((mins[i] + (mins[i + 1] - mins[i]) * k) / 5) * 5, txt = pad(Math.floor(m / 60)) + ":" + pad(m % 60);
-      clock.textContent = txt; input.setAttribute("aria-valuetext", txt);
-      if (near === 1) { var left = clamp(25 * 60 - Math.max(0, (p - .6) / .9) * 1080, 60, 1500); timer.textContent = pad(Math.floor(left / 60)) + ":" + pad(Math.floor(left % 60)); arc.style.setProperty("--p", (1 - left / 1500) * 100 + 2); }
-      if (near !== now) { now = near; stops.forEach(function (s, j) { s.classList.toggle("on", j === near); }); scr.forEach(function (s, j) { s.classList.toggle("on", j === near); }); stage.style.setProperty("--dk", dark[near] ? "#04222b" : "#fff"); stage.style.setProperty("--sc", dark[near] ? 0 : 1); }
+    var sec = $("#dia"), input = $("#hour"), skies = $$(".sky", sec), stops = $$(".stops li", sec), scr = $$(".scr", sec), clock = $("[data-clock]", sec), stage = $(".stage", sec), timer = $("[data-timer]", sec), arc = $(".arc", sec), next = $("[data-next]", sec), phone = $("[data-ptime]", sec);
+    // scroll position, minutes since midnight: blocks run slowly, the time between them runs fast
+    var MAP = [[0, 420], [.19, 540], [.40, 590], [.60, 1080], [.80, 1130], [.90, 1365], [1, 1410]], SKY = [420, 540, 780, 1110, 1365];
+    var state = -1, shown = "", manual = 0, pad = function (n) { return ("0" + n).slice(-2); };
+    var minutes = function (p) { for (var i = 1; i < MAP.length - 1 && p > MAP[i][0]; i++); var a = MAP[i - 1], b = MAP[i]; return a[1] + (b[1] - a[1]) * clamp((p - a[0]) / (b[0] - a[0])); };
+    function show(p) { // p: 0..1, returns the hour
+      var m = minutes(p), w = Math.floor(m + .001), txt = pad(Math.floor(w / 60)) + ":" + pad(w % 60);
+      // what the phone shows, and which text goes with it
+      var s = m < 540 ? 0 : m < 590 ? 1 : m < 1080 ? 2 : m < 1130 ? 3 : m < 1365 ? 5 : 4, i = s === 5 ? 2 : s;
+      if (txt !== shown) { shown = txt; clock.textContent = txt; phone.textContent = Math.floor(w / 60) + ":" + pad(w % 60); input.setAttribute("aria-valuetext", txt); }
+      if (s === 1) { var left = Math.max(0, (590 - m) * 60); timer.textContent = pad(Math.floor(left / 60)) + ":" + pad(Math.floor(left % 60)); arc.style.setProperty("--p", (1 - left / 3000) * 100); }
+      if (s !== state) {
+        state = s; next.textContent = next.getAttribute(s === 5 ? "data-b" : "data-a");
+        stops.forEach(function (e, j) { e.classList.toggle("on", j === i); }); scr.forEach(function (e, j) { e.classList.toggle("on", j === i); });
+      }
+      var dark = m > 505 && m < 1062; stage.style.setProperty("--dk", dark ? "#04222b" : "#fff"); stage.style.setProperty("--sc", dark ? 0 : 1);
+      if (still || root.classList.contains("flat")) { for (var k = 0; k < 3 && m > SKY[k + 1]; k++); var f = clamp((m - SKY[k]) / (SKY[k + 1] - SKY[k])); skies.forEach(function (e, j) { e.style.opacity = j === k ? 1 : j === k + 1 ? f : 0; }); }
+      if (Date.now() - manual > 250) input.value = Math.round(p * 1000);
+      return m / 60;
     }
-    function read() { busy = false; if (still) return; var r = sec.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight)); p = clamp((p - .03) / .92) * 4; if (r.bottom < -50 || r.top > innerHeight + 50) return; show(p); if (Date.now() - manual > 250) input.value = Math.round(p * 100); }
-    addEventListener("scroll", function () { if (!busy) { busy = true; requestAnimationFrame(read); } }, { passive: true });
+    function place(y) { return clamp((y / (sec.offsetHeight - innerHeight) - .02) / .95); }
+    if (!still) window.swayDay = function (d) { return show(clamp((d - .02) / .95)); };
+    addEventListener("scroll", function () { if (!still && !root.classList.contains("live3d")) show(place(-sec.getBoundingClientRect().top)); }, { passive: true });
     input.addEventListener("input", function () {
-      manual = Date.now(); var p = input.value / 100;
+      manual = Date.now(); var p = input.value / 1000;
       if (still) { show(p); return; }
-      var r = sec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (p / 4 * .92 + .03) * (r.height - innerHeight), behavior: "instant" });
+      scrollTo({ top: scrollY + sec.getBoundingClientRect().top + (p * .95 + .02) * (sec.offsetHeight - innerHeight), behavior: "instant" });
     });
-    show(0); read();
+    show(0);
   })();
 
   // ---- twin: the app's own generator (seeded shape, strands, lights)
