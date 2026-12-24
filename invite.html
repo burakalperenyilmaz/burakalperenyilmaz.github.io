@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Goes to swayfocus.com/invite.html. The app links here with ?c=CODE. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sway</title>
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#020403" />
+  <meta property="og:title" content="Focus with me on Sway" />
+  <meta property="og:image" content="https://swayfocus.com/assets/og-image.png" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
+      padding: 32px 24px; background: radial-gradient(90% 60% at 50% 100%, #0c2a24, #020403 70%) #020403;
+      color: #fff; font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    main { width: 100%; max-width: 400px; text-align: center; }
+    img { width: 72px; height: 72px; border-radius: 18px; }
+    h1 { font-size: 28px; line-height: 1.2; margin: 24px 0 12px; text-wrap: balance; }
+    p { color: #b8c4c0; margin: 0 0 24px; }
+    #code {
+      display: block; width: 100%; margin: 0 0 24px; padding: 16px; border: 1px solid #24443b; border-radius: 16px;
+      background: #0b1512; color: #fff; font: 600 26px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .12em; cursor: pointer;
+    }
+    #code small { display: block; margin-top: 8px; font: 14px/1.4 -apple-system, sans-serif; letter-spacing: 0; color: #8fa39c; }
+    a { display: block; padding: 16px; border-radius: 16px; font-weight: 600; text-decoration: none; }
+    #open { background: #10b981; color: #02120c; }
+    #get { margin-top: 12px; color: #34d399; }
+    :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/assets/app-icon.png" alt="Sway" />
+    <h1 id="title"></h1>
+    <p id="body"></p>
+    <button id="code" type="button" hidden><span></span><small aria-live="polite"></small></button>
+    <a id="open" hidden></a>
+    <a id="get" href="https://apps.apple.com/app/id6758890250"></a>
+  </main>
+  <script>
+    const texts = {
+      en: ["Let's focus together", "Have Sway? Open the invitation. New here? Get the app first, then come back to this page and open it.", "Open in Sway", "Get Sway", "Tap to copy", "Copied"],
+      tr: ["Birlikte odaklanalım", "Sway yüklüyse daveti aç. Yeniysen önce uygulamayı indir, sonra bu sayfaya dönüp daveti aç.", "Sway'de aç", "Sway'i indir", "Kopyalamak için dokun", "Kopyalandı"],
+      de: ["Lass uns zusammen fokussieren", "Du hast Sway? Öffne die Einladung. Neu hier? Lade zuerst die App, komm dann zurück und öffne sie.", "In Sway öffnen", "Sway laden", "Zum Kopieren tippen", "Kopiert"],
+      es: ["Concentrémonos juntos", "¿Tienes Sway? Abre la invitación. ¿Aún no? Descarga la app, vuelve a esta página y ábrela.", "Abrir en Sway", "Descargar Sway", "Toca para copiar", "Copiado"],
+      fr: ["Concentrons-nous ensemble", "Vous avez Sway ? Ouvrez l'invitation. Sinon, téléchargez l'app, puis revenez sur cette page pour l'ouvrir.", "Ouvrir dans Sway", "Télécharger Sway", "Toucher pour copier", "Copié"],
+      ja: ["いっしょに集中しよう", "Swayをお持ちなら招待を開いてください。はじめての方は、先にアプリを入れてからこのページに戻って開いてください。", "Swayで開く", "Swayを入手", "タップしてコピー", "コピーしました"],
+      pt: ["Vamos focar juntos", "Já tem o Sway? Abra o convite. Ainda não? Baixe o app, volte a esta página e abra.", "Abrir no Sway", "Baixar o Sway", "Toque para copiar", "Copiado"],
+      zh: ["一起专注吧", "已安装 Sway？直接打开邀请。还没有？先下载应用，再回到此页面打开。", "在 Sway 中打开", "下载 Sway", "点按复制", "已复制"],
+    };
+    const wanted = (navigator.languages || [navigator.language]).map((tag) => tag.slice(0, 2).toLowerCase());
+    const lang = wanted.find((tag) => texts[tag]) || "en";
+    const [title, body, open, get, copy, copied] = texts[lang];
+    const $ = (id) => document.getElementById(id);
+    document.documentElement.lang = lang;
+    $("title").textContent = title;
+    $("body").textContent = body;
+    $("get").textContent = get;
+    // Sway is not on Google Play yet: no download button that leads an Android
+    // phone to the App Store. Put the Play address here once it is live.
+    const playStore = "";
+    if (/Android/i.test(navigator.userAgent)) {
+      $("get").href = playStore;
+      $("get").hidden = !playStore;
+    }
+    // Letters and digits only: nothing else of the address reaches the page.
+    const code = (new URLSearchParams(location.search).get("c") || "").toUpperCase();
+    if (/^[A-Z0-9]{5,20}$/.test(code)) {
+      const [shown, hint] = $("code").children;
+      shown.textContent = code;
+      hint.textContent = copy;
+      $("code").hidden = false;
+      $("code").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          hint.textContent = copied;
+        } catch { /* The code stays readable. */ }
+      };
+      $("open").href = `sway://friend/${code}`;
+      $("open").textContent = open;
+      $("open").hidden = false;
+    }
+  </script>
+</body>
+</html>
