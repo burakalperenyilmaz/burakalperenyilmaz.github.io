@@ -39,7 +39,7 @@
 
   // ---- entrances
   (function () {
-    var groups = [".modes h2,.mode-row article", ".twin-copy>*", ".guess-copy>*,.gcard", ".letter-copy>*", ".ways article", ".year-copy>*", ".priv h2,.priv article", ".price>div", ".faq h2,details"];
+    var groups = [".show h2", ".modes h2,.mode-row article", ".twin-copy>*", ".guess-copy>*,.gcard", ".letter-copy>*", ".ways article", ".year-copy>*", ".priv h2,.priv article", ".price>div", ".faq h2,details"];
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -9% 0px" });
     groups.forEach(function (g) { $$(g).forEach(function (el, i) { el.classList.add("rise"); el.style.setProperty("--i", Math.min(i, 5)); io.observe(el); }); });
     var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("seen"); }); }, { threshold: .35 });
@@ -48,7 +48,7 @@
 
   // ---- one day. Every bit of scroll moves the clock; the sky (sea.js) and the phone follow it.
   (function () {
-    var sec = $("#dia"), input = $("#hour"), skies = $$(".sky", sec), stops = $$(".stops li", sec), scr = $$(".scr", sec), clock = $("[data-clock]", sec), stage = $(".stage", sec), timer = $("[data-timer]", sec), arc = $(".arc", sec), next = $("[data-next]", sec), phone = $("[data-ptime]", sec);
+    var sec = $("#dia"), input = $("#hour"), skies = $$(".sky", sec), stops = $$(".stops li", sec), scr = $$(".scr", sec), clock = $("[data-clock]", sec), stage = $(".stage", sec), timer = $("[data-timer]", sec), arc = $(".arc", sec), tide = $(".s-focus", sec), nights = $$(".s-sleep .shot", sec), phone = $("[data-ptime]", sec);
     // scroll position, minutes since midnight: blocks run slowly, the time between them runs fast
     var MAP = [[0, 420], [.19, 540], [.40, 590], [.60, 1080], [.80, 1130], [.90, 1365], [1, 1410]], SKY = [420, 540, 780, 1110, 1365];
     var state = -1, shown = "", manual = 0, pad = function (n) { return ("0" + n).slice(-2); };
@@ -58,10 +58,11 @@
       // what the phone shows, and which text goes with it
       var s = m < 540 ? 0 : m < 590 ? 1 : m < 1080 ? 2 : m < 1130 ? 3 : m < 1365 ? 5 : 4, i = s === 5 ? 2 : s;
       if (txt !== shown) { shown = txt; clock.textContent = txt; phone.textContent = Math.floor(w / 60) + ":" + pad(w % 60); input.setAttribute("aria-valuetext", txt); }
-      if (s === 1) { var left = Math.max(0, (590 - m) * 60); timer.textContent = pad(Math.floor(left / 60)) + ":" + pad(Math.floor(left % 60)); arc.style.setProperty("--p", (1 - left / 3000) * 100); }
+      if (s === 1) { var left = Math.max(0, (590 - m) * 60); timer.textContent = pad(Math.floor(left / 60)) + ":" + pad(Math.floor(left % 60)); arc.style.setProperty("--p", (1 - left / 3000) * 100); tide.style.setProperty("--f", (1 - left / 3000).toFixed(4)); }
+      if (s === 4) { var n = clamp(Math.floor((m - 1365) / 15), 0, 3); nights.forEach(function (e, j) { e.classList.toggle("now", j === n); }); }
       if (s !== state) {
-        state = s; next.textContent = next.getAttribute(s === 5 ? "data-b" : "data-a");
-        stops.forEach(function (e, j) { e.classList.toggle("on", j === i); }); scr.forEach(function (e, j) { e.classList.toggle("on", j === i); });
+        state = s;
+        stops.forEach(function (e, j) { e.classList.toggle("on", j === i); }); scr.forEach(function (e, j) { e.classList.toggle("on", j === s); });
       }
       var dark = m > 505 && m < 1062; stage.style.setProperty("--dk", dark ? "#04222b" : "#fff"); stage.style.setProperty("--sc", dark ? 0 : 1);
       if (still || root.classList.contains("flat")) { for (var k = 0; k < 3 && m > SKY[k + 1]; k++); var f = clamp((m - SKY[k]) / (SKY[k + 1] - SKY[k])); skies.forEach(function (e, j) { e.style.opacity = j === k ? 1 : j === k + 1 ? f : 0; }); }
@@ -156,8 +157,14 @@
   // ---- phones turn as they pass
   (function () {
     var box = $("#phones"), a = $(".a", box), b = $(".b", box);
-    if (still) { a.style.transform = "rotate(-4deg)"; b.style.transform = "rotate(3deg)"; return; }
-    live(box, function () { var r = box.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height)) - .5; a.style.transform = "translate3d(0," + (p * 90).toFixed(1) + "px,-60px) rotateY(" + (24 - p * 34).toFixed(2) + "deg) rotateX(" + (4 - p * 8).toFixed(2) + "deg) rotateZ(-2deg)"; b.style.transform = "translate3d(0," + (-p * 130).toFixed(1) + "px,60px) rotateY(" + (-20 - p * 30).toFixed(2) + "deg) rotateX(" + (3 - p * 8).toFixed(2) + "deg) rotateZ(1.5deg)"; });
+    if (still) return;
+    live(box, function () { var r = box.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height)) - .5; a.style.transform = "translate3d(0," + (p * 70).toFixed(1) + "px,0) rotate(" + (-p * 3).toFixed(2) + "deg)"; b.style.transform = "translate3d(0," + (-p * 120).toFixed(1) + "px,0) rotate(" + (p * 3).toFixed(2) + "deg)"; });
+  })();
+
+  // ---- the app's screens open like a hand of cards
+  (function () {
+    var fan = $("#fan"); if (still) return;
+    live(fan, function () { var r = fan.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight * .75)); fan.style.setProperty("--s", (1 - Math.pow(1 - p, 2.2)).toFixed(3)); });
   })();
 
   // ---- the sea: your light, and the lighthouse
