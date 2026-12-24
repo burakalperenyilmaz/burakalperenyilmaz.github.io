@@ -15,9 +15,9 @@
   <link rel="alternate" hreflang="en" href="https://swayfocus.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://swayfocus.com/en/">
   <link rel="preload" href="../assets/fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/film/land/000.webp" as="image" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="preload" href="../assets/film/port/000.webp" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="stylesheet" href="../home.css">
+  <link rel="preload" href="../assets/sea/poster-land.webp" as="image" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="preload" href="../assets/sea/poster-port.webp" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="stylesheet" href="../home.css?v=2">
   <meta property="og:title" content="Sway: the focus coach that learns you">
   <meta property="og:description" content="The noise goes under. The lighthouse lights up. A focus coach for iPhone.">
   <meta property="og:image" content="https://swayfocus.com/assets/og-image-2.jpg">
@@ -47,10 +47,13 @@
   <div class="hint" id="langHint" hidden><span>Ler esta página em português?</span><a href="../" data-lang="pt">Português</a><button type="button" id="langHintClose" aria-label="Close">×</button></div>
 
   <main id="main">
+    <div class="world">
+    <div class="bed" aria-hidden="true"><div class="water" id="water">
+      <picture class="poster"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/sea/poster-port.webp"><img src="../assets/sea/poster-land.webp" alt="" width="2560" height="1440" fetchpriority="high"></picture>
+      <canvas id="seaCanvas"></canvas>
+    </div></div>
     <section class="film" id="film">
       <div class="stage">
-        <picture class="poster"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/film/port/000.webp"><img src="../assets/film/land/000.webp" alt="" width="1536" height="864" fetchpriority="high"></picture>
-        <canvas id="filmCanvas" aria-hidden="true"></canvas>
         <div class="cap cap0" data-cap="-1,.13">
           <h1>The focus coach that learns you</h1>
           <p class="lead">Sway closes the apps that distract you, starts your routines on time and tests what it learns on your own focus blocks.</p>
@@ -70,13 +73,14 @@
           <div class="day-copy">
             <h2 id="dayh">One day with Sway</h2>
             <div class="clock" aria-hidden="true" data-clock>07:00</div>
-            <ol class="stops"><li data-i="0"><time>07:00</time><h3>Morning, and only one question</h3><p>Your sleep window ends and Sway asks one thing: how did you wake up?</p></li><li data-i="1"><time>09:00</time><h3>The block starts without you opening anything</h3><p>On time, the routine begins by itself and the apps close. If it started by itself, it counts.</p></li><li data-i="2"><time>13:00</time><h3>Lunch is lunch</h3><p>Outside your blocks, your apps stay open. Sway protects hours. It does not police your day.</p></li><li data-i="3"><time>18:30</time><h3>Your hand goes to the app by itself</h3><p>Instead of the feed you see the goal you wrote. No scolding.</p></li><li data-i="4"><time>22:45</time><h3>The night closes</h3><p>Your sleep window starts, apps stay locked until morning and a quiet sound plays if you want one.</p></li></ol>
+            <ol class="stops"><li data-i="0"><time>07:00</time><h3>Morning, and only one question</h3><p>Your sleep window ends and Sway asks one thing: how did you wake up?</p></li><li data-i="1"><time>09:00</time><h3>The block starts without you opening anything</h3><p>On time, the routine begins by itself and the apps close. If it started by itself, it counts.</p></li><li data-i="2"><time>13:00</time><h3>Between blocks, all is open</h3><p>Outside your blocks, your apps stay open. Sway protects hours. It does not police your day.</p></li><li data-i="3"><time>18:00</time><h3>Your hand goes to the app by itself</h3><p>Instead of the feed you see the goal you wrote. No scolding.</p></li><li data-i="4"><time>22:45</time><h3>The night closes</h3><p>Your sleep window starts, apps stay locked until morning and a quiet sound plays if you want one.</p></li></ol>
           </div>
-          <div class="device" aria-hidden="true"><div class="glass"><div class="island"></div><div class="scr s-wake"><div class="note"><b>Good morning</b><p>Your window is done. How did you wake up?</p><div class="chips"><span>Tired</span><span>Okay</span><span class="on">Rested</span></div></div></div><div class="scr s-focus"><div class="dial"><img src="../assets/core.webp" width="640" height="640" alt=""><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle class="arc" cx="100" cy="100" r="92" pathLength="100"/></svg></div><div class="t" data-timer>25:00</div><p>Morning focus</p><small>ends at 9:25</small><div class="apps off"><i class="app" style="--c:#e0285a"><svg viewBox="0 0 24 24"><path d="M12 19.500S4.500 15 4.500 9.500a4 4 0 0 1 7.500-2 4 4 0 0 1 7.500 2C19.500 15 12 19.500 12 19.500z"/></svg></i><i class="app" style="--c:#e23a24"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></i><i class="app" style="--c:#1fa968"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v6a2.500 2.500 0 0 1-2.500 2.500H11l-4 4v-4a2 2 0 0 1-2-2z"/></svg></i></div><small>3 apps closed</small></div><div class="scr s-open"><div class="apps"><i class="app" style="--c:#e0285a"><svg viewBox="0 0 24 24"><path d="M12 19.500S4.500 15 4.500 9.500a4 4 0 0 1 7.500-2 4 4 0 0 1 7.500 2C19.500 15 12 19.500 12 19.500z"/></svg></i><i class="app" style="--c:#e23a24"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></i><i class="app" style="--c:#1fa968"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v6a2.500 2.500 0 0 1-2.500 2.500H11l-4 4v-4a2 2 0 0 1-2-2z"/></svg></i></div><b>Your apps are open</b><p>No block right now</p><small>Next: 18:00, reading</small></div><div class="scr s-shield"><div class="dial"><img src="../assets/core.webp" width="640" height="640" alt=""></div><b>This app is resting</b><p>Reading in progress, ends at 18:50</p><p class="g">Your goal: finish the book</p><span class="btnlike">Back to what I was doing</span></div><div class="scr s-sleep"><img class="mn" src="../assets/moon.webp" width="640" height="640" alt=""><b>22:45 <i>→</i> 7:00</b><p>Sleep window</p><small>Apps locked until 7:00</small><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Rain, low volume</small></div></div></div>
-          <div class="scrub"><label for="hour">Time of day</label><input id="hour" type="range" min="0" max="400" value="0" step="1" aria-valuetext="07:00"><span>Drag the hours or keep scrolling</span></div>
+          <div class="device" aria-hidden="true"><div class="glass"><span class="ptime" data-ptime>7:00</span><div class="island"></div><div class="scr s-wake"><div class="note"><b>Good morning</b><p>Your window is done. How did you wake up?</p><div class="chips"><span>Tired</span><span>Okay</span><span class="on">Rested</span></div></div></div><div class="scr s-focus"><div class="dial"><img src="../assets/core.webp" width="640" height="640" alt=""><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle class="arc" cx="100" cy="100" r="92" pathLength="100"/></svg></div><div class="t" data-timer>50:00</div><p>Morning focus</p><small>ends at 9:50</small><div class="apps off"><i class="app" style="--c:#e0285a"><svg viewBox="0 0 24 24"><path d="M12 19.500S4.500 15 4.500 9.500a4 4 0 0 1 7.500-2 4 4 0 0 1 7.500 2C19.500 15 12 19.500 12 19.500z"/></svg></i><i class="app" style="--c:#e23a24"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></i><i class="app" style="--c:#1fa968"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v6a2.500 2.500 0 0 1-2.500 2.500H11l-4 4v-4a2 2 0 0 1-2-2z"/></svg></i></div><small>3 apps closed</small></div><div class="scr s-open"><div class="apps"><i class="app" style="--c:#e0285a"><svg viewBox="0 0 24 24"><path d="M12 19.500S4.500 15 4.500 9.500a4 4 0 0 1 7.500-2 4 4 0 0 1 7.500 2C19.500 15 12 19.500 12 19.500z"/></svg></i><i class="app" style="--c:#e23a24"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></i><i class="app" style="--c:#1fa968"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v6a2.500 2.500 0 0 1-2.500 2.500H11l-4 4v-4a2 2 0 0 1-2-2z"/></svg></i></div><b>Your apps are open</b><p>No block right now</p><small data-next data-a="Next: 18:00, reading" data-b="Next: 22:45, sleep">Next: 18:00, reading</small></div><div class="scr s-shield"><div class="dial"><img src="../assets/core.webp" width="640" height="640" alt=""></div><b>This app is resting</b><p>Reading in progress, ends at 18:50</p><p class="g">Your goal: finish the book</p><span class="btnlike">Back to what I was doing</span></div><div class="scr s-sleep"><img class="mn" src="../assets/moon.webp" width="640" height="640" alt=""><b>22:45 <i>→</i> 7:00</b><p>Sleep window</p><small>Apps locked until 7:00</small><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Rain, low volume</small></div></div></div>
+          <div class="scrub"><label for="hour">Time of day</label><input id="hour" type="range" min="0" max="1000" value="0" step="1" aria-valuetext="07:00"><span>Drag the hours or keep scrolling</span></div>
         </div>
       </div>
     </section>
+    </div>
 
     <section class="modes" aria-labelledby="modesh">
       <h2 id="modesh">You decide how firm it is</h2>
@@ -159,7 +163,7 @@
     <nav><a href="../privacy.html">Privacy</a><a href="../support.html">Support</a><a href="../terms.html">Terms</a><a href="mailto:hello@swayfocus.com">Contact</a><a href="../" data-lang="pt">Português</a></nav><small>© 2026 Sway</small></footer>
 
   <script type="application/json" id="cfg">{"base": "../assets/", "lang": "en", "knots": [["You told it", "Deep work is what you want time back for."], ["A guess being tested", "Days that start late need a shorter start."], ["It has repeated", "You finish afternoon blocks. Seen in 6 of 8."]], "g": {"gof": "Block {n} of 3", "gheld": "My guess held.", "gclosed": "My guess didn’t hold. I closed this test.", "guess": "Once a block gets past minute 5, you finish it."}, "sea": {"togo": "{t} to go", "lit": "Lit this week. You did it together.", "you": "You", "add": "Add 25 minutes", "relight": "Put it out and try again"}, "lights": ["Buoy", "Lantern", "Moon", "Drop", "Gem", "Pebbles", "Shell", "Ring", "Flame", "Jellyfish", "Star", "Planet"], "play": "Listen", "stop": "Stop", "yearm": ["Jan", "Apr", "Jul", "Oct"], "lamp": {"land": [0.5858, 0.2381], "port": [0.5, 0.3556]}}</script>
-  <script src="../film.js" defer></script>
-  <script src="../home.js" defer></script>
+  <script src="../film.js?v=2" defer></script>
+  <script src="../home.js?v=2" defer></script>
 </body>
 </html>

@@ -15,9 +15,9 @@
   <link rel="alternate" hreflang="en" href="https://swayfocus.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://swayfocus.com/en/">
   <link rel="preload" href="assets/fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/film/land/000.webp" as="image" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="preload" href="assets/film/port/000.webp" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="stylesheet" href="home.css">
+  <link rel="preload" href="assets/sea/poster-land.webp" as="image" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="preload" href="assets/sea/poster-port.webp" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="stylesheet" href="home.css?v=2">
   <meta property="og:title" content="Sway: o coach de foco que aprende com você">
   <meta property="og:description" content="O barulho afunda. O farol acende. Um coach de foco para iPhone.">
   <meta property="og:image" content="https://swayfocus.com/assets/og-image-2.jpg">
@@ -47,10 +47,13 @@
   <div class="hint" id="langHint" hidden><span>Read this page in English?</span><a href="en/" data-lang="en">English</a><button type="button" id="langHintClose" aria-label="Fechar">×</button></div>
 
   <main id="main">
+    <div class="world">
+    <div class="bed" aria-hidden="true"><div class="water" id="water">
+      <picture class="poster"><source media="(max-aspect-ratio: 4/5)" srcset="assets/sea/poster-port.webp"><img src="assets/sea/poster-land.webp" alt="" width="2560" height="1440" fetchpriority="high"></picture>
+      <canvas id="seaCanvas"></canvas>
+    </div></div>
     <section class="film" id="film">
       <div class="stage">
-        <picture class="poster"><source media="(max-aspect-ratio: 4/5)" srcset="assets/film/port/000.webp"><img src="assets/film/land/000.webp" alt="" width="1536" height="864" fetchpriority="high"></picture>
-        <canvas id="filmCanvas" aria-hidden="true"></canvas>
         <div class="cap cap0" data-cap="-1,.13">
           <h1>O coach de foco que aprende com você</h1>
           <p class="lead">O Sway fecha os apps que te distraem, começa suas rotinas na hora certa e testa o que aprende nos seus próprios blocos.</p>
@@ -70,13 +73,14 @@
           <div class="day-copy">
             <h2 id="dayh">Um dia com o Sway</h2>
             <div class="clock" aria-hidden="true" data-clock>07:00</div>
-            <ol class="stops"><li data-i="0"><time>07:00</time><h3>A manhã chega sem alarme de app</h3><p>Sua janela de sono termina e o Sway faz uma pergunta só: como você acordou?</p></li><li data-i="1"><time>09:00</time><h3>O bloco começa sem você abrir nada</h3><p>No horário, a rotina entra sozinha e os apps se fecham. Se ela começou sozinha, ela conta.</p></li><li data-i="2"><time>13:00</time><h3>Almoço é almoço</h3><p>Fora dos blocos, seus apps ficam abertos. O Sway protege horários, não vigia o seu dia.</p></li><li data-i="3"><time>18:30</time><h3>A mão vai sozinha até o app</h3><p>Em vez do feed, aparece o objetivo que você escreveu. Sem bronca.</p></li><li data-i="4"><time>22:45</time><h3>A noite se fecha</h3><p>A janela de sono começa, os apps ficam bloqueados até de manhã e um som baixo toca se você quiser.</p></li></ol>
+            <ol class="stops"><li data-i="0"><time>07:00</time><h3>A manhã chega sem alarme de app</h3><p>Sua janela de sono termina e o Sway faz uma pergunta só: como você acordou?</p></li><li data-i="1"><time>09:00</time><h3>O bloco começa sem você abrir nada</h3><p>No horário, a rotina entra sozinha e os apps se fecham. Se ela começou sozinha, ela conta.</p></li><li data-i="2"><time>13:00</time><h3>Fora do bloco, tudo aberto</h3><p>Entre um bloco e outro, seus apps ficam abertos. O Sway protege horários, não vigia o seu dia.</p></li><li data-i="3"><time>18:00</time><h3>A mão vai sozinha até o app</h3><p>Em vez do feed, aparece o objetivo que você escreveu. Sem bronca.</p></li><li data-i="4"><time>22:45</time><h3>A noite se fecha</h3><p>A janela de sono começa, os apps ficam bloqueados até de manhã e um som baixo toca se você quiser.</p></li></ol>
           </div>
-          <div class="device" aria-hidden="true"><div class="glass"><div class="island"></div><div class="scr s-wake"><div class="note"><b>Bom dia</b><p>Sua janela terminou. Como você acordou?</p><div class="chips"><span>Com cansaço</span><span>Ok</span><span class="on">Com energia</span></div></div></div><div class="scr s-focus"><div class="dial"><img src="assets/core.webp" width="640" height="640" alt=""><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle class="arc" cx="100" cy="100" r="92" pathLength="100"/></svg></div><div class="t" data-timer>25:00</div><p>Foco da manhã</p><small>termina às 9:25</small><div class="apps off"><i class="app" style="--c:#e0285a"><svg viewBox="0 0 24 24"><path d="M12 19.500S4.500 15 4.500 9.500a4 4 0 0 1 7.500-2 4 4 0 0 1 7.500 2C19.500 15 12 19.500 12 19.500z"/></svg></i><i class="app" style="--c:#e23a24"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></i><i class="app" style="--c:#1fa968"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v6a2.500 2.500 0 0 1-2.500 2.500H11l-4 4v-4a2 2 0 0 1-2-2z"/></svg></i></div><small>3 apps fechados</small></div><div class="scr s-open"><div class="apps"><i class="app" style="--c:#e0285a"><svg viewBox="0 0 24 24"><path d="M12 19.500S4.500 15 4.500 9.500a4 4 0 0 1 7.500-2 4 4 0 0 1 7.500 2C19.500 15 12 19.500 12 19.500z"/></svg></i><i class="app" style="--c:#e23a24"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></i><i class="app" style="--c:#1fa968"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v6a2.500 2.500 0 0 1-2.500 2.500H11l-4 4v-4a2 2 0 0 1-2-2z"/></svg></i></div><b>Seus apps estão abertos</b><p>Sem bloco agora</p><small>Próximo: 18:00, leitura</small></div><div class="scr s-shield"><div class="dial"><img src="assets/core.webp" width="640" height="640" alt=""></div><b>Este app está descansando</b><p>Leitura em andamento, termina às 18:50</p><p class="g">Seu objetivo: terminar o livro</p><span class="btnlike">Voltar ao que eu fazia</span></div><div class="scr s-sleep"><img class="mn" src="assets/moon.webp" width="640" height="640" alt=""><b>22:45 <i>→</i> 7:00</b><p>Janela de sono</p><small>Apps bloqueados até 7:00</small><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Chuva, volume baixo</small></div></div></div>
-          <div class="scrub"><label for="hour">Hora do dia</label><input id="hour" type="range" min="0" max="400" value="0" step="1" aria-valuetext="07:00"><span>Arraste as horas ou continue rolando</span></div>
+          <div class="device" aria-hidden="true"><div class="glass"><span class="ptime" data-ptime>7:00</span><div class="island"></div><div class="scr s-wake"><div class="note"><b>Bom dia</b><p>Sua janela terminou. Como você acordou?</p><div class="chips"><span>Com cansaço</span><span>Ok</span><span class="on">Com energia</span></div></div></div><div class="scr s-focus"><div class="dial"><img src="assets/core.webp" width="640" height="640" alt=""><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle class="arc" cx="100" cy="100" r="92" pathLength="100"/></svg></div><div class="t" data-timer>50:00</div><p>Foco da manhã</p><small>termina às 9:50</small><div class="apps off"><i class="app" style="--c:#e0285a"><svg viewBox="0 0 24 24"><path d="M12 19.500S4.500 15 4.500 9.500a4 4 0 0 1 7.500-2 4 4 0 0 1 7.500 2C19.500 15 12 19.500 12 19.500z"/></svg></i><i class="app" style="--c:#e23a24"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></i><i class="app" style="--c:#1fa968"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v6a2.500 2.500 0 0 1-2.500 2.500H11l-4 4v-4a2 2 0 0 1-2-2z"/></svg></i></div><small>3 apps fechados</small></div><div class="scr s-open"><div class="apps"><i class="app" style="--c:#e0285a"><svg viewBox="0 0 24 24"><path d="M12 19.500S4.500 15 4.500 9.500a4 4 0 0 1 7.500-2 4 4 0 0 1 7.500 2C19.500 15 12 19.500 12 19.500z"/></svg></i><i class="app" style="--c:#e23a24"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></i><i class="app" style="--c:#1fa968"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v6a2.500 2.500 0 0 1-2.500 2.500H11l-4 4v-4a2 2 0 0 1-2-2z"/></svg></i></div><b>Seus apps estão abertos</b><p>Sem bloco agora</p><small data-next data-a="Próximo: 18:00, leitura" data-b="Próximo: 22:45, sono">Próximo: 18:00, leitura</small></div><div class="scr s-shield"><div class="dial"><img src="assets/core.webp" width="640" height="640" alt=""></div><b>Este app está descansando</b><p>Leitura em andamento, termina às 18:50</p><p class="g">Seu objetivo: terminar o livro</p><span class="btnlike">Voltar ao que eu fazia</span></div><div class="scr s-sleep"><img class="mn" src="assets/moon.webp" width="640" height="640" alt=""><b>22:45 <i>→</i> 7:00</b><p>Janela de sono</p><small>Apps bloqueados até 7:00</small><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Chuva, volume baixo</small></div></div></div>
+          <div class="scrub"><label for="hour">Hora do dia</label><input id="hour" type="range" min="0" max="1000" value="0" step="1" aria-valuetext="07:00"><span>Arraste as horas ou continue rolando</span></div>
         </div>
       </div>
     </section>
+    </div>
 
     <section class="modes" aria-labelledby="modesh">
       <h2 id="modesh">Você decide o quanto ele é firme</h2>
@@ -159,7 +163,7 @@
     <nav><a href="privacy.html">Privacidade</a><a href="support.html">Suporte</a><a href="terms.html">Termos</a><a href="mailto:hello@swayfocus.com">Contato</a><a href="en/" data-lang="en">English</a></nav><small>© 2026 Sway</small></footer>
 
   <script type="application/json" id="cfg">{"base": "assets/", "lang": "pt", "knots": [["Você contou", "Trabalho profundo é para onde você quer o tempo de volta."], ["Um palpite em teste", "Dias que começam tarde pedem um começo mais curto."], ["Já se repetiu", "Você termina os blocos da tarde. Visto em 6 de 8."]], "g": {"gof": "Bloco {n} de 3", "gheld": "Meu palpite se confirmou.", "gclosed": "Meu palpite não se confirmou. Encerrei este teste.", "guess": "Quando um bloco passa do minuto 5, você vai até o fim."}, "sea": {"togo": "Faltam {t}", "lit": "Aceso nesta semana. Vocês conseguiram juntos.", "you": "Você", "add": "Somar 25 minutos", "relight": "Apagar e tentar de novo"}, "lights": ["Boia", "Lanterna", "Lua", "Gota", "Gema", "Seixos", "Concha", "Anel", "Chama", "Água-viva", "Estrela", "Planeta"], "play": "Ouvir", "stop": "Parar", "yearm": ["jan", "abr", "jul", "out"], "lamp": {"land": [0.5858, 0.2381], "port": [0.5, 0.3556]}}</script>
-  <script src="film.js" defer></script>
-  <script src="home.js" defer></script>
+  <script src="film.js?v=2" defer></script>
+  <script src="home.js?v=2" defer></script>
 </body>
 </html>
