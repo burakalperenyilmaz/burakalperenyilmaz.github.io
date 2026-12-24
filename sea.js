@@ -4,9 +4,11 @@
 // Inside `world` coordinates are Blender's: x right, y away from the viewer, z up.
 import * as T from "./vendor/three.js";
 
-const box = document.getElementById("water"), canvas = document.getElementById("seaCanvas"), root = document.documentElement;
+const home = document.getElementById("water"), canvas = document.getElementById("seaCanvas"), root = document.documentElement;
 const film = document.getElementById("film"), day = document.getElementById("dia");
 const base = JSON.parse(document.getElementById("cfg").textContent).base;
+// The same scene stands behind two later sections: the canvas moves to whichever is on screen.
+const lit = document.getElementById("sea"), end = document.getElementById("download"); let box = home;
 const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u;
 const ss = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
 const vmix = (a, b, u) => a.map((v, i) => mix(v, b[i], u));
@@ -182,7 +184,7 @@ void main(){float r=length(q),w=fwidth(r);vec2 p=q/(1.+.35*(1.-r*r))*1.9+3.;floa
 }
 
 // ---- one moment of the shot. f: film 0..1, g: night to morning 0..1, hour: clock time
-let cam = { shift: [0, 0] };
+let lamp = 0;
 function pose(f, g, hour, now_) {
   const port = innerWidth / innerHeight < .8, a = ss(.10, .44, f), b = ss(.42, .70, f), c = ss(.66, 1, f); let p, q, lens, sx = 0, sy = 0;
   if (!port) {
@@ -214,6 +216,7 @@ function pose(f, g, hour, now_) {
   const nightSky = now[10]; starU.a.value = nightSky; stars.visible = nightSky > .01;
   const mu = g > 0 && hour > 12 ? (port ? [-37, 250, mix(12, 20, ss(19.5, 23.5, hour))] : [mix(6, 2, ss(20, 23.5, hour)), 250, mix(48, 74, ss(19.5, 23.5, hour))]) : port ? [-40, 250, 92] : [-41 - 14 * c, 250, mix(53, 66, a)];
   moon.position.set(...mu); moon.scale.setScalar(port ? 17 : 15); moon.material.uniforms.a.value = nightSky; moon.visible = moon.halo.visible = nightSky > .01; moon.halo.position.set(...mu); moon.halo.material.opacity = .16 * nightSky;
+  if (box === end || box === lit && port) moon.visible = moon.halo.visible = false; // it would sit behind the words
 
   const t = f, k1 = now_, near = g < .4;
   orb.visible = near && t < .9; if (orb.visible) {
@@ -236,7 +239,7 @@ function pose(f, g, hour, now_) {
     d.o.position.set(mix(mix(p0[0], p1[0], k), LX + e[0], u), mix(mix(p0[1], p1[1], k), LY + e[1], u), p1[2] * sg / size + .07 * Math.sin(k1 * .9 + i * 2)); d.o.scale.setScalar(sg);
     d.o.rotation.set(.06 * Math.sin(k1 * .8 + i), .09 * Math.sin(k1 * .7 + i * 1.7), i === 5 ? .25 : 0); d.h[0].material.opacity = .3 * k; d.h[1].material.opacity = .25 * k;
   });
-  const on = ss(.70, .78, t) * (g > 0 ? now[11] : 1), bk = ss(.75, .84, t) * (g > 0 ? now[11] * (hour > 12 ? .16 + .3 * ss(19, 21, hour) : 1) : 1);
+  const on = box === lit ? lamp : ss(.70, .78, t) * (g > 0 ? now[11] : 1), bk = box === lit ? lamp * .5 : ss(.75, .84, t) * (g > 0 ? now[11] * (hour > 12 ? .16 + .3 * ss(19, 21, hour) : 1) : 1);
   lampMat.emissiveIntensity = .1 + 9 * on; winMat.emissiveIntensity = 2.6 * on; lampL.intensity = 120 * on; lampM.intensity = 105 * on; lampGlow[0].material.opacity = .42 * on; lampGlow[1].material.opacity = .8 * on;
   beam.visible = bk > .01; beamU.k.value = .6 * bk; beam.rotation.set(0, .026, mix(.95, -.62, ss(.74, 1.06, t)) + (t >= 1 ? 0 : 0) + .16 * Math.sin(k1 * .22) + (hour > 12 ? .5 : 0));
   // the sea follows the camera
@@ -247,19 +250,32 @@ function pose(f, g, hour, now_) {
 let W = 0, H = 0, scale = 1, mx = 0, my = 0, tx = 0, ty = 0, S = scrollY, last = 0, raf = 0, seen = true, slow = 0, count = 0, skip = 8, resize = false, lastG = -1, before = null, locked = false;
 function size(force) {
   const w = box.clientWidth, h = box.clientHeight; if (!force && w === W && h === H) return; W = w; H = h;
-  // As sharp as the screen, up to about 5 million pixels.
-  const dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(5.2e6 / (w * h))) * scale;
+  // As sharp as the screen, up to about 9 million pixels, and never coarser than 0.8 of a page pixel.
+  const dpr = Math.max(.8, Math.min(devicePixelRatio || 1, 2, Math.sqrt(9e6 / (w * h))) * scale);
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); camera.aspect = w / h; RT.setSize(Math.round(w * dpr * .5), Math.round(h * dpr * .5)); starU.px.value = Math.max(1, dpr);
 }
 let geo = {}; const measure = () => { const r = e => { const b = e.getBoundingClientRect(); return [b.top + scrollY, b.height]; }; geo = { f: r(film), d: r(day) }; };
+function place() { // which section holds the canvas now
+  const h = innerHeight, on = e => { const r = e.getBoundingClientRect(); return Math.min(r.bottom, h) - Math.max(r.top, 0); };
+  const to = [end, lit].find(e => e && on(e) > 0) || home; if (to === box) return;
+  box = to; box.prepend(canvas); resize = true; skip = 12; slow = count = 0;
+}
 function draw(ms) {
   raf = seen ? requestAnimationFrame(draw) : 0; const raw = ms - last; last = ms; const dt = Math.min(.1, raw / 1000 || .016);
-  size(resize); resize = false; const y = scrollY; S = Math.abs(y - S) > innerHeight * 6 ? y : S + (y - S) * (1 - Math.exp(-dt * 14)); if (Math.abs(y - S) < .3) S = y;
+  place(); size(resize); resize = false; const y = scrollY; S = Math.abs(y - S) > innerHeight * 6 ? y : S + (y - S) * (1 - Math.exp(-dt * 14)); if (Math.abs(y - S) < .3) S = y;
   mx += (tx - mx) * Math.min(1, dt * 3); my += (ty - my) * Math.min(1, dt * 3);
+  if (box !== home) {
+    // the night with the lighthouse to light, and the sunrise at the end of the page
+    const r = box.getBoundingClientRect(), up = clamp((innerHeight - r.top) / Math.min(r.height, innerHeight * 1.05));
+    lamp += ((lit.classList.contains("is-lit") ? 1 : 0) - lamp) * Math.min(1, dt * 2.2);
+    pose(1, 1, box === lit ? 21.6 : mix(5.5, 6.85, up * up), ms / 1000); reflect(); renderer.render(scene, camera); pace(raw); return;
+  }
   const f = clamp((S - geo.f[0]) / (geo.f[1] - innerHeight)), d = (S - geo.d[0]) / (geo.d[1] - innerHeight), g = clamp((S - geo.d[0] + innerHeight) / innerHeight);
   const st = window.swayDay ? window.swayDay(clamp(d), S) : 7; if (window.swayFilm) window.swayFilm(f);
   if (g !== lastG) { lastG = g; film.style.setProperty("--shade", clamp(1 - g * 2.2)); day.style.setProperty("--shade", clamp(g * 4 - 3)); }
-  pose(f, ss(0, 1, g), g <= 0 ? 0 : g < 1 ? mix(4.6, 7, g) : st, ms / 1000); reflect(); renderer.render(scene, camera);
+  pose(f, ss(0, 1, g), g <= 0 ? 0 : g < 1 ? mix(4.6, 7, g) : st, ms / 1000); reflect(); renderer.render(scene, camera); pace(raw);
+}
+function pace(raw) {
   // Slow machine: draw fewer pixels rather than fewer frames. If that does not help
   // (a display or power mode capped at 30 frames), go back to full sharpness for good.
   if (skip > 0) { skip--; return; }
@@ -267,7 +283,7 @@ function draw(ms) {
   slow += raw; if (++count < 40) return;
   const avg = slow / count; slow = count = 0;
   if (before && avg > before[0] * .92) { scale = before[1]; locked = resize = true; return; }
-  if (avg > 23 && scale > .5) { before = [avg, scale]; scale = Math.max(.5, scale * (avg > 40 ? .7 : .84)); resize = true; skip = 12; } else before = null;
+  if (avg > 23 && scale > .55) { before = [avg, scale]; scale = Math.max(.55, scale * (avg > 40 ? .7 : .84)); resize = true; skip = 12; } else before = null;
 }
 export async function start() {
   const loader = new T.GLTFLoader(); loader.setMeshoptDecoder(T.MeshoptDecoder);
@@ -278,6 +294,7 @@ export async function start() {
   new ResizeObserver(measure).observe(document.body); addEventListener("resize", measure);
   if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", e => { tx = e.clientX / innerWidth * 2 - 1; ty = 1 - e.clientY / innerHeight * 2; }, { passive: true });
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); seen = false; root.classList.remove("live3d"); root.classList.add("flat"); });
-  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen && !raf) { last = performance.now(); skip = 8; raf = requestAnimationFrame(draw); } }).observe(box);
+  const inView = new Set(), io = new IntersectionObserver(es => { es.forEach(e => inView[e.isIntersecting ? "add" : "delete"](e.target)); seen = inView.size > 0; if (seen && !raf) { last = performance.now(); skip = 8; raf = requestAnimationFrame(draw); } });
+  [home, lit, end].forEach(e => e && io.observe(e));
   S = scrollY; draw(performance.now()); root.classList.add("live3d");
 }

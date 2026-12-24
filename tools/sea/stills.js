@@ -1,0 +1,8 @@
+// Saves the fallback stills from the live scene as PNG. Serve the site on port 8123, then: node tools/sea/stills.js outdir
+const out=process.argv[2]||'.';
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+for(const [n,vw,vh,W,H] of [['land',960,540,3840,2160],['port',360,640,2160,3840]]){const p=await b.newPage({viewport:{width:vw,height:vh}});p.on('pageerror',e=>console.log(e.message));
+await p.route('**/sea.js*',async r=>{let s=fs.readFileSync('sea.js','utf8');s=s.replace('S = scrollY; draw(performance.now());',`window.__cap=(w,h,f,g,hour,b,l,t)=>{seen=false;box={home,lit,end}[b];lamp=l;renderer.setPixelRatio(1);renderer.setSize(w,h,false);camera.aspect=w/h;RT.setSize(w/2,h/2);starU.px.value=2;pose(f,g,hour,t);reflect();renderer.render(scene,camera);return canvas.toDataURL('image/png')};S = scrollY;`);await r.fulfill({body:s,contentType:'text/javascript'})});
+await p.goto('http://localhost:8123/');await p.waitForFunction(()=>window.__cap&&document.documentElement.classList.contains('live3d'),null,{timeout:60000});
+for(const [k,...a] of [['poster',0,0,0,'home',0,4],['off',1,1,21.6,'lit',0,4],['on',1,1,21.6,'lit',1,4],['dawn',1,1,6.85,'end',0,4],['morning',1,1,9.3,'home',0,4],['noon',1,1,13,'home',0,4],['dusk',1,1,18.5,'home',0,4],['night',1,1,22.8,'home',0,4]]){const t=Date.now();const d=await p.evaluate(([w,h,a])=>__cap(w,h,...a),[W,H,a]);fs.writeFileSync(`${out}/${n}_${k}.png`,Buffer.from(d.split(',')[1],'base64'));console.log(n,k,Date.now()-t)}await p.close()}await b.close()})()
+
