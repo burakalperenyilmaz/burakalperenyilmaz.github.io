@@ -202,7 +202,7 @@
   // ---- drawing
   function use(p) { gl.useProgram(p.p); gl.uniformMatrix4fv(p.u.VP, false, VP); gl.uniform3fv(p.u.eye, eye); gl.uniform1f(p.u.px, cv.height * cam.f * .5); gl.uniform1f(p.u.T, T); if (p.u.rip) gl.uniform4fv(p.u.rip, rip); }
   function draw() {
-    var d = Math.min(devicePixelRatio || 1, small ? 2 : 1.75) * q, w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+    var d = Math.min(devicePixelRatio || 1, 2) * q, w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     camera(); gl.viewport(0, 0, w, h);
     var e = m * m * (3 - 2 * m), glow = GLOW[from].map(function (v, j) { return v + (GLOW[to][j] - v) * e; }), pw = 1 - .45 * Math.sin(Math.PI * m) * (m < 1 ? 1 : 0);
@@ -219,7 +219,7 @@
   function tick(ms) {
     id = 0; if (!on) return; var now = ms / 1000, dt = Math.min(.05, last ? now - last : .016), real = last ? now - last : 0; last = now; T += dt;
     // slower than 40 frames a second for a while: fewer pixels
-    if (real > .025 && real < .3) { if (++slow > 40 && q > .55) { q -= .15; slow = 0; } } else if (slow > 0) slow -= .5;
+    if (real > .025 && real < .3) { if (++slow > 40 && q > .75) { q -= .15; slow = 0; } } else if (slow > 0) slow -= .5;
     if (m < 1) { m = Math.min(1, (T - t0) / DUR); if (m === 1) btn.removeAttribute("aria-disabled"); }
     else if (!touched && !down) { wait += dt; if (wait > 6.5) go(); }
     if (!down) { yaw += vy; vy *= .94; if (Math.abs(vy) < .0004) { if (touched && Math.abs(yaw) > Math.PI) yaw -= Math.round(yaw / TAU) * TAU; yaw += (Math.sin(T * .32) * .42 - yaw) * dt * .45; } }
