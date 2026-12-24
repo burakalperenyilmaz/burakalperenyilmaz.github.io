@@ -45,7 +45,9 @@
       gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, maskTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); maskReady = 1;
     }; im.src = cfg.base + "film/" + dir + "/mask.webp";
   }
-  function near(i) { for (var d = 0; d < N; d++) { if (blobs[i - d]) return i - d; if (blobs[i + d]) return i + d; } return -1; }
+  function below(i) { for (; i >= 0; i--) if (blobs[i]) return i; return -1; }
+  function above(i) { for (; i < N; i++) if (blobs[i]) return i; return -1; }
+  function near(i) { var a = below(Math.floor(i)), b = above(Math.ceil(i)); return a < 0 ? b : b < 0 ? a : i - a < b - i ? a : b; }
   function want(i) {
     if (i < 0 || bitmaps[i] || pending[i] || !blobs[i]) return;
     pending[i] = 1; var g = gen;
@@ -85,7 +87,7 @@
     var dpr = Math.min(window.devicePixelRatio || 1, port.matches ? 2 : 1.5), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; dirty = 1; }
   }
-  var cur = 0, shown = [-1, -1], mx = 0, my = 0, tx = 0, ty = 0, vis = true, raf = 0, last = 0;
+  var cur = 0, pos = 0, mx = 0, my = 0, tx = 0, ty = 0, vis = true, raf = 0, last = 0;
   function target() { var r = sec.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); }
   function captions(p) {
     caps.forEach(function (c) {
@@ -103,13 +105,16 @@
     captions(cur);
     if (!gl) return;
     size(); mx += (tx - mx) * .06; my += (ty - my) * .06;
-    var f = cur * (N - 1), a = near(Math.floor(f)), b = near(Math.min(N - 1, Math.floor(f) + 1)); if (a < 0) return;
-    var way = tg >= cur ? 1 : -1; want(a); want(b); for (var k = 1; k < 5; k++) want(near(Math.max(0, Math.min(N - 1, Math.floor(f) + k * way))));
+    // Come to rest on a real frame: half-way between two frames everything would show double.
+    var stop = near(tg * (N - 1)); if (stop < 0) return;
+    pos += (stop - pos) * (1 - Math.exp(-dt * 9)); if (Math.abs(stop - pos) < .02) pos = stop;
+    var f = pos, a = below(Math.floor(f)), b = above(Math.floor(f) + 1); if (a < 0) a = b; if (b < 0) b = a;
+    var way = stop >= pos ? 1 : -1; want(a); want(b); for (var k = 1; k < 5; k++) want(near(Math.max(0, Math.min(N - 1, Math.floor(f) + k * way))));
     trim(Math.floor(f));
     var ok;
     if (up[1] === a && up[0] === b) ok = 2; else if (up[0] === a && put(1, b)) ok = 1; else if (up[1] === a && put(0, b)) ok = 2; else if (up[1] === b && put(0, a)) ok = 1; else if (up[0] === b && put(1, a)) ok = 2; else if (bitmaps[a] && bitmaps[b]) { put(0, a); put(1, b); ok = 1; }
     var A = up[0], B = up[1]; if (A < 0) return; if (B < 0) B = A;
-    var mixv = !ok ? 0 : a === b ? (ok === 1 ? 0 : 1) : clamp((f - a) / (b - a)); if (ok === 2 && a !== b) mixv = 1 - mixv; if (up[1] < 0) mixv = 0;
+    var mixv = !ok ? 0 : a === b ? (ok === 1 ? 0 : 1) : ease((f - a) / (b - a)); if (ok === 2 && a !== b) mixv = 1 - mixv; if (up[1] < 0) mixv = 0;
     var ca = cv.width / cv.height, ia = W / H, sx = 1, sy = 1; if (ca > ia) sy = ia / ca; else sx = ca / ia;
     sx *= .985; sy *= .985;
     gl.viewport(0, 0, cv.width, cv.height);
@@ -121,6 +126,6 @@
   if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", function (e) { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   addEventListener("scroll", function () { wake(); }, { passive: true, once: true });
   start(); port.addEventListener("change", start);
-  cur = target();
+  cur = target(); pos = cur * (N - 1);
   new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis && !raf) { last = 0; raf = requestAnimationFrame(draw); } }).observe(sec);
 })();
