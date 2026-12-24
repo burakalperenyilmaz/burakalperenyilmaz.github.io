@@ -1,263 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sway — AI focus coach and app blocker</title>
-  <meta name="description" content="Sway blocks distracting apps, starts your routines on its own, and tests what it learns about you against your real focus blocks. Free on the App Store." />
-  <meta name="theme-color" content="#020403" />
-  <meta name="robots" content="index, follow" />
-  <meta name="apple-itunes-app" content="app-id=6758890250" />
-  <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="apple-touch-icon" href="/assets/app-icon.png" />
-  <link rel="canonical" href="https://swayfocus.com/en/" />
-  <link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/" />
-  <link rel="alternate" hreflang="en" href="https://swayfocus.com/en/" />
-  <link rel="alternate" hreflang="x-default" href="https://swayfocus.com/en/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css" />
-  <meta property="og:title" content="Sway — AI focus coach and app blocker" />
-  <meta property="og:description" content="The focus coach that learns you. Free for iPhone." />
-  <meta property="og:image" content="https://swayfocus.com/assets/og-image.png" />
-  <meta property="og:url" content="https://swayfocus.com/en/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="en_US" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Sway — AI focus coach and app blocker" />
-  <meta name="twitter:description" content="The focus coach that learns you. Free for iPhone." />
-  <meta name="twitter:image" content="https://swayfocus.com/assets/og-image.png" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Sway: Screen Time & AI Focus", "operatingSystem": "iOS", "applicationCategory": "ProductivityApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://apps.apple.com/app/id6758890250", "description": "Sway blocks distracting apps, starts your routines on its own, and tests what it learns about you against your real focus blocks. Free on the App Store.", "inLanguage": "en"}</script>
-  <script>document.documentElement.classList.add("js")</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sway: the focus coach that learns you</title>
+  <meta name="description" content="Sway blocks the apps that distract you, starts your routines by itself and tests what it learns on your own focus blocks. For iPhone.">
+  <meta name="theme-color" content="#03110f">
+  <meta name="robots" content="index, follow">
+  <meta name="apple-itunes-app" content="app-id=6758890250">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/app-icon.png">
+  <link rel="canonical" href="https://swayfocus.com/en/">
+  <link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/">
+  <link rel="alternate" hreflang="en" href="https://swayfocus.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://swayfocus.com/en/">
+  <link rel="preload" href="../assets/fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/film/land/000.webp" as="image" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="preload" href="../assets/film/port/000.webp" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="stylesheet" href="../home.css">
+  <meta property="og:title" content="Sway: the focus coach that learns you">
+  <meta property="og:description" content="The noise goes under. The lighthouse lights up. A focus coach for iPhone.">
+  <meta property="og:image" content="https://swayfocus.com/assets/og-image-2.jpg">
+  <meta property="og:url" content="https://swayfocus.com/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sway: the focus coach that learns you">
+  <meta name="twitter:description" content="The noise goes under. The lighthouse lights up. A focus coach for iPhone.">
+  <meta name="twitter:image" content="https://swayfocus.com/assets/og-image-2.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Sway: Screen Time & AI Focus", "operatingSystem": "iOS", "applicationCategory": "ProductivityApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://apps.apple.com/app/id6758890250", "description": "Sway blocks the apps that distract you, starts your routines by itself and tests what it learns on your own focus blocks. For iPhone.", "inLanguage": "en"}</script>
+  <script>(function(d){d.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("still")})(document.documentElement)</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="site">
-    <nav class="nav" aria-label="Primary">
-      <div class="container nav-inner">
-        <a href="/en/" class="logo" aria-label="Sway">
-          <img src="/assets/app-icon.png" alt="" width="42" height="42" />
-          <span>SWA<b>Y</b></span>
-        </a>
-        <div class="nav-links">
-          <a href="#routines">Routines</a>
-          <a href="#learns">How it learns</a>
-          <a href="#screens">Screens</a>
-          <a href="#privacy">Privacy</a>
-        </div>
-        <div class="nav-end">
-          <div class="lang-switch" role="group" aria-label="Language">
-            <a href="/" data-lang="pt" hreflang="pt-BR">PT</a>
-            <a href="/en/" data-lang="en" aria-current="true" hreflang="en">EN</a>
-          </div>
-          <a class="nav-pill" href="https://apps.apple.com/app/id6758890250" rel="noopener">Download</a>
-        </div>
-      </div>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="./" aria-label="Sway"><img src="../assets/app-icon.png" alt="" width="36" height="36"><span>Sway</span></a>
+    <nav aria-label="Main">
+      <a href="#dia">One day</a><a href="#gemeo">Your twin</a><a href="#mar">Company</a><a href="#noite">Night</a><a href="#preco">Price</a>
     </nav>
-
-    <div class="lang-hint" id="langHint" hidden>
-      <div class="container lang-hint-inner">
-        <span>Ler esta página em português?</span>
-        <a href="/" data-lang="pt">Português →</a>
-        <button type="button" id="langHintClose" aria-label="Close">×</button>
-      </div>
+    <div class="nav-end">
+      <div class="langs" role="group" aria-label="Language"><a href="../" data-lang="pt" hreflang="pt-BR" lang="pt-BR">PT</a><a href="./" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a></div>
+      <a class="get" href="https://apps.apple.com/app/id6758890250" rel="noopener">Download</a>
     </div>
+  </header>
+  <div class="hint" id="langHint" hidden><span>Ler esta página em português?</span><a href="../" data-lang="pt">Português</a><button type="button" id="langHintClose" aria-label="Close">×</button></div>
 
-    <main id="main">
-      <header class="hero">
-        <div class="orbit" aria-hidden="true"></div>
-        <div class="container hero-grid">
-          <div class="reveal">
-            <div class="eyebrow"><span class="dot"></span>Now on the App Store for iPhone</div>
-            <h1>The focus coach that <span class="glow-text">learns you.</span></h1>
-            <p class="hero-copy">Sway blocks the apps that pull you away, runs your routines on its own, and tests what it learns about you against your real focus blocks.</p>
-            <div class="actions">
-              <a class="btn-store" href="https://apps.apple.com/app/id6758890250" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a>
-              <a class="btn btn-secondary" href="#learns">See how it works</a>
-            </div>
-            <div class="note">Free to download · Optional Premium · iPhone</div>
-          </div>
-          <div class="hero-visual reveal">
-            <div class="visual-glow" aria-hidden="true"></div>
-            <div class="side-phone side-left"><img src="/assets/screen-reading-en.webp" width="892" height="1896" alt="After a block: what Sway noticed, the next step and prediction progress" loading="lazy" decoding="async" /></div>
-            <div class="phone"><img src="/assets/screen-twin-en.webp" width="892" height="1896" alt="Sway&#x27;s You tab: the digital twin, today&#x27;s reading and the next step" fetchpriority="high" decoding="async" /></div>
-            <div class="side-phone side-right"><img src="/assets/screen-letter-en.webp" width="892" height="1896" alt="Sway&#x27;s weekly letter with blocks, focus time and what it learned" loading="lazy" decoding="async" /></div>
-          </div>
+  <main id="main">
+    <section class="film" id="film">
+      <div class="stage">
+        <picture class="poster"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/film/port/000.webp"><img src="../assets/film/land/000.webp" alt="" width="1536" height="864" fetchpriority="high"></picture>
+        <canvas id="filmCanvas" aria-hidden="true"></canvas>
+        <div class="cap cap0" data-cap="-1,.13">
+          <h1>The focus coach that learns you</h1>
+          <p class="lead">Sway closes the apps that distract you, starts your routines on time and tests what it learns on your own focus blocks.</p>
+          <div class="cta"><a class="store " href="https://apps.apple.com/app/id6758890250" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a><p class="fine">Your first 3 blocks are free. No payment details.</p></div>
         </div>
-      </header>
+        <div class="cap cap1" data-cap=".19,.41"><h2>The noise goes under</h2><p>When a block starts, the apps you chose close. There is nothing left to resist.</p></div>
+        <div class="cap cap2" data-cap=".49,.68"><h2>Other lights appear</h2><p>They are people focusing at the same time as you. No camera, no chat, no ranking.</p></div>
+        <div class="cap cap3" data-cap=".80,2"><h2>And the lighthouse lights up</h2><p>Everyone’s minutes add up to one goal for the week. When you reach it, the light is yours together.</p></div>
+        <p class="cue" aria-hidden="true"><i></i>Scroll and watch the noise sink</p>
+      </div>
+    </section>
 
-      <div class="strip">
-        <div class="container strip-inner">
-          <div class="strip-item"><strong>App blocking</strong>The apps you choose, blocked at the right time.</div>
-          <div class="strip-item"><strong>Automatic routines</strong>They start on time, without opening the app.</div>
-          <div class="strip-item"><strong>Tested predictions</strong>Sway tells you when it was right and when it was wrong.</div>
-          <div class="strip-item"><strong>On-device privacy</strong>Raw Screen Time data stays on your iPhone.</div>
+    <section class="day" id="dia" aria-labelledby="dayh">
+      <div class="stage">
+        <div class="skies" aria-hidden="true"><picture class="sky" data-i="0"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/day/port_dawn.webp"><img src="../assets/day/land_dawn.webp" alt="" decoding="async" loading="lazy"></picture><picture class="sky" data-i="1"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/day/port_morning.webp"><img src="../assets/day/land_morning.webp" alt="" decoding="async" loading="lazy"></picture><picture class="sky" data-i="2"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/day/port_noon.webp"><img src="../assets/day/land_noon.webp" alt="" decoding="async" loading="lazy"></picture><picture class="sky" data-i="3"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/day/port_dusk.webp"><img src="../assets/day/land_dusk.webp" alt="" decoding="async" loading="lazy"></picture><picture class="sky" data-i="4"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/day/port_night.webp"><img src="../assets/day/land_night.webp" alt="" decoding="async" loading="lazy"></picture></div>
+        <div class="day-in">
+          <div class="day-copy">
+            <h2 id="dayh">One day with Sway</h2>
+            <div class="clock" aria-hidden="true" data-clock>07:00</div>
+            <ol class="stops"><li data-i="0"><time>07:00</time><h3>Morning, and only one question</h3><p>Your sleep window ends and Sway asks one thing: how did you wake up?</p></li><li data-i="1"><time>09:00</time><h3>The block starts without you opening anything</h3><p>On time, the routine begins by itself and the apps close. If it started by itself, it counts.</p></li><li data-i="2"><time>13:00</time><h3>Lunch is lunch</h3><p>Outside your blocks, your apps stay open. Sway protects hours. It does not police your day.</p></li><li data-i="3"><time>18:30</time><h3>Your hand goes to the app by itself</h3><p>Instead of the feed you see the goal you wrote. No scolding.</p></li><li data-i="4"><time>22:45</time><h3>The night closes</h3><p>Your sleep window starts, apps stay locked until morning and a quiet sound plays if you want one.</p></li></ol>
+          </div>
+          <div class="device" aria-hidden="true"><div class="glass"><div class="island"></div><div class="scr s-wake"><div class="note"><b>Good morning</b><p>Your window is done. How did you wake up?</p><div class="chips"><span>Tired</span><span>Okay</span><span class="on">Rested</span></div></div></div><div class="scr s-focus"><div class="dial"><img src="../assets/core.webp" width="640" height="640" alt=""><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle class="arc" cx="100" cy="100" r="92" pathLength="100"/></svg></div><div class="t" data-timer>25:00</div><p>Morning focus</p><small>ends at 9:25</small><div class="apps off"><i class="app" style="--c:#e0285a"><svg viewBox="0 0 24 24"><path d="M12 19.500S4.500 15 4.500 9.500a4 4 0 0 1 7.500-2 4 4 0 0 1 7.500 2C19.500 15 12 19.500 12 19.500z"/></svg></i><i class="app" style="--c:#e23a24"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></i><i class="app" style="--c:#1fa968"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v6a2.500 2.500 0 0 1-2.500 2.500H11l-4 4v-4a2 2 0 0 1-2-2z"/></svg></i></div><small>3 apps closed</small></div><div class="scr s-open"><div class="apps"><i class="app" style="--c:#e0285a"><svg viewBox="0 0 24 24"><path d="M12 19.500S4.500 15 4.500 9.500a4 4 0 0 1 7.500-2 4 4 0 0 1 7.500 2C19.500 15 12 19.500 12 19.500z"/></svg></i><i class="app" style="--c:#e23a24"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></svg></i><i class="app" style="--c:#1fa968"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v6a2.500 2.500 0 0 1-2.500 2.500H11l-4 4v-4a2 2 0 0 1-2-2z"/></svg></i></div><b>Your apps are open</b><p>No block right now</p><small>Next: 18:00, reading</small></div><div class="scr s-shield"><div class="dial"><img src="../assets/core.webp" width="640" height="640" alt=""></div><b>This app is resting</b><p>Reading in progress, ends at 18:50</p><p class="g">Your goal: finish the book</p><span class="btnlike">Back to what I was doing</span></div><div class="scr s-sleep"><img class="mn" src="../assets/moon.webp" width="640" height="640" alt=""><b>22:45 <i>→</i> 7:00</b><p>Sleep window</p><small>Apps locked until 7:00</small><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Rain, low volume</small></div></div></div>
+          <div class="scrub"><label for="hour">Time of day</label><input id="hour" type="range" min="0" max="400" value="0" step="1" aria-valuetext="07:00"><span>Drag the hours or keep scrolling</span></div>
         </div>
       </div>
+    </section>
 
-      <section id="routines">
-        <div class="container editorial reveal">
-          <div class="editorial-media"><div class="editorial-phone"><img src="/assets/screen-shield-en.webp" width="892" height="1896" alt="Block screen: Instagram is resting during the Morning Focus routine" loading="lazy" decoding="async" /></div></div>
-          <div class="editorial-copy">
-            <div class="kicker">Routines</div>
-            <h2>Routines that start on their own.</h2>
-            <p class="section-copy">Set up a routine once and Sway handles the rest. When the time comes it starts, and the apps you picked are blocked. No motivation required, no need to remember to open the app.</p>
-            <div class="copy-list">
-              <div class="copy-line">A morning focus block, an afternoon break, an evening wind-down.</div>
-              <div class="copy-line">If a routine started on its own, it counts. Not opening Sway is not a miss.</div>
-              <div class="copy-line">The goal is simple: less phone on autopilot, more real habit.</div>
-            </div>
-          </div>
-        </div>
-      </section>
+    <section class="modes" aria-labelledby="modesh">
+      <h2 id="modesh">You decide how firm it is</h2>
+      <div class="mode-row"><article style="--n:1"><div class="lock" aria-hidden="true"><i></i><i></i><i></i></div><h3>Easy</h3><p>Short breaks when you want them. A blocked app opens after a 5-second pause.</p></article><article style="--n:2"><div class="lock" aria-hidden="true"><i></i><i></i><i></i></div><h3>Harder</h3><p>Every early open takes a longer wait. At most 3 per window.</p></article><article style="--n:3"><div class="lock" aria-hidden="true"><i></i><i></i><i></i></div><h3>No breaks</h3><p>No early exits. You keep one emergency pass a week, or you ask a friend to let you out.</p></article></div>
+    </section>
 
-      <section id="learns">
-        <div class="container editorial reveal">
-          <div class="editorial-copy order-first">
-            <div class="kicker">How it learns</div>
-            <h2>Predictions about you, tested in real life.</h2>
-            <p class="section-copy">Sway watches your focus blocks and forms up to 3 predictions about how you work. Then it tests each one against the blocks that follow and tells you honestly: held, or “I was wrong”.</p>
-            <div class="steps">
-              <div class="step"><span>01</span><div><strong>Observes</strong>Your real blocks, not a long questionnaire.</div></div>
-              <div class="step"><span>02</span><div><strong>Predicts</strong>Up to 3 predictions about your focus rhythm.</div></div>
-              <div class="step"><span>03</span><div><strong>Tests</strong>Each prediction is confirmed or dropped by your next blocks.</div></div>
-            </div>
-          </div>
-          <div class="editorial-media"><div class="editorial-phone"><img src="/assets/screen-guesses-en.webp" width="892" height="1896" alt="The guesses Sway is testing, with the evidence for each" loading="lazy" decoding="async" /></div></div>
-        </div>
-      </section>
-
-      <section>
-        <div class="container editorial reveal">
-          <div class="editorial-media"><div class="editorial-phone"><img src="/assets/screen-reading-en.webp" width="892" height="1896" alt="After a block: what Sway noticed, the next step and prediction progress" loading="lazy" decoding="async" /></div></div>
-          <div class="editorial-copy">
-            <div class="kicker">After every block</div>
-            <h2>A next step, not a lecture.</h2>
-            <p class="section-copy">When a block ends, Sway tells you what it noticed and what to do next. When a pattern repeats, it suggests a 3-day experiment, like putting your phone in another room, and you decide whether it becomes a rule.</p>
-            <div class="copy-list">
-              <div class="copy-line">A short reading after every block.</div>
-              <div class="copy-line">Every week, a letter about what Sway learned about you.</div>
-              <div class="copy-line">What works becomes a rule. What doesn&#x27;t gets left behind.</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="screens">
-        <div class="container reveal">
-          <div class="section-head">
-            <div class="kicker">Screens</div>
-            <h2>Five moments. One calm focus system.</h2>
-            <p class="section-copy">A look at Sway on iPhone.</p>
-          </div>
-          <div class="gallery-wrap">
-            <div class="screens">
-              <article class="screen-tile">
-                <img src="/assets/screen-twin-en.webp" width="892" height="1896" alt="Sway&#x27;s You tab: the digital twin, today&#x27;s reading and the next step" loading="lazy" decoding="async" />
-                <div class="screen-caption"><h3>Your twin</h3><p>What Sway has learned about you.</p></div>
-              </article>
-              <article class="screen-tile">
-                <img src="/assets/screen-guesses-en.webp" width="892" height="1896" alt="The guesses Sway is testing, with the evidence for each" loading="lazy" decoding="async" />
-                <div class="screen-caption"><h3>Guesses</h3><p>Tested against your next blocks.</p></div>
-              </article>
-              <article class="screen-tile">
-                <img src="/assets/screen-reading-en.webp" width="892" height="1896" alt="After a block: what Sway noticed, the next step and prediction progress" loading="lazy" decoding="async" />
-                <div class="screen-caption"><h3>After a block</h3><p>What Sway noticed and the next step.</p></div>
-              </article>
-              <article class="screen-tile">
-                <img src="/assets/screen-letter-en.webp" width="892" height="1896" alt="Sway&#x27;s weekly letter with blocks, focus time and what it learned" loading="lazy" decoding="async" />
-                <div class="screen-caption"><h3>Weekly letter</h3><p>What Sway learned this week.</p></div>
-              </article>
-              <article class="screen-tile">
-                <img src="/assets/screen-shield-en.webp" width="892" height="1896" alt="Block screen: Instagram is resting during the Morning Focus routine" loading="lazy" decoding="async" />
-                <div class="screen-caption"><h3>Blocking</h3><p>Apps rest while your routine runs.</p></div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div class="container statement reveal">
-          <div class="statement-card">
-            <img src="/assets/app-icon.png" alt="" width="84" height="84" loading="lazy" />
-            <h3>The moment before you drift is where Sway works.</h3>
-          </div>
-          <div class="explain">
-            <article class="explain-row"><span>01</span><h3>Less pressure</h3><p>Sway doesn&#x27;t try to shame you into discipline. It helps you start again with a small next step.</p></article>
-            <article class="explain-row"><span>02</span><h3>Learns you</h3><p>Every block teaches something. Sway turns it into predictions and experiments.</p></article>
-            <article class="explain-row"><span>03</span><h3>Honest when wrong</h3><p>When a prediction doesn&#x27;t hold, Sway says “I was wrong” and adjusts.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section id="privacy">
-        <div class="container reveal">
-          <div class="privacy-panel">
-            <div class="privacy-grid">
-              <div>
-                <div class="kicker">Privacy</div>
-                <h2>Rules decide. AI only writes.</h2>
-                <p class="section-copy">Sway&#x27;s findings and verdicts are decided by rules that run on your iPhone. AI only picks what to show and writes it clearly. It doesn&#x27;t make up conclusions about you.</p>
-              </div>
-              <div class="privacy-list">
-                <div class="privacy-item"><strong>Screen Time stays on device</strong>Raw Screen Time data and app names are not sent to AI.</div>
-                <div class="privacy-item"><strong>Only what&#x27;s needed</strong>AI receives aggregated data and the goals you share, with your consent.</div>
-                <div class="privacy-item"><strong>You can turn it off</strong>Cloud AI processing can be switched off in Settings.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq">
-        <div class="container faq reveal">
-          <div class="section-head">
-            <div class="kicker">FAQ</div>
-            <h2>Quick answers.</h2>
-            <p class="section-copy">Short answers before you download.</p>
-          </div>
-          <div class="faq-list">
-            <details open><summary>Is Sway just another app blocker?</summary><p>No. Blocking is one part. Sway is a focus coach: routines that start on their own, predictions about your rhythm, short experiments and a weekly letter.</p></details>
-            <details><summary>How does Sway use AI?</summary><p>Rules on your iPhone decide the findings and whether a prediction held. AI chooses what to show and writes the daily comment and the weekly letter.</p></details>
-            <details><summary>Does Sway send my Screen Time data to AI?</summary><p>No. Raw Screen Time data and app names stay on your device. AI only receives aggregated data and the goals you share, and cloud processing can be turned off in Settings.</p></details>
-            <details><summary>What if I don&#x27;t open the app?</summary><p>Your routines start on time and the apps you chose are blocked anyway. A routine that started on its own counts.</p></details>
-            <details><summary>How much does it cost?</summary><p>Sway is free to download. Detailed readings, experiments and the weekly letter are part of Premium, an optional subscription.</p></details>
-            <details><summary>Which languages?</summary><p>English, Portuguese, Spanish, French, German, Japanese, Simplified Chinese and Turkish.</p></details>
-          </div>
-        </div>
-      </section>
-
-      <section class="cta" id="download">
-        <div class="container reveal">
-          <div class="cta-panel">
-            <img src="/assets/app-icon.png" alt="" width="78" height="78" loading="lazy" />
-            <h2>Start with one calmer focus block.</h2>
-            <p>Download Sway, pick the apps that pull you away, and let your first routine run on its own.</p>
-            <a class="btn-store btn-store-lg" href="https://apps.apple.com/app/id6758890250" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container footer-inner">
-        <a href="/en/" class="logo">
-          <img src="/assets/app-icon.png" alt="" width="42" height="42" loading="lazy" />
-          <span>SWA<b>Y</b></span>
-        </a>
-        <div class="footer-links">
-          <a href="/privacy.html">Privacy</a>
-          <a href="/support.html">Support</a>
-          <a href="/terms.html">Terms</a>
-          <a href="mailto:hello@swayfocus.com">Contact</a>
-          <a href="/" data-lang="pt" hreflang="pt-BR">Português</a>
-        </div>
-        <div class="footer-copy">© 2026 Sway</div>
+    <section class="twin" id="gemeo" aria-labelledby="twinh">
+      <div class="twin-view"><canvas id="twin" aria-hidden="true"></canvas><p class="help">Drag to turn. Touch a light.</p></div>
+      <div class="twin-copy">
+        <h2 id="twinh">A twin drawn from your blocks</h2>
+        <p>In the app, everyone gets a shape of their own. The lights on it are what Sway knows about your focus, and where it learned that.</p>
+        <div class="knots" role="group"><button type="button" class="knot k0" data-k="0" aria-pressed="false"><i></i>You told it</button><button type="button" class="knot k1" data-k="1" aria-pressed="true"><i></i>A guess being tested</button><button type="button" class="knot k2" data-k="2" aria-pressed="false"><i></i>It has repeated</button><p id="knotText" aria-live="polite">Days that start late need a shorter start.</p></div>
+        <form class="name" onsubmit="return false"><label for="nm">Type a name to see another shape</label><input id="nm" type="text" maxlength="24" placeholder="Your name" autocomplete="off" spellcheck="false"><small>Example. In the app, the shape is drawn for you alone.</small></form>
       </div>
-    </footer>
-  </div>
-  <script src="/site.js" defer></script>
+    </section>
+
+    <section class="guess" aria-labelledby="guessh">
+      <div class="guess-copy"><h2 id="guessh">It makes a guess, then checks</h2><p>Choose how the next three blocks ended.</p></div>
+      <div class="gcard" id="gcard"><div class="gtop"><span>A guess being tested</span><em>Demo</em></div>
+        <p class="gq">Once a block gets past minute 5, you finish it.</p>
+        <div class="gbar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="gstate" aria-live="polite">Block 1 of 3</p>
+        <div class="gact"><button type="button" data-g="1">I finished</button><button type="button" data-g="0">I stopped early</button><button type="button" data-g="r" hidden>Test again</button></div>
+      </div>
+    </section>
+
+    <section class="letter" aria-labelledby="letterh">
+      <div class="letter-copy"><h2 id="letterh">A letter, every week</h2><p>After each block you get a short reading and one next step. At the end of the week, a letter about what worked and what changed.</p>
+        <ol class="exp"><li><h3>A pattern repeats</h3><p>Blocks with the phone in another room get finished.</p></li><li><h3>Sway suggests an experiment</h3><p>Three days, one change.</p></li><li><h3>It worked, so it becomes a rule</h3><p>No change? It says that too.</p></li></ol></div>
+      <div class="letter-view" id="phones"><img class="ph a" src="../assets/screen-reading-en.webp" width="892" height="1896" loading="lazy" decoding="async" alt="The screen after a block, with what Sway noticed and the next step"><img class="ph b" src="../assets/screen-letter-en.webp" width="892" height="1896" loading="lazy" decoding="async" alt="Sway’s weekly letter, with blocks, focus time and what it learned"></div>
+    </section>
+
+    <section class="sea" id="mar" aria-labelledby="seah">
+      <div class="sea-scene" id="sea">
+        <picture class="off"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/day/port_off.webp"><img src="../assets/day/land_off.webp" alt="" loading="lazy" decoding="async"></picture>
+        <picture class="onn"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/day/port_on.webp"><img src="../assets/day/land_on.webp" alt="" loading="lazy" decoding="async"></picture>
+        <canvas id="beam" aria-hidden="true"></canvas>
+        <div class="floaters" id="floaters" aria-hidden="true"><div class="fl f0"><img src="../assets/lights/light_1.webp" width="320" height="320" alt=""><img class="refl" src="../assets/lights/light_1.webp" width="320" height="320" alt=""><span>Tide</span></div><div class="fl f1"><img src="../assets/lights/light_3.webp" width="320" height="320" alt=""><img class="refl" src="../assets/lights/light_3.webp" width="320" height="320" alt=""><span>Breeze</span></div><div class="fl f2"><img src="../assets/lights/light_9.webp" width="320" height="320" alt=""><img class="refl" src="../assets/lights/light_9.webp" width="320" height="320" alt=""><span>Otter</span></div><div class="fl f3"><img src="../assets/lights/light_2.webp" width="320" height="320" alt=""><img class="refl" src="../assets/lights/light_2.webp" width="320" height="320" alt=""><span>You</span></div></div>
+        <div class="sea-copy"><h2 id="seah">Focus next to someone</h2><p>Here, people are lights on the sea. Pick yours and add a block to the lighthouse.</p></div>
+        <div class="dock">
+          <div class="picker" role="radiogroup" aria-label="Pick your light"><button type="button" role="radio" aria-checked="false" tabindex="-1" data-l="0" aria-label="Buoy" title="Buoy"><img src="../assets/lights/light_0.webp" width="320" height="320" alt="" loading="lazy"></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-l="1" aria-label="Lantern" title="Lantern"><img src="../assets/lights/light_1.webp" width="320" height="320" alt="" loading="lazy"></button><button type="button" role="radio" aria-checked="true" tabindex="0" data-l="2" aria-label="Moon" title="Moon"><img src="../assets/lights/light_2.webp" width="320" height="320" alt="" loading="lazy"></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-l="3" aria-label="Drop" title="Drop"><img src="../assets/lights/light_3.webp" width="320" height="320" alt="" loading="lazy"></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-l="4" aria-label="Gem" title="Gem"><img src="../assets/lights/light_4.webp" width="320" height="320" alt="" loading="lazy"></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-l="5" aria-label="Pebbles" title="Pebbles"><img src="../assets/lights/light_5.webp" width="320" height="320" alt="" loading="lazy"></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-l="6" aria-label="Shell" title="Shell"><img src="../assets/lights/light_6.webp" width="320" height="320" alt="" loading="lazy"></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-l="7" aria-label="Ring" title="Ring"><img src="../assets/lights/light_7.webp" width="320" height="320" alt="" loading="lazy"></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-l="8" aria-label="Flame" title="Flame"><img src="../assets/lights/light_8.webp" width="320" height="320" alt="" loading="lazy"></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-l="9" aria-label="Jellyfish" title="Jellyfish"><img src="../assets/lights/light_9.webp" width="320" height="320" alt="" loading="lazy"></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-l="10" aria-label="Star" title="Star"><img src="../assets/lights/light_10.webp" width="320" height="320" alt="" loading="lazy"></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-l="11" aria-label="Planet" title="Planet"><img src="../assets/lights/light_11.webp" width="320" height="320" alt="" loading="lazy"></button></div>
+          <div class="goal"><div class="gline"><span>This week’s goal</span><b id="goalNum">14 h 10 / 15 h</b></div><div class="meter"><i id="goalBar"></i></div><button type="button" id="addMin">Add 25 minutes</button><p id="goalState" aria-live="polite">50 min to go</p></div>
+        </div>
+      </div>
+      <div class="ways"><article><h3>Meet someone</h3><p>Your block starts right away, near people who are focusing too. They see your light and your topic, never your name.</p></article><article><h3>With friends</h3><p>Everyone starts in the same second. Latecomers join for the time that is left.</p></article><article><h3>Beside a friend</h3><p>A friend is already in a block? Start next to them. Your light shows up on their screen without interrupting.</p></article></div>
+      <p class="sea-note">Friends see your focus time this week and when you are in a block. They never see your apps or routines.</p>
+    </section>
+
+    <section class="night" id="noite" aria-labelledby="nighth">
+      <canvas id="nightFx" aria-hidden="true"></canvas>
+      <img class="bigmoon" src="../assets/moon.webp" width="640" height="640" alt="" loading="lazy">
+      <div class="night-in"><h2 id="nighth">Make your own night</h2><p>Mix the sounds and listen right here. In the app they play while your sleep window keeps the apps closed.</p>
+        <div class="mixer"><label class="ch"><input type="range" min="0" max="100" value="60" data-s="0" aria-label="Rain"><span>Rain</span></label><label class="ch"><input type="range" min="0" max="100" value="35" data-s="1" aria-label="Waves"><span>Waves</span></label><label class="ch"><input type="range" min="0" max="100" value="45" data-s="2" aria-label="Campfire"><span>Campfire</span></label><label class="ch"><input type="range" min="0" max="100" value="0" data-s="3" aria-label="White noise"><span>White noise</span></label></div>
+        <button type="button" class="play" id="play" aria-pressed="false"><i></i><span>Listen</span></button>
+        <p class="small">Also in the app: original sleep stories, 4-7-8 breathing and separate windows for weekdays and weekends.</p></div>
+    </section>
+
+    <section class="year" aria-labelledby="yearh">
+      <div class="year-copy"><h2 id="yearh">At the end of the year, one ring</h2><p>Every line is a day. The longer the line, the longer you focused. It is made on your phone and nobody sees it unless you share it.</p></div>
+      <div class="year-view"><canvas id="ring" aria-hidden="true"></canvas><small>Sample data</small></div>
+    </section>
+
+    <section class="priv" id="privacidade" aria-labelledby="privh"><h2 id="privh">Rules decide. AI only writes.</h2>
+      <div class="priv-row"><article><h3>Screen time stays on your iPhone</h3><p>Raw Screen Time data and app names are not sent to the AI.</p></article><article><h3>AI gets only what it needs</h3><p>Aggregated data and the goals you enter, with your consent.</p></article><article><h3>You can turn it off</h3><p>Cloud AI processing can be disabled in Settings.</p></article></div></section>
+
+    <section class="price" id="preco" aria-labelledby="priceh">
+      <div class="price-a"><h2 id="priceh">Start with 3 free blocks</h2><div class="three" aria-hidden="true"><i></i><i></i><i></i></div><p>No payment details and no automatic charge. After that, Sway needs Pro, a subscription. Your plan and your data stay where they are.</p><a class="store " href="https://apps.apple.com/app/id6758890250" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a></div>
+      <div class="price-b"><img src="../assets/gift.webp" width="1080" height="1080" alt="The number 30 in green glass above water" loading="lazy" decoding="async"><div><h3>30 days of Pro for each of you</h3><p>Invite a friend: they get 30 days and so do you. On your tenth invite, Pro is yours for good.</p></div></div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faqh"><h2 id="faqh">Quick questions</h2><div><details><summary>Is Sway just another app blocker?</summary><p>No. Blocking is one part. Sway also starts your routines by itself, tests guesses about your rhythm, suggests short experiments and writes you a letter every week.</p></details><details><summary>What if I don’t open the app?</summary><p>Your routines start on time and the apps you chose close anyway. A routine that started by itself counts.</p></details><details><summary>Who sees me when I focus with strangers?</summary><p>Nobody sees your name. People see your light and your topic. There is no chat, photo or camera, and you can block or report anyone.</p></details><details><summary>Does Sway send my screen time to the AI?</summary><p>No. Raw data and app names stay on the device. The AI gets aggregated data and the goals you enter, and you can turn that off in Settings.</p></details><details><summary>How much does it cost?</summary><p>The download is free and so are your first 3 blocks. After that, Sway needs Pro. You see the price in the app before you subscribe, and you can cancel anytime.</p></details><details><summary>Which languages?</summary><p>English, Portuguese, Spanish, French, German, Japanese, Simplified Chinese and Turkish.</p></details></div></section>
+
+    <section class="end" id="download" aria-labelledby="endh">
+      <picture aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="../assets/day/port_dawn.webp"><img src="../assets/day/land_dawn.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div><h2 id="endh">Tomorrow morning can start by itself</h2><p>Choose the apps, choose the hour and leave the rest to Sway.</p><a class="store dark" href="https://apps.apple.com/app/id6758890250" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small>App Store</span></a></div>
+    </section>
+  </main>
+
+  <footer><a class="logo" href="./" aria-label="Sway"><img src="../assets/app-icon.png" alt="" width="36" height="36" loading="lazy"><span>Sway</span></a>
+    <nav><a href="../privacy.html">Privacy</a><a href="../support.html">Support</a><a href="../terms.html">Terms</a><a href="mailto:hello@swayfocus.com">Contact</a><a href="../" data-lang="pt">Português</a></nav><small>© 2026 Sway</small></footer>
+
+  <script type="application/json" id="cfg">{"base": "../assets/", "lang": "en", "knots": [["You told it", "Deep work is what you want time back for."], ["A guess being tested", "Days that start late need a shorter start."], ["It has repeated", "You finish afternoon blocks. Seen in 6 of 8."]], "g": {"gof": "Block {n} of 3", "gheld": "My guess held.", "gclosed": "My guess didn’t hold. I closed this test.", "guess": "Once a block gets past minute 5, you finish it."}, "sea": {"togo": "{t} to go", "lit": "Lit this week. You did it together.", "you": "You", "add": "Add 25 minutes", "relight": "Put it out and try again"}, "lights": ["Buoy", "Lantern", "Moon", "Drop", "Gem", "Pebbles", "Shell", "Ring", "Flame", "Jellyfish", "Star", "Planet"], "play": "Listen", "stop": "Stop", "yearm": ["Jan", "Apr", "Jul", "Oct"], "lamp": {"land": [0.5858, 0.2381], "port": [0.5, 0.3556]}}</script>
+  <script src="../film.js" defer></script>
+  <script src="../home.js" defer></script>
 </body>
 </html>
