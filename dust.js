@@ -77,19 +77,19 @@
     });
     part(.05, function () { var t = rnd() * TAU, r = R * (1.24 + .3 * Math.pow(rnd(), 2)); put(r * Math.cos(t), CY + r * Math.sin(t), (rnd() - .5) * .1, .3, .8, .6, .5, 1); });
   }
-  function twin(put) {
-    var cols = [[.93, 1, .97], [.72, .68, 1], [.24, .88, .6]];
-    part(.74, function (u) {
-      var k = Math.floor(u * 9), v = rnd(), phi = TAU * v * 2, r0 = .30 + .035 * Math.sin(k * 1.7), R0 = .78 + .02 * k, w = TAU * v * 5 + k * .13, j = .012;
-      var x = (R0 + r0 * Math.cos(w)) * Math.cos(phi), z = (R0 + r0 * Math.cos(w)) * Math.sin(phi), y = r0 * Math.sin(w) * 2.5;
-      var a = .5, yy = y * Math.cos(a) - z * Math.sin(a), zz = y * Math.sin(a) + z * Math.cos(a), c = mixc([.12, .72, .48], [.55, .74, 1], (Math.sin(phi + k * .2) + 1) / 2);
-      put(x * 1.12 + (rnd() - .5) * j, CY + yy * .98 + (rnd() - .5) * j, zz + (rnd() - .5) * j, c[0], c[1], c[2], .72);
+  function twin(put) { // the app's twin: strands wound both ways, two layers inside them, growth rings and what it has learned
+    var n = 10, R = 1.42, cols = [[.93, 1, .97], [.72, .68, 1], [.24, .88, .6]], ca = Math.cos(.55), sa = Math.sin(.55);
+    var at = function (k, u, size, turn) {
+      var lat = Math.PI * (.03 + .94 * u), a = Math.floor(k / 2) / (n / 2) * TAU + (k % 2 ? -1 : 1) * 1.25 * Math.PI * (u - .5) * 2, r = Math.sin(lat) * (.86 + .1 * Math.cos(2 * lat)) * (1 + .02 * Math.sin(3 * a)) + .035 * Math.sin(u * 7.1 + k * 1.3);
+      var x = r * Math.cos(a + turn) * size * R, z = r * Math.sin(a + turn) * size * R, y = -Math.cos(lat) * size * R * .98 * (size < 1 ? -1 : 1); return [x, y * ca - z * sa, y * sa + z * ca];
+    };
+    var dot = function (q, j, c, k, w, m) { put(q[0] + (rnd() - .5) * j, CY + q[1] + (rnd() - .5) * j, q[2] + (rnd() - .5) * j, c[0] * k, c[1] * k, c[2] * k, w, m); };
+    [[.46, 1, 0], [.17, .56, .7], [.07, .3, 1.9]].forEach(function (l) {
+      part(l[0], function (u, i) { var k = i % n, v = rnd(), stray = rnd() > .86 ? .22 : .016, c = k === 2 || k === 5 ? [.62, 1, .84] : k % 3 ? mixc([.12, .72, .48], [.10, .70, .66], (k % 5) / 4) : [.24, .84, .58]; dot(at(k, v, l[1], l[2]), stray, c, 1, .72); });
     });
-    for (var n = 0; n < 9; n++) (function (n) { // the lights: what it knows
-      var phi = n / 9 * TAU * 2, w = n / 9 * TAU * 5, x = (.86 + .33 * Math.cos(w)) * Math.cos(phi) * 1.12, z = (.86 + .33 * Math.cos(w)) * Math.sin(phi), y = .33 * Math.sin(w) * 2.5, yy = y * Math.cos(.5) - z * Math.sin(.5), zz = y * Math.sin(.5) + z * Math.cos(.5), c = cols[n % 3];
-      part(.012, function () { var r = .1 * Math.pow(rnd(), 1.6), t = rnd() * TAU, q = rnd() * 2 - 1, s = Math.sqrt(1 - q * q); put(x + r * s * Math.cos(t), CY + yy * .98 + r * q, zz + r * s * Math.sin(t), c[0], c[1], c[2], 1.3); });
-    })(n);
-    part(.05, function () { var t = rnd() * TAU, r = 1.62 + .012 * rnd(); if (Math.sin(t * 3) > -.4) put(r * Math.cos(t), CY + r * Math.sin(t), 0, .2, .7, .5, .6); });
+    part(.03, function () { var r = .3 * Math.pow(rnd(), 1.4), t = rnd() * TAU, q = rnd() * 2 - 1, h = Math.sqrt(1 - q * q); put(r * h * Math.cos(t), CY + r * q, r * h * Math.sin(t), .4, .95, .7, .8); });
+    [[2, .3], [5, .62], [7, .45], [1, .72], [8, .2]].forEach(function (g, i) { var q = at(g[0], g[1], 1, 0), c = cols[i % 3]; part(.012, function () { var r = .1 * Math.pow(rnd(), 1.6), t = rnd() * TAU, v = rnd() * 2 - 1, h = Math.sqrt(1 - v * v); put(q[0] + r * h * Math.cos(t), CY + q[1] + r * v, q[2] + r * h * Math.sin(t), c[0], c[1], c[2], 1.3); }); });
+    [0, 1, 2].forEach(function (i) { var lean = .35 + i * .62, f = i * 1.3, fc = Math.cos(f), fs = Math.sin(f); part(.022, function () { var t = rnd() * TAU * (i === 2 ? .64 : 1), x = Math.cos(t) * 1.6, y = Math.sin(t) * 1.6 * Math.sin(lean), z = Math.sin(t) * 1.6 * Math.cos(lean); put(x * fc + z * fs, CY + y, z * fc - x * fs, .2, .76, .54, .6); }); });
   }
   function moon(put) {
     var R = 1.3, a = -.42, ca = Math.cos(a), sa = Math.sin(a), n = 0, want = Math.floor(N * .74), craters = [];

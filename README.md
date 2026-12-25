@@ -1,17 +1,19 @@
 # Sway website
 
-Static GitHub Pages site for swayfocus.com. No build step.
+Static GitHub Pages site for swayfocus.com. GitHub runs no build step; the finished pages are in the repository.
 
-- `/` Brazilian Portuguese (main market), `/en/` English. The two pages share `home.css`, `film.js`, `home.js` and `dust.js`. Text lives in each HTML file.
+- `/` English (default), then `/pt/`, `/es/`, `/fr/`, `/de/`, `/tr/`, `/ja/`, `/zh/`. A first visit to `/` moves to the browser's language when the site has it; a choice in the language menu is remembered and wins. `/en/` leads to `/`.
+- The home pages, `/en/` and `sitemap.xml` are written by `python3 tools/pages/build.py`: layout in `build.py`, text in `copy_main.py` (English, Portuguese) and `copy_more.py` (the rest). Change those, not the HTML. All languages share `home.css`, `film.js`, `home.js` and `dust.js`.
 - `sea.js` draws the opening film, the day, the lighthouse section and the closing sunrise as one live 3D scene (WebGL 2, three.js) that follows the scroll. The one canvas moves to the section on screen. It draws at the screen's resolution and lowers it only on slow machines. The hour table at the top of the file sets sky, light and sea colours.
 - `film.js` moves the captions and starts `sea.js`. Without WebGL 2 it adds the class `flat` and the page uses the still pictures in `assets/sea/poster-*` and `assets/day`.
 - `home.js` runs the rest: the clock and phone of the day, the twin, the guess, the lighthouse, the night sounds (made in the browser, no audio files) and the year ring.
+- The twin in `home.js` and `dust.js` follows the app's `twin_painter.dart`; `assets/twin-glass.svg` is the glass around it. `assets/lights` are the app's twelve lights, rendered larger with its `tool/blender/lights.py`.
 - With reduced motion on, or without JavaScript, the pages show the same content as stills.
 - `privacy.html`, `terms.html`, `support.html` are English and use `styles.css`. `invite.html` is the page the app links to.
 - `dust.js` is the star-dust scene: five Sway symbols made of the same grains, turned into each other by the button (WebGL 2; the section stays hidden without it).
-- `assets/app` holds real app screens captured from the app's code (`{pt,en}-*.webp`), the Blender iPhone frame laid over them (`frame.webp`) and the angled phones (`{pt,en}-ph-*.webp`).
+- `assets/app` holds real app screens captured from the app's code (`{language}-*.webp`), the Blender iPhone frame laid over them (`frame.webp`) and the angled phones (`{language}-ph-*.webp`).
 - Pictures should be at least as large as they are shown on a 2560 px wide screen at double density; `srcset` serves the smaller copies.
-- When a script or `home.css` changes, raise its `?v=` in both HTML files.
+- When a script or `home.css` changes, raise the `?v=` in `tools/pages/build.py` (and in `film.js` for `sea.js`), then build.
 
 ## Rebuilding the 3D files
 
