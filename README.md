@@ -29,3 +29,7 @@ npm i three esbuild && npx esbuild tools/sea/three-parts.js --bundle --minify --
 ```
 
 Deploy from branch: main / root.
+
+## Widgets section
+
+`tools/pages/widgets.py` builds the three phones as HTML; `home.js` moves them with one slider. The texts inside the phones are the app's own (`ios/MeditativeWidget/MeditativeData.swift` and the ARB files), and `assets/widgets/` holds the 3x frames from the app repository's `experiments/widget-prototipleri/kareler/`. Update both when the app's widgets change.

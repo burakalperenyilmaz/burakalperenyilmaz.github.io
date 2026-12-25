@@ -1,6 +1,7 @@
 """Writes the home page in every language, the /en/ redirect and sitemap.xml: python3 tools/pages/build.py"""
 import json,os,html
 from copy_main import C
+import widgets
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))+"/"   # the repository
 AP='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>'
 URL='https://apps.apple.com/app/id6758890250'
@@ -34,7 +35,7 @@ def page(k):
      f'<div class="scr">{shot("evening")}</div>']
     status='<svg class="stat" viewBox="0 0 80 14" fill="#fff"><rect y="8.4" width="3.2" height="4.1" rx="1"/><rect x="5" y="6" width="3.2" height="6.5" rx="1"/><rect x="10" y="3.2" width="3.2" height="9.3" rx="1"/><rect x="15" y=".4" width="3.2" height="12.1" rx="1"/><path d="M33.5 12.6l-2.1-2.2a3.400 3.400 0 0 1 4.200 0zM27 5.700 25.700 4.300a11.500 11.500 0 0 1 15.600 0L40 5.700a9.600 9.600 0 0 0-13 0zM29.900 8.700 28.600 7.300a7.300 7.300 0 0 1 9.800 0l-1.300 1.400a5.400 5.400 0 0 0-7.200 0z"/><rect x="48.500" y=".5" width="24" height="12" rx="3.800" fill="none" stroke="#fff" stroke-opacity=".4"/><path d="M74 4.300v4.400c.900-.4 1.400-1.200 1.400-2.200S74.900 4.700 74 4.300z" opacity=".45"/><rect x="50" y="2" width="21" height="9" rx="2.500"/></svg>'
     dayimgs=''.join(f'<picture class="sky" data-i="{i}"><source media="(max-aspect-ratio: 4/5)" srcset="{a}day/port_{n}-1080.webp 1080w, {a}day/port_{n}.webp 2160w" sizes="max(100vw,57svh)"><img src="{a}day/land_{n}-1920.webp" srcset="{a}day/land_{n}-1920.webp 1920w, {a}day/land_{n}.webp 3840w" sizes="max(100vw,178svh)" alt="" decoding="async" loading="lazy"></picture>' for i,n in enumerate(['dawn','morning','noon','dusk','night']))
-    cfg=json.dumps({'base':a,'lang':k,'hints':{l:C[l]['hint'] for l in LANGS if l!=k},'unit':[uh,um],'knots':c['knots'],'g':{x:c[x] for x in('gof','gheld','gclosed','guess')},'sea':{x:c[x] for x in('togo','lit','you','add','relight')},'lights':lights,'play':c['play'],'stop':c['stop'],'yearm':c['yearm']},ensure_ascii=False)
+    cfg=json.dumps({'base':a,'lang':k,'hints':{l:C[l]['hint'] for l in LANGS if l!=k},'unit':[uh,um],'knots':c['knots'],'g':{x:c[x] for x in('gof','gheld','gclosed','guess')},'sea':{x:c[x] for x in('togo','lit','you','add','relight')},'lights':lights,'play':c['play'],'stop':c['stop'],'yearm':c['yearm'],'wid':widgets.config(k)},ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="{c['lang']}">
 <head>
@@ -51,7 +52,7 @@ def page(k):
   <link rel="preload" href="{a}fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{a}sea/poster-land-1920.webp" imagesrcset="{a}sea/poster-land-1920.webp 1920w, {a}sea/poster-land.webp 3840w" imagesizes="max(100vw,178svh)" as="image" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
   <link rel="preload" href="{a}sea/poster-port-1080.webp" imagesrcset="{a}sea/poster-port-1080.webp 1080w, {a}sea/poster-port.webp 2160w" imagesizes="max(100vw,57svh)" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="stylesheet" href="{b}home.css?v=6">
+  <link rel="stylesheet" href="{b}home.css?v=7">
   <meta property="og:title" content="{c['title']}">
   <meta property="og:description" content="{c['ogdesc']}">
   <meta property="og:image" content="https://swayfocus.com/assets/og-image-2.jpg">
@@ -178,7 +179,7 @@ def page(k):
       </div>
     </section>
 
-    <section class="night" id="noite" aria-labelledby="nighth">
+    {widgets.section(k,a,status)}<section class="night" id="noite" aria-labelledby="nighth">
       <canvas id="nightFx" aria-hidden="true"></canvas>
       <img class="bigmoon" src="{a}moon.webp" width="2048" height="2048" alt="" loading="lazy">
       <div class="night-in"><h2 id="nighth">{c['nighth']}</h2><p>{c['nightp']}</p>
@@ -212,9 +213,9 @@ def page(k):
     <nav><a href="{b}privacy.html">{c['f1']}</a><a href="{b}support.html">{c['f2']}</a><a href="{b}terms.html">{c['f3']}</a><a href="mailto:hello@swayfocus.com">{c['f4']}</a></nav><small>© 2026 Sway</small></footer>
 
   <script type="application/json" id="cfg">{cfg}</script>
-  <script src="{b}film.js?v=6" defer></script>
-  <script src="{b}home.js?v=6" defer></script>
-  <script src="{b}dust.js?v=6" defer></script>
+  <script src="{b}film.js?v=7" defer></script>
+  <script src="{b}home.js?v=7" defer></script>
+  <script src="{b}dust.js?v=7" defer></script>
 </body>
 </html>
 '''
