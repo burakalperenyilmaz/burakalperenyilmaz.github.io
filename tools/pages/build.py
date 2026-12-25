@@ -51,7 +51,7 @@ def page(k):
   <link rel="preload" href="{a}fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{a}sea/poster-land-1920.webp" imagesrcset="{a}sea/poster-land-1920.webp 1920w, {a}sea/poster-land.webp 3840w" imagesizes="max(100vw,178svh)" as="image" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
   <link rel="preload" href="{a}sea/poster-port-1080.webp" imagesrcset="{a}sea/poster-port-1080.webp 1080w, {a}sea/poster-port.webp 2160w" imagesizes="max(100vw,57svh)" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="stylesheet" href="{b}home.css?v=5">
+  <link rel="stylesheet" href="{b}home.css?v=6">
   <meta property="og:title" content="{c['title']}">
   <meta property="og:description" content="{c['ogdesc']}">
   <meta property="og:image" content="https://swayfocus.com/assets/og-image-2.jpg">
@@ -118,7 +118,7 @@ def page(k):
 
     <section class="show" id="app" aria-labelledby="showh">
       <h2 id="showh">{c['showh']}</h2>
-      <div class="fan" id="fan" tabindex="0" role="group" aria-labelledby="showh">{''.join(f'<figure class="p{i}" style="--d:{i-2}"><img src="{ap}ph-{n}.webp" width="1216" height="2400" loading="lazy" decoding="async" alt="{c["show"][n][2]}"><figcaption><h3>{c["show"][n][0]}</h3><p>{c["show"][n][1]}</p></figcaption></figure>' for i,n in enumerate(['stats','routines','home','twin','lighthouse']))}</div>
+      <div class="fan" id="fan" tabindex="0" role="group" aria-labelledby="showh">{''.join(f'<figure class="p{i}" style="--d:{i-2}"><img src="{ap}ph-{n}.webp" width="1216" height="2400" loading="lazy" decoding="async" alt="{c["show"][n][2]}"><figcaption><h3>{c["show"][n][0]}</h3><p>{c["show"][n][1]}</p></figcaption></figure>' for i,n in enumerate(['stats','routines','home','twin','profile']))}</div>
     </section>
 
     <section class="modes" aria-labelledby="modesh">
@@ -212,9 +212,9 @@ def page(k):
     <nav><a href="{b}privacy.html">{c['f1']}</a><a href="{b}support.html">{c['f2']}</a><a href="{b}terms.html">{c['f3']}</a><a href="mailto:hello@swayfocus.com">{c['f4']}</a></nav><small>© 2026 Sway</small></footer>
 
   <script type="application/json" id="cfg">{cfg}</script>
-  <script src="{b}film.js?v=5" defer></script>
-  <script src="{b}home.js?v=5" defer></script>
-  <script src="{b}dust.js?v=5" defer></script>
+  <script src="{b}film.js?v=6" defer></script>
+  <script src="{b}home.js?v=6" defer></script>
+  <script src="{b}dust.js?v=6" defer></script>
 </body>
 </html>
 '''

@@ -116,44 +116,54 @@
         lat = Math.PI * (.04 + .92 * u); ang = Math.floor(k / 2) / Math.max(1, Math.floor((d.n + 1) / 2)) * TAU + (k % 2 ? -1 : 1) * (.7 + .9 * g1) * Math.PI * (u - .5) * 2 + d.ph[0];
         rr = Math.sin(lat) * (.82 + .16 * Math.cos(2 * lat) * (g3 * 2 - 1)) * (1 + .07 * Math.sin(d.sym * ang)); x = rr * Math.cos(ang); z = rr * Math.sin(ang); y = -Math.cos(lat) * (.75 + .3 * g2) + .14 * rr * (g3 - .5);
       }
-      var amp = d.curl * .085, v = t * TAU / d.rhythm, br = 1 + .035 * Math.sin(v);
-      return [((x + amp * Math.sin(v + u * 7.1 + k * 1.3 + d.ph[k % 16])) * br * d.spread - d.c[0]) / d.r, ((y + amp * Math.sin(v * .8 + u * 5.3 + k * 2.1)) * br - d.c[1]) / d.r, ((z + amp * Math.cos(v * 1.1 + u * 6.2 + k * .7)) * br * d.spread - d.c[2]) / d.r];
+      var loop = d.family === "knot", amp = d.curl * .085 * (loop ? 1 : Math.min(1, 6 * u * (1 - u))), v = t * TAU / d.rhythm, br = 1 + .035 * Math.sin(v); // a closed path meets itself, open strands meet at the poles
+      return [((x + amp * Math.sin(v + u * (loop ? TAU : 7.1) + k * 1.3 + d.ph[k % 16])) * br * d.spread - d.c[0]) / d.r, ((y + amp * Math.sin(v * .8 + u * (loop ? TAU : 5.3) + k * 2.1)) * br - d.c[1]) / d.r, ((z + amp * Math.cos(v * 1.1 + u * (loop ? TAU : 6.2) + k * .7)) * br * d.spread - d.c[2]) / d.r];
     }
     var DEF = "sway-1", A = dna(DEF), B = null, mixT = 1, yaw = A.yaw, pitch = .28, vy = 0, drag = null, hits = [], lastT = 0, col = ["236,248,242", "176,168,255", "52,211,153"];
     var kick = live(cv, frame);
-    var noise = (function () { var r = rng(7), a = []; for (var i = 0; i < 6800; i++) a.push(r()); return a; })(), LV = 6;
+    var noise = (function () { var r = rng(7), a = []; for (var i = 0; i < 6800; i++) a.push(r()); return a; })(), LV = 8, NV = 4;
     function frame(t) {
-      var dt = Math.min(.05, t - lastT || .016); lastT = t; var c = fit(cv), w = cv.clientWidth, h = cv.clientHeight, R = Math.min(w, h) * .375, cx = w / 2, cy0 = h / 2, i, j, k, q; if (!w || !h) return;
+      var dt = Math.min(.05, t - lastT || .016); lastT = t; var c = fit(cv), w = cv.clientWidth, h = cv.clientHeight, R = Math.min(w, h) * .372, cx = w / 2, cy0 = h / 2, i, j, k, q; if (!w || !h) return;
       if (still) t = 2;
       if (B) { mixT += dt / 1.1; if (mixT >= 1 || still) { A = B; B = null; mixT = 1; } }
       var m = B ? mixT * mixT * (3 - 2 * mixT) : 0, surge = B ? Math.sin(m * Math.PI) : 0, D = B || A;
       if (!drag) { yaw += (still ? 0 : dt * .16) + vy; vy *= .94; }
       genes(A, t); if (B) genes(B, t);
       var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-      function proj(a) { var x = a[0] * cy + a[2] * sy, z = -a[0] * sy + a[2] * cy, y = a[1] * cp - z * sp; z = a[1] * sp + z * cp; var s = 3.2 / (3.2 + z); return [cx + x * R * s, cy0 + y * R * s, z]; }
+      function proj(a) { var x = a[0] * cy + a[2] * sy, z = -a[0] * sy + a[2] * cy, y = a[1] * cp - z * sp; z = a[1] * sp + z * cp; var s = 3.2 / (3.2 + z); return [cx + x * R * s, cy0 + y * R * s, z, s]; }
       function at(k, u) { var a = pt(A, k % A.n, u, t); if (B) { var b = pt(B, k % B.n, u, t); a = [a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m, a[2] + (b[2] - a[2]) * m]; } return a; }
-      var pal = [D.accent, "16,185,129", "110,231,183", "240,250,245"], lines = [], dots = [], slot = function (tone, al) { return tone * LV + clamp(Math.ceil(al * LV), 1, LV) - 1; };
-      for (i = 0; i < 4 * LV; i++) { lines.push([]); dots.push([]); }
-      c.clearRect(0, 0, w, h); c.lineCap = "round";
-      var glow = c.createRadialGradient(cx, cy0, 0, cx, cy0, R * 1.5); glow.addColorStop(0, "rgba(16,185,129,.13)"); glow.addColorStop(1, "rgba(16,185,129,0)"); c.fillStyle = glow; c.fillRect(0, 0, w, h);
-      var nu = R * (.28 + .1 * surge) * (1 + .06 * Math.sin(t * TAU / D.rhythm)) * 1.8, core = c.createRadialGradient(cx, cy0, 0, cx, cy0, nu); core.addColorStop(0, "rgba(110,231,183,.55)"); core.addColorStop(.35, "rgba(16,185,129,.22)"); core.addColorStop(1, "rgba(16,185,129,0)"); c.fillStyle = core; c.beginPath(); c.arc(cx, cy0, nu, 0, TAU); c.fill();
+      var pal = [D.accent, "16,185,129", "110,231,183", "248,250,252"].map(function (p) { // from the far side to the near side: dim, then leaning to white
+        p = p.split(","); var o = []; for (var e = 0; e < NV; e++) { var nr = e / (NV - 1), k1 = .55 + .45 * nr, k2 = .28 * nr * nr; o.push([5, 8, 7].map(function (z, x) { var v = z + (p[x] - z) * k1; return Math.round(v + ([248, 250, 252][x] - v) * k2); }).join()); } return o;
+      });
+      var px = Math.max(1.1, Math.min(1.9, R / 135)), lines = [], dots = [], nearOf = function (z) { return clamp((1 - z) / 2); };
+      for (i = 0; i < 4 * NV * LV; i++) { lines.push([]); dots.push([]); }
+      var slot = function (tone, nr, al) { return (tone * NV + Math.round(nr * (NV - 1))) * LV + clamp(Math.ceil(al * LV), 1, LV) - 1; };
+      c.clearRect(0, 0, w, h); c.lineCap = "butt"; c.lineJoin = "round";
+      var glow = c.createRadialGradient(cx, cy0, 0, cx, cy0, R * 1.5); glow.addColorStop(0, "rgba(16,185,129,.1)"); glow.addColorStop(1, "rgba(16,185,129,0)"); c.fillStyle = glow; c.fillRect(0, 0, w, h);
+      var nu = 1.8 * R * (.24 + .1 * surge) * (1 + .06 * Math.sin(t * TAU / D.rhythm)), core = c.createRadialGradient(cx, cy0, 0, cx, cy0, nu); [[0, "186,241,219,.8"], [.1, "110,231,183,.42"], [.28, "16,185,129,.2"], [.6, "16,185,129,.06"], [1, "16,185,129,0"]].forEach(function (g) { core.addColorStop(g[0], "rgba(" + g[1] + ")"); }); c.fillStyle = core; c.beginPath(); c.arc(cx, cy0, nu, 0, TAU); c.fill();
       c.globalCompositeOperation = "lighter";
       // outer strands, then a second and a third layer inside them that turn the other way
-      var n = D.n, total = n * 2 + (n >> 1), host = {}, la = .62 * Math.sqrt(8 / n), per = Math.round((w < 420 ? 1900 : 3400) / total), grain = 0; D.knots.forEach(function (q) { host[q.k] = 1; });
+      var knot = D.family === "knot", n = D.n, total = n * 2 + (n >> 1), host = {}, la = 1.25 * Math.sqrt(8 / n) * (knot ? .62 : 1), per = Math.round((w < 420 ? 900 : 1500) / total); D.knots.forEach(function (q) { host[q.k] = 1; });
       for (var s = 0; s < total; s++) {
-        var layer = s < n ? 0 : s < n * 2 ? 1 : 2; k = layer === 0 ? s : layer === 1 ? s - n : (s - n * 2) * 2; var on = !layer && host[k], size = [1, .56, .3][layer], seg = Math.round(88 * (layer ? .6 : 1) * (D.family === "knot" ? 1.6 : 1)), P = [], turn = t * (layer === 1 ? -.11 : .19) + layer, tc = Math.cos(turn), ts = Math.sin(turn);
+        var layer = s < n ? 0 : s < n * 2 ? 1 : 2; k = layer === 0 ? s : layer === 1 ? s - n : (s - n * 2) * 2; var on = !layer && host[k], size = [1, .56, .3][layer], seg = Math.round((R > 200 ? 130 : 96) * (layer ? .6 : 1) * (knot ? 1.6 : 1)), P = [], turn = t * (layer === 1 ? -.11 : .19) + layer, tc = Math.cos(turn), ts = Math.sin(turn);
         for (j = 0; j <= seg; j++) { q = at(k, j / seg); if (layer) q = [(q[0] * tc + q[2] * ts) * size, -q[1] * size, (q[2] * tc - q[0] * ts) * size]; P.push(proj(q)); }
-        var tone = on ? 2 : k % 3 ? 0 : 1, str = la * (on ? 1.5 : layer ? .7 : 1);
-        if (!layer) { c.strokeStyle = "rgba(" + pal[tone] + "," + (on ? .09 : .05) + ")"; c.lineWidth = 6; c.beginPath(); P.forEach(function (q, i) { c[i ? "lineTo" : "moveTo"](q[0], q[1]); }); c.stroke(); }
-        for (j = 1; j <= seg; j++) { var a = P[j - 1], b = P[j], dist = Math.min(1, Math.hypot(b[0] - cx, b[1] - cy0) / R); lines[slot(tone, str * (.35 + .65 * clamp((1 - b[2]) / 2)) * (.35 + .65 * (D.bias * dist + (1 - D.bias) * (1 - dist))))].push(a[0], a[1], b[0], b[1]); }
+        var tone = on ? 2 : k % 3 ? 0 : 1, str = la * (on ? 1.4 : layer ? .6 : 1), ph = D.ph[k % 16], runs = !still && (on || s === 0), head = runs ? (t / (4.5 + ph * .4) + ph) % 1.5 - .1 : -1;
+        if (!layer) { var cut = knot ? 0 : Math.round(seg * .07), G0 = P.slice(cut, seg + 1 - cut); c.strokeStyle = "rgba(" + pal[tone][2] + "," + (on ? .022 : .011) + ")"; [13, 10, 7.5, 5, 3].forEach(function (lw) { c.lineWidth = lw * px; c.beginPath(); G0.forEach(function (q, i) { c[i ? "lineTo" : "moveTo"](q[0], q[1]); }); c.stroke(); }); }
+        for (j = 1; j <= seg; j++) {
+          var a = P[j - 1], b = P[j], u = j / seg, nr = nearOf(b[2]), dist = Math.min(1, Math.hypot(b[0] - cx, b[1] - cy0) / R), tail = knot ? 1 : clamp(Math.min(u, 1 - u) / .09); tail *= 2 - tail;
+          lines[slot(tone, nr, tail * str * (.16 + .84 * nr * nr) * (.35 + .65 * (D.bias * dist + (1 - D.bias) * (1 - dist))))].push(a[0], a[1], b[0], b[1]);
+          var back = head - u; if (runs && back > 0 && back < .24) { var cm = Math.pow(1 - back / .24, 2); c.lineWidth = (on ? 1.25 : .96) * px * b[3] * (1 + .6 * cm); c.strokeStyle = "rgba(" + pal[2][3] + "," + .62 * cm * tail + ")"; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); } // the light that runs along a learned strand
+        }
         // dust rides the strand
-        for (i = 0; i < per; i++) { var o = grain++ * 4 % 6800, n0 = noise[o], an = noise[o + 1] * TAU + t * (.12 + .2 * n0), far = noise[o + 2], kind = noise[o + 3], pos = (n0 + grain * .618 + t * (.006 + .016 * kind)) % 1 * seg, l = Math.min(Math.floor(pos), seg - 1), f = pos - l, off = R * (i % 4 ? .014 + .22 * surge : .16) * (.25 + 1.6 * far * far), a0 = P[l], b0 = P[l + 1]; dots[slot(kind > .965 ? 3 : kind > .72 ? 2 : tone, (.3 + .7 * clamp((1 - a0[2]) / 2)) * (.7 + .3 * Math.sin(t * (.8 + 2 * far) + n0 * 60)))].push(a0[0] + (b0[0] - a0[0]) * f + Math.cos(an) * off, a0[1] + (b0[1] - a0[1]) * f + Math.sin(an) * off); }
-        // a light runs along every strand that carries something it learned
-        if (on && !still) { var head = (t / (4.5 + D.ph[k % 16] * .4) + D.ph[k % 16]) % 1.35 * seg; for (i = 0; i < 12; i++) { var hd = Math.floor(head - i); if (hd < 0 || hd >= seg) continue; var fd = 1 - i / 12; c.lineWidth = 1 + 2.2 * fd; c.strokeStyle = "rgba(167,243,208," + .9 * fd * fd + ")"; c.beginPath(); c.moveTo(P[hd][0], P[hd][1]); c.lineTo(P[hd + 1][0], P[hd + 1][1]); c.stroke(); } }
+        for (i = 0; i < per; i++) { var o = (s * 137 + i) * 4 % 6800, n0 = noise[o], an = noise[o + 1] * TAU + t * (.12 + .2 * n0), far = noise[o + 2], kind = noise[o + 3], al1 = (n0 + t * (.006 + .016 * kind)) % 1, pos = al1 * seg, l = Math.min(Math.floor(pos), seg - 1), f = pos - l, off = R * (.02 + .22 * surge) * (.25 + 1.6 * far * far), a0 = P[l], b0 = P[l + 1], nd = nearOf(a0[2]), big = kind > .965; dots[slot(big ? 3 : kind > .72 ? 2 : tone, nd, (.14 + .5 * nd) * (.7 + .3 * Math.sin(t * (.8 + 2 * far) + n0 * 60)) * (knot ? 1 : clamp(Math.min(al1, 1 - al1) / .05)))].push(a0[0] + (b0[0] - a0[0]) * f + Math.cos(an) * off, a0[1] + (b0[1] - a0[1]) * f + Math.sin(an) * off, (big ? .75 : .4 + .35 * n0) * a0[3] * px); }
       }
-      // growth rings: one more orbit of dust for every thirty blocks
-      for (i = 0; i < 3; i++) { var lean = .35 + i * .52 + D.ph[8 + i] * .08, face = D.ph[i] + i * 1.1, fc = Math.cos(face), fs = Math.sin(face), pr = null, end = i === 2 ? 95 : 150; for (j = 0; j <= end; j++) { var nn = (i * 211 + j) * 4 % 6800, ag = j / 150 * TAU + t * (i % 2 ? -.05 : .07), rd = 1.03 + .006 * noise[nn] + .25 * surge * noise[nn + 1], ox = Math.cos(ag) * rd, oy = Math.sin(ag) * rd * Math.sin(lean), oz = Math.sin(ag) * rd * Math.cos(lean); q = proj([ox * fc + oz * fs, oy, oz * fc - ox * fs]); var dp = clamp((1 - q[2]) / 2); dots[slot(noise[nn + 2] > .8 ? 2 : 1, .3 + .6 * dp)].push(q[0], q[1]); if (pr) lines[slot(1, .08 + .12 * dp)].push(pr[0], pr[1], q[0], q[1]); pr = q; } }
-      for (i = 0; i < 4 * LV; i++) { var al = (i % LV + .6) / LV, col4 = "rgba(" + pal[Math.floor(i / LV)] + "," + al.toFixed(3) + ")", L = lines[i], G = dots[i], gs = R > 200 ? 1.7 : 1.4; if (L.length) { c.strokeStyle = col4; c.lineWidth = R > 200 ? 1.5 : 1.2; c.beginPath(); for (j = 0; j < L.length; j += 4) { c.moveTo(L[j], L[j + 1]); c.lineTo(L[j + 2], L[j + 3]); } c.stroke(); } if (G.length) { c.fillStyle = col4; c.beginPath(); for (j = 0; j < G.length; j += 2) c.rect(G[j] - gs / 2, G[j + 1] - gs / 2, gs, gs); c.fill(); } }
+      // growth rings: one more orbit for every thirty blocks, inside the glass
+      for (i = 0; i < 3; i++) { var lean = .35 + i * .52 + D.ph[8 + i] * .08, face = D.ph[i] + i * 1.1, fc = Math.cos(face), fs = Math.sin(face), pr = null, end = i === 2 ? 95 : 150; for (j = 0; j <= end; j++) { var nn = (i * 211 + j) * 4 % 6800, ag = j / 150 * TAU + t * (i % 2 ? -.05 : .07), rd = .97 + .12 * surge, ox = Math.cos(ag) * rd, oy = Math.sin(ag) * rd * Math.sin(lean), oz = Math.sin(ag) * rd * Math.cos(lean), op = i === 2 ? .25 + .75 * j / end : 1; q = proj([ox * fc + oz * fs, oy, oz * fc - ox * fs]); var dp = nearOf(q[2]); if (noise[nn] < .3) dots[slot(2, dp, op * (.12 + .5 * dp))].push(q[0], q[1], (.4 + .4 * noise[nn + 1]) * q[3] * px); if (pr) lines[slot(1, dp, op * (.06 + .34 * dp * dp))].push(pr[0], pr[1], q[0], q[1]); pr = q; } }
+      for (i = 0; i < 4 * NV * LV; i++) {
+        var tn = Math.floor(i / LV / NV), nv = Math.floor(i / LV) % NV, L = lines[i], G = dots[i], col4 = "rgba(" + pal[tn][nv] + "," + ((i % LV + .55) / LV).toFixed(3) + ")";
+        if (L.length) { c.strokeStyle = col4; c.lineWidth = (tn === 2 ? 1.25 : .96) * px * (.76 + .56 * nv / (NV - 1)); c.beginPath(); for (j = 0; j < L.length; j += 4) { if (!j || L[j] !== L[j - 2] || L[j + 1] !== L[j - 1]) c.moveTo(L[j], L[j + 1]); c.lineTo(L[j + 2], L[j + 3]); } c.stroke(); }
+        if (G.length) { c.fillStyle = col4; c.beginPath(); for (j = 0; j < G.length; j += 3) { c.moveTo(G[j] + G[j + 2], G[j + 1]); c.arc(G[j], G[j + 1], G[j + 2], 0, TAU); } c.fill(); }
+      }
       hits = D.knots.map(function (kn, i) {
         var q = proj(at(kn.k, kn.u)), on = i === sel, r = (on ? 9 : 6) + (on ? Math.sin(t * 2.4) * 1.3 : 0), gl = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], r * (on ? 5 : 3.6));
         gl.addColorStop(0, "rgba(" + col[i] + ",.9)"); gl.addColorStop(.18, "rgba(" + col[i] + ",.5)"); gl.addColorStop(1, "rgba(" + col[i] + ",0)"); c.fillStyle = gl; c.beginPath(); c.arc(q[0], q[1], r * 5, 0, TAU); c.fill();
