@@ -26,5 +26,5 @@
   function read() { if (!root.classList.contains("live3d")) { var r = sec.getBoundingClientRect(); window.swayFilm(clamp(-r.top / (r.height - innerHeight))); } }
   addEventListener("scroll", read, { passive: true }); read();
   if (!gl) { flat(); return; }
-  import("./sea.js?v=6").then(function (m) { return m.start(); }).catch(function (e) { console.error(e); flat(); });
+  import("./sea.js?v=7").then(function (m) { return m.start(); }).catch(function (e) { console.error(e); flat(); });
 })();

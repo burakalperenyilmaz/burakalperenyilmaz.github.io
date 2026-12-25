@@ -42,9 +42,35 @@
     }, { passive: true });
   })();
 
+  // ---- widgets: one block and one night, moved by the same slider. It plays once when it comes into view.
+  (function () {
+    var sec = $("#widgets"), input = $("#wtime"), w = cfg.wid, all = function (s) { return $$(s, sec); }, one = function (s) { return $(s, sec); };
+    var tide = all(".w-tide > img"), lit = all(".lit"), clocks = all("[data-wclock]"), lefts = all("[data-left]"), today = all(".wl")[4], dial = one("[data-dial]"), marks = $$(":scope > path", dial), needle = $("g", dial), night = one(".w-night"), touched = false;
+    var pad = function (n) { return ("0" + n).slice(-2); }, clock = function (m) { m = Math.floor(m + .001) % 1440; return Math.floor(m / 60) + ":" + pad(m % 60); }, put = function (el, t) { if (el.textContent !== t) el.textContent = t; };
+    var hm = function (m) { return (m < 60 ? w.m : w.hm.replace("{}", Math.floor(m / 60))).replace("{}", m % 60); }, units = function (t) { return t.replace(/[^\d]+/g, "<small>$&</small>"); };
+    function show(p) {
+      var fin = p >= 1, s = Math.round(1500 * (1 - p)), left = Math.floor(s / 60) + ":" + pad(s % 60), k = fin ? 10 : Math.min(9, Math.round(p * 9)), now = clock(581 + 25 * p), min = Math.round(450 * p);
+      sec.classList.toggle("fin", fin); sec.style.setProperty("--p", (p * 100).toFixed(2) + "%");
+      tide.forEach(function (e, i) { e.classList.toggle("on", i <= k); }); lit.forEach(function (e) { e.classList.toggle("on", fin); });
+      clocks.forEach(function (e) { put(e, now); }); lefts.forEach(function (e) { put(e, fin ? "✓" : left); }); input.setAttribute("aria-valuetext", now);
+      put(one("[data-title]"), fin ? w.done : w.task); one("[data-big]").innerHTML = fin ? units(hm(25)) : left; one("[data-week]").innerHTML = units(hm(fin ? 425 : 400)); today.style.setProperty("--w", ((34 + 34 * (fin ? 1 : 95 / 120)) / 3.93).toFixed(2) + "cqw");
+      marks.forEach(function (e, i) { e.setAttribute("opacity", i / 24 < p ? 1 : .3); }); needle.setAttribute("transform", "rotate(" + (p * 360).toFixed(1) + " 36 36)");
+      put(one("[data-nclock]"), clock(1410 + min)); put(one("[data-nday]"), w.d[min < 30 ? 0 : 1]); put(one("[data-nleft]"), hm(450 - min)); night.style.setProperty("--dawn", clamp((p - .72) / .28).toFixed(3));
+    }
+    input.addEventListener("input", function () { touched = true; show(input.value / 1000); });
+    if (still) { show(.36); return; }
+    input.value = 0; show(0);
+    var run = 0, last = 0;
+    live($("#wrow"), function (t) {
+      var dt = Math.min(.05, t - last); last = t; if (touched || run >= 1) return;
+      var r = $("#wrow").getBoundingClientRect(); if (r.top > innerHeight * .55) return;
+      run = Math.min(1, run + dt / 11); input.value = Math.round(run * 1000); show(run);
+    });
+  })();
+
   // ---- entrances
   (function () {
-    var groups = [".show h2", ".modes h2,.mode-row article", ".twin-copy>*", ".guess-copy>*,.gcard", ".letter-copy>*", ".duo h2,.duo-top p,.duo article", ".year-copy>*", ".priv h2,.priv article", ".price>div", ".faq h2,details"];
+    var groups = [".show h2", ".modes h2,.mode-row article", ".twin-copy>*", ".guess-copy>*,.gcard", ".letter-copy>*", ".duo h2,.duo-top p,.duo article", ".wid-top>*,.wrow figcaption", ".year-copy>*", ".priv h2,.priv article", ".price>div", ".faq h2,details"];
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -9% 0px" });
     groups.forEach(function (g) { $$(g).forEach(function (el, i) { el.classList.add("rise"); el.style.setProperty("--i", Math.min(i, 5)); io.observe(el); }); });
     var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("seen"); }); }, { threshold: .35 });
