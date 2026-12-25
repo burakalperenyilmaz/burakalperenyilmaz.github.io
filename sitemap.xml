@@ -2,15 +2,99 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://swayfocus.com/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://swayfocus.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://swayfocus.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swayfocus.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://swayfocus.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swayfocus.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swayfocus.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://swayfocus.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://swayfocus.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://swayfocus.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://swayfocus.com/"/>
   </url>
   <url>
-    <loc>https://swayfocus.com/en/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://swayfocus.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://swayfocus.com/en/"/>
+    <loc>https://swayfocus.com/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swayfocus.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://swayfocus.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swayfocus.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swayfocus.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://swayfocus.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://swayfocus.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://swayfocus.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://swayfocus.com/"/>
+  </url>
+  <url>
+    <loc>https://swayfocus.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swayfocus.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://swayfocus.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swayfocus.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swayfocus.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://swayfocus.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://swayfocus.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://swayfocus.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://swayfocus.com/"/>
+  </url>
+  <url>
+    <loc>https://swayfocus.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swayfocus.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://swayfocus.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swayfocus.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swayfocus.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://swayfocus.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://swayfocus.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://swayfocus.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://swayfocus.com/"/>
+  </url>
+  <url>
+    <loc>https://swayfocus.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swayfocus.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://swayfocus.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swayfocus.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swayfocus.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://swayfocus.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://swayfocus.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://swayfocus.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://swayfocus.com/"/>
+  </url>
+  <url>
+    <loc>https://swayfocus.com/tr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swayfocus.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://swayfocus.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swayfocus.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swayfocus.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://swayfocus.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://swayfocus.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://swayfocus.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://swayfocus.com/"/>
+  </url>
+  <url>
+    <loc>https://swayfocus.com/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swayfocus.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://swayfocus.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swayfocus.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swayfocus.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://swayfocus.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://swayfocus.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://swayfocus.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://swayfocus.com/"/>
+  </url>
+  <url>
+    <loc>https://swayfocus.com/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://swayfocus.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://swayfocus.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://swayfocus.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://swayfocus.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://swayfocus.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://swayfocus.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://swayfocus.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://swayfocus.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://swayfocus.com/"/>
   </url>
   <url><loc>https://swayfocus.com/privacy.html</loc></url>
   <url><loc>https://swayfocus.com/support.html</loc></url>

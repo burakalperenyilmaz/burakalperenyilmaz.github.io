@@ -18,12 +18,17 @@
     var c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); return c;
   }
 
-  // ---- language: remember the choice, offer the other language once
+  // ---- language: remember the choice, offer the visitor's own language once
   (function () {
     var KEY = "sway-lang", get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } }, set = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
-    $$("[data-lang]").forEach(function (a) { a.addEventListener("click", function () { set(a.getAttribute("data-lang")); }); });
-    var browser = (navigator.language || "").toLowerCase().indexOf("pt") === 0 ? "pt" : "en", hint = $("#langHint");
-    if (get() || browser === cfg.lang) return;
+    var links = $$("[data-lang]"), menu = $("#langs"), hint = $("#langHint"), a = $("a", hint);
+    links.forEach(function (l) { l.addEventListener("click", function () { set(l.getAttribute("data-lang")); }); });
+    document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+    menu.addEventListener("keydown", function (e) { if (e.key === "Escape") { menu.open = false; $("summary", menu).focus(); } });
+    var own = (navigator.languages || [navigator.language || "en"]).map(function (x) { return x.slice(0, 2).toLowerCase(); }).filter(function (x) { return x === cfg.lang || cfg.hints[x]; })[0];
+    if (get() || !own || own === cfg.lang) return;
+    var to = links.filter(function (l) { return l.getAttribute("data-lang") === own; })[0];
+    a.textContent = cfg.hints[own]; a.href = to.getAttribute("href"); a.lang = own; a.addEventListener("click", function () { set(own); });
     hint.hidden = false; addEventListener("scroll", function gone() { if (scrollY > innerHeight * .6) { hint.hidden = true; removeEventListener("scroll", gone); } }, { passive: true }); $("#langHintClose").addEventListener("click", function () { set(cfg.lang); hint.hidden = true; });
   })();
 
@@ -39,7 +44,7 @@
 
   // ---- entrances
   (function () {
-    var groups = [".show h2", ".modes h2,.mode-row article", ".twin-copy>*", ".guess-copy>*,.gcard", ".letter-copy>*", ".ways article", ".year-copy>*", ".priv h2,.priv article", ".price>div", ".faq h2,details"];
+    var groups = [".show h2", ".modes h2,.mode-row article", ".twin-copy>*", ".guess-copy>*,.gcard", ".letter-copy>*", ".duo h2,.duo-top p,.duo article", ".year-copy>*", ".priv h2,.priv article", ".price>div", ".faq h2,details"];
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -9% 0px" });
     groups.forEach(function (g) { $$(g).forEach(function (el, i) { el.classList.add("rise"); el.style.setProperty("--i", Math.min(i, 5)); io.observe(el); }); });
     var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("seen"); }); }, { threshold: .35 });
@@ -80,57 +85,83 @@
     show(0);
   })();
 
-  // ---- twin: the app's own generator (seeded shape, strands, lights)
+  // ---- twin: the app's own form, fully grown (seeded genes, strands, dust, rings, lights)
   (function () {
     var cv = $("#twin"), txt = $("#knotText"), btns = $$(".knot"), sel = 1;
     function hash(s) { var h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return ((h1 >>> 0) ^ (h2 >>> 0)) >>> 0; }
     function rng(a) { a = a >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
     function dna(s) {
-      var r = rng(hash(s)), d = { seed: s }; r(); d.family = ["bloom", "knot", "helix", "shell"][Math.floor(r() * 4)]; d.n = 14 + Math.floor(r() * 8); d.sym = 3 + Math.floor(r() * 5); d.curl = .25 + r() * .6; d.twist = r() * 2 - 1; r(); d.rhythm = 8 + r() * 10; r(); r(); d.accent = ["20,184,166", "6,182,212", "52,211,153"][Math.floor(r() * 3)]; d.spread = .85 + r() * .3; d.tilt = (r() - .5) * 1.1; d.g1 = r(); d.g2 = r(); d.g3 = r(); d.yaw = r() * TAU;
-      d.ph = []; for (var i = 0; i < 16; i++) d.ph.push(r() * TAU); d.p = d.g1 < .5 ? 2 : 3; if (d.family === "knot" && d.sym % d.p === 0) d.sym++;
-      d.knots = [0, 1, 2].map(function (i) { var h = hash("k" + i + s); return { k: h % d.n, u: .2 + ((h >>> 8) % 1000) / 1000 * .6 }; });
-      d.fit = 1; var mx = 0, q; for (i = 0; i < d.n; i += 2) for (var j = 0; j <= 24; j++) { q = pt(d, i, j / 24, 0); mx = Math.max(mx, Math.hypot(q[0], q[1], q[2])); } d.fit = 1.02 / mx; return d;
+      var r = rng(hash(s)), d = { seed: s }; r(); d.family = ["bloom", "knot", "coil", "mesh"][Math.floor(r() * 4)]; d.n = 7 + Math.floor(r() * 6); d.sym = 3 + Math.floor(r() * 5); d.curl = .25 + r() * .6; d.twist = r() * 2 - 1; d.bias = r(); d.rhythm = 8 + r() * 10; d.accent = ["52,211,153", "20,184,166", "6,182,212"][Math.floor(r() * 3)]; d.spread = .85 + r() * .3; d.g = [r(), r(), r()]; d.yaw = r() * TAU;
+      d.ph = []; for (var i = 0; i < 16; i++) d.ph.push(r() * TAU); d.p = d.g[0] < .5 ? 2 : 3; if (d.family === "knot" && d.sym % d.p === 0) d.sym++;
+      d.knots = [0, 1, 2].map(function (i) { var h = hash("k" + i + s); return { k: (h % d.n + i * 3) % d.n, u: .2 + ((h >>> 8) % 1000) / 1000 * .6 }; });
+      // centre and size, measured over a few moments so the form never jumps
+      d.c = [0, 0, 0]; d.r = 1; var lo = [9, 9, 9], hi = [-9, -9, -9], all = [];
+      [0, 5, 13].forEach(function (t) { genes(d, t); for (var k = 0; k < d.n; k++) for (var j = 0; j <= 24; j++) { var q = pt(d, k, j / 24, t); all.push(q); for (var a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], q[a]); hi[a] = Math.max(hi[a], q[a]); } } });
+      var c = [0, 1, 2].map(function (a) { return (lo[a] + hi[a]) / 2; }), m = 0; all.forEach(function (q) { m = Math.max(m, Math.hypot(q[0] - c[0], q[1] - c[1], q[2] - c[2])); }); d.c = c; d.r = m; return d;
     }
+    // the form keeps changing slowly while it is on screen
+    function genes(d, t) { d.a = [[3, 14], [5, 11], [7, 18]].map(function (q, i) { return clamp(d.g[i] + .18 * Math.sin(t * TAU / q[1])); }); }
     function pt(d, k, u, t) {
-      var a = k / d.n * TAU + d.ph[k % 16] * .12, x, y, z, ang, rr;
-      if (d.family === "bloom") { var lat = Math.PI * (.1 * d.g1 + u * (1 - .38 * d.g1)); rr = Math.sin(lat) * (1 + (.12 + .3 * d.g3) * Math.sin(d.sym * a + d.ph[1])) * (.82 + .18 * Math.sin(d.sym * Math.PI * u + d.ph[k % 16])); ang = a + d.twist * u * 2.6; x = rr * Math.cos(ang); z = rr * Math.sin(ang); y = -Math.cos(lat) * .95 * (.7 + .5 * d.g2); }
-      else if (d.family === "knot") { var phi = TAU * u + k * .035, r0 = .17 + .15 * d.g2 + .03 * Math.sin(k * 1.7 + d.ph[k % 16]), R0 = .48 + .2 * d.g3; x = (R0 + r0 * Math.cos(d.sym * phi)) * Math.cos(d.p * phi); y = r0 * Math.sin(d.sym * phi) * (.8 + .9 * d.g2); z = (R0 + r0 * Math.cos(d.sym * phi)) * Math.sin(d.p * phi); }
-      else if (d.family === "helix") { var dbl = d.g3 > .5 && k % 2 ? Math.PI : 0; ang = a * (d.g3 > .5 ? .5 : 1) + dbl + (.8 + d.sym * .22) * TAU * u * (d.twist > 0 ? 1 : -1); rr = (.18 + .7 * Math.pow(Math.sin(Math.PI * u), .5 + d.g1)) * (.75 + .35 * d.g2); x = rr * Math.cos(ang); z = rr * Math.sin(ang); y = (u - .5) * 1.9; }
-      else { ang = a * .5 + u * TAU * (1.2 + 1.4 * d.g1); rr = .1 + .88 * Math.pow(u, .9 + .8 * d.g2); x = rr * Math.cos(ang); z = rr * Math.sin(ang) * .9; y = (.5 - u) * (.5 + .9 * d.g3) + .2 * Math.sin(a * 2 + u * 3); }
-      var amp = d.curl * .085, w = t * TAU / d.rhythm; x += amp * Math.sin(w + u * 7.1 + k * 1.3 + d.ph[k % 16]); y += amp * Math.sin(w * .8 + u * 5.3 + k * 2.1); z += amp * Math.cos(w * 1.1 + u * 6.2 + k * .7);
-      return [x * d.spread * d.fit, y * d.fit, z * d.spread * d.fit];
-    }
-    var DEF = "sway-811", A = dna(DEF), B = null, mixT = 1, yaw = A.yaw, pitch = .28, vy = 0, drag = null, hits = [], lastT = 0, col = ["236,248,242", "176,168,255", "52,211,153"];
-    var kick = live(cv, frame);
-    function frame(t) {
-      var dt = Math.min(.05, t - lastT || .016); lastT = t; var c = fit(cv), w = cv.clientWidth, h = cv.clientHeight, R = Math.min(w, h) * .385, i, k;
-      if (B) { mixT += dt / 1.1; if (mixT >= 1 || still) { A = B; B = null; mixT = 1; } }
-      var m = B ? mixT * mixT * (3 - 2 * mixT) : 0;
-      if (!drag) { yaw += (still ? 0 : dt * .16) + vy; vy *= .94; }
-      var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-      function proj(k, u) { var a = pt(A, k % A.n, u, t); if (B) { var b = pt(B, k % B.n, u, t), tw = 1 + Math.sin(m * Math.PI) * .22; a = [(a[0] + (b[0] - a[0]) * m) * tw, (a[1] + (b[1] - a[1]) * m) * tw, (a[2] + (b[2] - a[2]) * m) * tw]; } var x = a[0] * cy - a[2] * sy, z = a[0] * sy + a[2] * cy, y = a[1] * cp - z * sp; z = a[1] * sp + z * cp; var s = 2.9 / (2.9 + z); return [w / 2 + x * R * s, h / 2 + y * R * s, z]; }
-      c.clearRect(0, 0, w, h);
-      var g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, R * 1.35); g.addColorStop(0, "rgba(" + A.accent + ",.24)"); g.addColorStop(.55, "rgba(" + A.accent + ",.07)"); g.addColorStop(1, "rgba(" + A.accent + ",0)"); c.fillStyle = g; c.fillRect(0, 0, w, h);
-      c.globalCompositeOperation = "lighter"; c.lineCap = "round";
-      var n = B ? Math.max(A.n, B.n) : A.n, bands = 6;
-      for (k = 0; k < n; k++) {
-        var prev = proj(k, 0), run = -1, seg = (B || A).family === "knot" ? 190 : 88; c.beginPath();
-        for (i = 1; i <= seg; i++) {
-          var q = proj(k, i / seg), d = clamp((1.15 - q[2]) / 2.3), b = Math.floor(d * (bands - .01));
-          if (b !== run) { if (run >= 0) c.stroke(); run = b; var f = (b + .7) / bands; c.beginPath(); c.moveTo(prev[0], prev[1]); c.strokeStyle = "rgba(" + (k % 4 === 0 ? A.accent : "62,220,150") + "," + (.13 + .74 * f * f).toFixed(3) + ")"; c.lineWidth = .8 + 1.7 * f; }
-          c.lineTo(q[0], q[1]); prev = q;
-        }
-        c.stroke();
-        var pu = (t * .045 * (1 + k % 3 * .3) + k * .37) % 1, pp = proj(k, pu); c.fillStyle = "rgba(190,255,225,.8)"; c.beginPath(); c.arc(pp[0], pp[1], 1.4, 0, TAU); c.fill();
+      var a = k / d.n * TAU + d.ph[k % 16] * .12, g1 = d.a[0], g2 = d.a[1], g3 = d.a[2], x, y, z, ang, rr, lat;
+      if (d.family === "bloom") { // petals that open from one pole and close at the other
+        lat = Math.PI * u; rr = Math.pow(clamp(Math.sin(lat)), .7 + .7 * g3) * (1 + (.12 + .22 * g3) * Math.sin(d.sym * a + d.ph[1])) * (.78 + .3 * g2) * (1 + .1 * Math.sin(d.sym * lat + d.ph[2]));
+        ang = a + d.twist * (.8 + 1.2 * g1) * Math.sin((u - .5) * Math.PI); x = rr * Math.cos(ang); z = rr * Math.sin(ang); y = -Math.cos(lat) * (.95 - .2 * g2);
+      } else if (d.family === "knot") { // one closed path, every strand widens the ribbon
+        var phi = TAU * u + k * .05, tube = .23 + .12 * g2 + .035 * Math.sin(k * 1.7 + d.ph[k % 16]), ring = .5 + .14 * g3, w = d.sym * phi;
+        x = (ring + tube * Math.cos(w)) * Math.cos(d.p * phi); y = tube * Math.sin(w) * (1.5 + .7 * g2); z = (ring + tube * Math.cos(w)) * Math.sin(d.p * phi);
+      } else if (d.family === "coil") { // strands wind the same way around a full body
+        var two = d.g[2] > .5; ang = a * (two ? .5 : 1) + (two && k % 2 ? Math.PI : 0) + (.8 + d.sym * .22) * TAU * u * (d.twist > 0 ? 1 : -1);
+        rr = (.1 + .78 * Math.pow(clamp(Math.sin(Math.PI * u)), .5 + g1)) * (.75 + .35 * g2) * (1 - .34 * g3 * Math.exp(-Math.pow((u - .5) * 5, 2))); x = rr * Math.cos(ang); z = rr * Math.sin(ang); y = (u - .5) * 1.9;
+      } else { // strands wind both ways and cross into a net
+        lat = Math.PI * (.04 + .92 * u); ang = Math.floor(k / 2) / Math.max(1, Math.floor((d.n + 1) / 2)) * TAU + (k % 2 ? -1 : 1) * (.7 + .9 * g1) * Math.PI * (u - .5) * 2 + d.ph[0];
+        rr = Math.sin(lat) * (.82 + .16 * Math.cos(2 * lat) * (g3 * 2 - 1)) * (1 + .07 * Math.sin(d.sym * ang)); x = rr * Math.cos(ang); z = rr * Math.sin(ang); y = -Math.cos(lat) * (.75 + .3 * g2) + .14 * rr * (g3 - .5);
       }
-      hits = (B || A).knots.map(function (kn, i) {
-        var q = proj(kn.k, kn.u), on = i === sel, r = (on ? 9 : 6) + (on ? Math.sin(t * 2.4) * 1.3 : 0), gl = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], r * (on ? 6 : 4));
-        gl.addColorStop(0, "rgba(" + col[i] + ",.95)"); gl.addColorStop(.16, "rgba(" + col[i] + ",.6)"); gl.addColorStop(1, "rgba(" + col[i] + ",0)"); c.fillStyle = gl; c.beginPath(); c.arc(q[0], q[1], r * 6, 0, TAU); c.fill();
-        c.fillStyle = "#fff"; c.beginPath(); c.arc(q[0], q[1], r * .42, 0, TAU); c.fill();
-        if (on) { c.strokeStyle = "rgba(" + col[i] + ",.75)"; c.lineWidth = 1.3; c.beginPath(); c.arc(q[0], q[1], r * 2.1, 0, TAU); c.stroke(); }
+      var amp = d.curl * .085, v = t * TAU / d.rhythm, br = 1 + .035 * Math.sin(v);
+      return [((x + amp * Math.sin(v + u * 7.1 + k * 1.3 + d.ph[k % 16])) * br * d.spread - d.c[0]) / d.r, ((y + amp * Math.sin(v * .8 + u * 5.3 + k * 2.1)) * br - d.c[1]) / d.r, ((z + amp * Math.cos(v * 1.1 + u * 6.2 + k * .7)) * br * d.spread - d.c[2]) / d.r];
+    }
+    var DEF = "sway-1", A = dna(DEF), B = null, mixT = 1, yaw = A.yaw, pitch = .28, vy = 0, drag = null, hits = [], lastT = 0, col = ["236,248,242", "176,168,255", "52,211,153"];
+    var kick = live(cv, frame);
+    var noise = (function () { var r = rng(7), a = []; for (var i = 0; i < 6800; i++) a.push(r()); return a; })(), LV = 6;
+    function frame(t) {
+      var dt = Math.min(.05, t - lastT || .016); lastT = t; var c = fit(cv), w = cv.clientWidth, h = cv.clientHeight, R = Math.min(w, h) * .375, cx = w / 2, cy0 = h / 2, i, j, k, q; if (!w || !h) return;
+      if (still) t = 2;
+      if (B) { mixT += dt / 1.1; if (mixT >= 1 || still) { A = B; B = null; mixT = 1; } }
+      var m = B ? mixT * mixT * (3 - 2 * mixT) : 0, surge = B ? Math.sin(m * Math.PI) : 0, D = B || A;
+      if (!drag) { yaw += (still ? 0 : dt * .16) + vy; vy *= .94; }
+      genes(A, t); if (B) genes(B, t);
+      var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      function proj(a) { var x = a[0] * cy + a[2] * sy, z = -a[0] * sy + a[2] * cy, y = a[1] * cp - z * sp; z = a[1] * sp + z * cp; var s = 3.2 / (3.2 + z); return [cx + x * R * s, cy0 + y * R * s, z]; }
+      function at(k, u) { var a = pt(A, k % A.n, u, t); if (B) { var b = pt(B, k % B.n, u, t); a = [a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m, a[2] + (b[2] - a[2]) * m]; } return a; }
+      var pal = [D.accent, "16,185,129", "110,231,183", "240,250,245"], lines = [], dots = [], slot = function (tone, al) { return tone * LV + clamp(Math.ceil(al * LV), 1, LV) - 1; };
+      for (i = 0; i < 4 * LV; i++) { lines.push([]); dots.push([]); }
+      c.clearRect(0, 0, w, h); c.lineCap = "round";
+      var glow = c.createRadialGradient(cx, cy0, 0, cx, cy0, R * 1.5); glow.addColorStop(0, "rgba(16,185,129,.13)"); glow.addColorStop(1, "rgba(16,185,129,0)"); c.fillStyle = glow; c.fillRect(0, 0, w, h);
+      var nu = R * (.28 + .1 * surge) * (1 + .06 * Math.sin(t * TAU / D.rhythm)) * 1.8, core = c.createRadialGradient(cx, cy0, 0, cx, cy0, nu); core.addColorStop(0, "rgba(110,231,183,.55)"); core.addColorStop(.35, "rgba(16,185,129,.22)"); core.addColorStop(1, "rgba(16,185,129,0)"); c.fillStyle = core; c.beginPath(); c.arc(cx, cy0, nu, 0, TAU); c.fill();
+      c.globalCompositeOperation = "lighter";
+      // outer strands, then a second and a third layer inside them that turn the other way
+      var n = D.n, total = n * 2 + (n >> 1), host = {}, la = .62 * Math.sqrt(8 / n), per = Math.round((w < 420 ? 1900 : 3400) / total), grain = 0; D.knots.forEach(function (q) { host[q.k] = 1; });
+      for (var s = 0; s < total; s++) {
+        var layer = s < n ? 0 : s < n * 2 ? 1 : 2; k = layer === 0 ? s : layer === 1 ? s - n : (s - n * 2) * 2; var on = !layer && host[k], size = [1, .56, .3][layer], seg = Math.round(88 * (layer ? .6 : 1) * (D.family === "knot" ? 1.6 : 1)), P = [], turn = t * (layer === 1 ? -.11 : .19) + layer, tc = Math.cos(turn), ts = Math.sin(turn);
+        for (j = 0; j <= seg; j++) { q = at(k, j / seg); if (layer) q = [(q[0] * tc + q[2] * ts) * size, -q[1] * size, (q[2] * tc - q[0] * ts) * size]; P.push(proj(q)); }
+        var tone = on ? 2 : k % 3 ? 0 : 1, str = la * (on ? 1.5 : layer ? .7 : 1);
+        if (!layer) { c.strokeStyle = "rgba(" + pal[tone] + "," + (on ? .09 : .05) + ")"; c.lineWidth = 6; c.beginPath(); P.forEach(function (q, i) { c[i ? "lineTo" : "moveTo"](q[0], q[1]); }); c.stroke(); }
+        for (j = 1; j <= seg; j++) { var a = P[j - 1], b = P[j], dist = Math.min(1, Math.hypot(b[0] - cx, b[1] - cy0) / R); lines[slot(tone, str * (.35 + .65 * clamp((1 - b[2]) / 2)) * (.35 + .65 * (D.bias * dist + (1 - D.bias) * (1 - dist))))].push(a[0], a[1], b[0], b[1]); }
+        // dust rides the strand
+        for (i = 0; i < per; i++) { var o = grain++ * 4 % 6800, n0 = noise[o], an = noise[o + 1] * TAU + t * (.12 + .2 * n0), far = noise[o + 2], kind = noise[o + 3], pos = (n0 + grain * .618 + t * (.006 + .016 * kind)) % 1 * seg, l = Math.min(Math.floor(pos), seg - 1), f = pos - l, off = R * (i % 4 ? .014 + .22 * surge : .16) * (.25 + 1.6 * far * far), a0 = P[l], b0 = P[l + 1]; dots[slot(kind > .965 ? 3 : kind > .72 ? 2 : tone, (.3 + .7 * clamp((1 - a0[2]) / 2)) * (.7 + .3 * Math.sin(t * (.8 + 2 * far) + n0 * 60)))].push(a0[0] + (b0[0] - a0[0]) * f + Math.cos(an) * off, a0[1] + (b0[1] - a0[1]) * f + Math.sin(an) * off); }
+        // a light runs along every strand that carries something it learned
+        if (on && !still) { var head = (t / (4.5 + D.ph[k % 16] * .4) + D.ph[k % 16]) % 1.35 * seg; for (i = 0; i < 12; i++) { var hd = Math.floor(head - i); if (hd < 0 || hd >= seg) continue; var fd = 1 - i / 12; c.lineWidth = 1 + 2.2 * fd; c.strokeStyle = "rgba(167,243,208," + .9 * fd * fd + ")"; c.beginPath(); c.moveTo(P[hd][0], P[hd][1]); c.lineTo(P[hd + 1][0], P[hd + 1][1]); c.stroke(); } }
+      }
+      // growth rings: one more orbit of dust for every thirty blocks
+      for (i = 0; i < 3; i++) { var lean = .35 + i * .52 + D.ph[8 + i] * .08, face = D.ph[i] + i * 1.1, fc = Math.cos(face), fs = Math.sin(face), pr = null, end = i === 2 ? 95 : 150; for (j = 0; j <= end; j++) { var nn = (i * 211 + j) * 4 % 6800, ag = j / 150 * TAU + t * (i % 2 ? -.05 : .07), rd = 1.03 + .006 * noise[nn] + .25 * surge * noise[nn + 1], ox = Math.cos(ag) * rd, oy = Math.sin(ag) * rd * Math.sin(lean), oz = Math.sin(ag) * rd * Math.cos(lean); q = proj([ox * fc + oz * fs, oy, oz * fc - ox * fs]); var dp = clamp((1 - q[2]) / 2); dots[slot(noise[nn + 2] > .8 ? 2 : 1, .3 + .6 * dp)].push(q[0], q[1]); if (pr) lines[slot(1, .08 + .12 * dp)].push(pr[0], pr[1], q[0], q[1]); pr = q; } }
+      for (i = 0; i < 4 * LV; i++) { var al = (i % LV + .6) / LV, col4 = "rgba(" + pal[Math.floor(i / LV)] + "," + al.toFixed(3) + ")", L = lines[i], G = dots[i], gs = R > 200 ? 1.7 : 1.4; if (L.length) { c.strokeStyle = col4; c.lineWidth = R > 200 ? 1.5 : 1.2; c.beginPath(); for (j = 0; j < L.length; j += 4) { c.moveTo(L[j], L[j + 1]); c.lineTo(L[j + 2], L[j + 3]); } c.stroke(); } if (G.length) { c.fillStyle = col4; c.beginPath(); for (j = 0; j < G.length; j += 2) c.rect(G[j] - gs / 2, G[j + 1] - gs / 2, gs, gs); c.fill(); } }
+      hits = D.knots.map(function (kn, i) {
+        var q = proj(at(kn.k, kn.u)), on = i === sel, r = (on ? 9 : 6) + (on ? Math.sin(t * 2.4) * 1.3 : 0), gl = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], r * (on ? 5 : 3.6));
+        gl.addColorStop(0, "rgba(" + col[i] + ",.9)"); gl.addColorStop(.18, "rgba(" + col[i] + ",.5)"); gl.addColorStop(1, "rgba(" + col[i] + ",0)"); c.fillStyle = gl; c.beginPath(); c.arc(q[0], q[1], r * 5, 0, TAU); c.fill();
+        c.fillStyle = "rgb(" + col[i] + ")"; c.beginPath(); c.arc(q[0], q[1], r * .5, 0, TAU); c.fill();
+        if (i === 1) { c.strokeStyle = "rgba(" + col[i] + ",.85)"; c.lineWidth = 1.3; c.setLineDash([3, 3]); c.lineDashOffset = -t * 8; c.beginPath(); c.arc(q[0], q[1], r * 1.5, 0, TAU); c.stroke(); c.setLineDash([]); } // a guess is still open
+        if (on) { c.strokeStyle = "rgba(" + col[i] + ",.6)"; c.lineWidth = 1.3; c.beginPath(); c.arc(q[0], q[1], r * 2.3, 0, TAU); c.stroke(); }
         return q;
       });
-      c.lineWidth = 2; [[-1.45, .55, .9], [.75, 2.2, .6], [2.45, 4.6, .16]].forEach(function (s) { c.strokeStyle = "rgba(62,220,150," + s[2] + ")"; c.beginPath(); c.arc(w / 2, h / 2, R * 1.17, s[0], s[1]); c.stroke(); });
       c.globalCompositeOperation = "source-over";
     }
     function pick(i) { sel = i; btns.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i); }); txt.textContent = cfg.knots[i][1]; kick(); }
@@ -161,6 +192,12 @@
     live(box, function () { var r = box.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height)) - .5; a.style.transform = "translate3d(0," + (p * 70).toFixed(1) + "px,0) rotate(" + (-p * 3).toFixed(2) + "deg)"; b.style.transform = "translate3d(0," + (-p * 120).toFixed(1) + "px,0) rotate(" + (p * 3).toFixed(2) + "deg)"; });
   })();
 
+  // ---- the two phones of the company section drift apart
+  (function () {
+    var row = $(".duo-row"), im = $$(".dph", row); if (still) return;
+    live(row, function () { var r = row.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height)) - .5; im.forEach(function (e, i) { e.style.transform = "translate3d(0," + ((i ? -1 : 1) * p * 70).toFixed(1) + "px,0)"; }); });
+  })();
+
   // ---- the app's screens open like a hand of cards
   (function () {
     var fan = $("#fan"); if (still) return;
@@ -175,7 +212,7 @@
       r.addEventListener("click", function () { choose(i); });
       r.addEventListener("keydown", function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); choose((i + d + 12) % 12, true); } });
     });
-    function paint() { var h = Math.floor(done / 60), m = done % 60; num.textContent = h + " h" + (m ? " " + m : "") + " / 15 h"; bar.style.width = done / goal * 100 + "%"; var lit = done >= goal; scene.classList.toggle("is-lit", lit); add.textContent = lit ? cfg.sea.relight : cfg.sea.add; st.textContent = lit ? cfg.sea.lit : cfg.sea.togo.replace("{t}", goal - done + " min"); }
+    function paint() { var h = Math.floor(done / 60), m = done % 60; num.textContent = h + cfg.unit[0] + (m ? " " + m : "") + " / 15" + cfg.unit[0]; bar.style.width = done / goal * 100 + "%"; var lit = done >= goal; scene.classList.toggle("is-lit", lit); add.textContent = lit ? cfg.sea.relight : cfg.sea.add; st.textContent = lit ? cfg.sea.lit : cfg.sea.togo.replace("{t}", goal - done + cfg.unit[1]); }
     add.addEventListener("click", function () { done = done >= goal ? 850 : done + 25; paint(); });
   })();
 
