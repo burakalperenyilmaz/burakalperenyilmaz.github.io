@@ -39,7 +39,7 @@ p{text-wrap:pretty}
 .nav.away{transform:translateY(-110%)}
 .nav:focus-within{transform:none}
 .logo{display:inline-flex;align-items:center;gap:10px;font:600 1.2rem/1 "Inter Display",Inter,sans-serif;letter-spacing:-.02em}
-.logo img{border-radius:9px;width:36px;height:36px}
+.logo img{width:42px;height:auto}
 .nav nav{display:flex;gap:clamp(16px,2.2vw,34px);font-size:.94rem;font-weight:500}
 .nav nav a{padding:8px 0;opacity:.86}.nav nav a:hover{opacity:1}
 .nav-end{display:flex;align-items:center;gap:16px}
@@ -435,4 +435,3 @@ html:not(.js) .stops li{position:static;opacity:1;transform:none;visibility:visi
 .pet-moods button{min-height:44px;padding:.5em 1.15em;border-radius:99px;border:1px solid var(--line);color:var(--soft);transition:background .3s,color .3s}.pet-moods button:hover{color:var(--text)}
 .pet-moods [aria-pressed=true]{background:var(--text);color:#06201a;border-color:transparent}.pet-moods [aria-pressed=true]:hover{color:#06201a}
 .pet-say{display:grid;margin:1.5em auto 0;max-width:46ch;font-size:1.08rem}.pet-say p{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .4s}.pet-say p.on{visibility:visible;opacity:1}
-.logo.pet-mark img{width:38px;height:auto;border-radius:0}

@@ -37,4 +37,8 @@ Deploy from branch: main / root.
 
 ## Mascot
 
-The mascot is the app's sleeper (`lib/ui/living_core/sway_sleeper.dart`). It replaced the compass in a glass ball, which must not come back. Its texts are in `tools/pages/mascot.py`, its movement in `home.js`. The pictures in `assets/sleeper/` are the app's own render script at twice the size: copy `tool/render/sleeper.py` from the app repository, set `OPEN_CELL = (1600, 1280)` and run it with `out pose 48 0 3 4 5 6 7` (asleep, sprout, awake, yawn, happy, bloom) and `out open_night 48 0` (night), then save as webp. `app/mark.webp` (header) and `app/sleeper.webp` (day phone) are smaller copies of asleep with the sprout.
+The mascot is the app's sleeper (`lib/ui/living_core/sway_sleeper.dart`). It replaced the compass in a glass ball, which must not come back. Its texts are in `tools/pages/mascot.py`, its movement in `home.js`. The pictures in `assets/sleeper/` are the app's own render script at twice the size: copy `tool/render/sleeper.py` from the app repository, set `OPEN_CELL = (1600, 1280)` and run it with `out pose 48 0 3 4 5 6 7` (asleep, sprout, awake, yawn, happy, bloom) and `out open_night 48 0` (night), then save as webp. `app/sleeper.webp` (day phone) is a smaller copy of asleep with the sprout.
+
+## Logo
+
+The app draws its logo with `tool/render/sway_mark.py`. `assets/app/mark.webp` (header, footer) is the app's `assets/images/sway_mark.webp`; `assets/app-icon.png` and `assets/favicon.png` (cropped closer) come from the 1024 px iOS icon. Raise their `?v=` when they change.
