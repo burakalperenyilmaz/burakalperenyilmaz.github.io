@@ -41,6 +41,7 @@
     for (s = 0; s < 8; s++) { if (d <= side[s][0] || s === 7) return side[s][1](d); d -= side[s][0]; }
   }
 
+  var clamp01 = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
   var CY = 1.86; // height of the shapes over the water
   function phone(put) {
     var W = 1.34, H = 2.76, D = .16;
@@ -62,20 +63,23 @@
       part(.002, function () { var q = Math.sqrt(rnd()) * .05, v = rnd() * TAU; put(x - w / 2 + .1 + q * Math.cos(v), y + q * Math.sin(v), z, 1, .9, .86, 1, 1); });
     })(n);
   }
-  function compass(put) {
-    var R = 1.2, G = [.2, .86, .56], M = [.72, 1, .87];
-    part(.2, function () { // the glass ball
-      var y = rnd() * 2 - 1, t = rnd() * TAU, q = Math.sqrt(1 - y * y), k = Math.pow(1 - Math.abs(q * Math.sin(t)), 2.2); put(R * .9 * q * Math.cos(t), CY + R * .9 * y, R * .9 * q * Math.sin(t), .06 + G[0] * k, .2 + G[1] * k * .8, .14 + G[2] * k * .8, .6 + .3 * k);
+  function sleeper(put) { // the mascot: a soft dome with closed eyes, cheeks and a sprout
+    var K = 1.3, Y = CY - 1.12, HT = 1.32, foot = [.02, .34, .22], mid = [.12, .74, .46], top = [.66, 1, .84], ink = [.96, 1, .98], z0 = .66;
+    var reach = function (y) { return y >= 0 ? Math.pow(Math.cos(Math.asin(Math.pow(Math.min(1, y / HT), 1 / .95))), .62) : Math.pow(1 - y * y / .1296, .4); };
+    var front = function (x, y) { var r = reach(y); return .92 * Math.sqrt(Math.max(0, r * r - x * x / 1.2544)); };
+    var on = function (x, y, z, c, s, m) { put(x * K, Y + y * K, z * K, c[0], c[1], c[2], s, m); };
+    part(.60, function () { // the skin, lit from above and bright at the rim
+      var y, t = rnd() * TAU, r; do { y = -.3 + (HT + .3) * rnd(); } while (rnd() > .55 + .45 * y / HT); r = reach(y);
+      var c = y < .55 ? mixc(foot, mid, clamp01((y + .1) / .65)) : mixc(mid, top, clamp01((y - .55) / .77)), k = .62 + .5 * rnd() * (.4 + .6 * Math.abs(Math.cos(t))); on(1.12 * r * Math.cos(t), y, .92 * r * Math.sin(t), [c[0] * k, c[1] * k, c[2] * k], .85);
     });
-    part(.17, function () { var t = rnd() * TAU, v = rnd() * TAU, q = .035 * Math.sqrt(rnd()), r = R * 1.2 + q * Math.cos(v), k = (t / TAU + .75) % 1, c = mixc(G, M, rnd() * .7); if (k > .8) c = [.12, .24, .2]; put(r * Math.cos(-t), CY + r * Math.sin(-t), q * Math.sin(v), c[0], c[1], c[2], .95); });
-    part(.09, function (u, i) { var k = i % 72, t = k / 72 * TAU, l = k % 18 === 0 ? .2 : k % 6 === 0 ? .13 : .06, r = R * .84 - rnd() * l; put(r * Math.sin(t), CY + r * Math.cos(t), .03 * (rnd() - .5), M[0] * .8, M[1] * .8, M[2] * .8, .7); });
-    part(.03, function () { var t = rnd() * TAU; put(R * .5 * Math.cos(t), CY + R * .5 * Math.sin(t), 0, .16, .6, .4, .6); });
-    var tilt = .42, ct = Math.cos(tilt), st = Math.sin(tilt);
-    part(.33, function (u, i) { // the needle: four facets
-      var up = i % 2 ? 1 : -1, side = i % 4 < 2 ? 1 : -1, y = rnd(), w = (1 - y) * .2, x = side * w * Math.sqrt(rnd()), z = (1 - Math.abs(x) / .2 - y) * .16 * (i % 8 < 4 ? 1 : -1), yy = up * y * R * .76;
-      var c = up > 0 ? (side > 0 ? [.42, .92, .7] : [.86, 1, .94]) : (side > 0 ? [.06, .42, .27] : [.16, .76, .47]); put(x * ct + yy * st, CY + yy * ct - x * st, z, c[0], c[1], c[2], .95);
-    });
-    part(.05, function () { var t = rnd() * TAU, r = R * (1.24 + .3 * Math.pow(rnd(), 2)); put(r * Math.cos(t), CY + r * Math.sin(t), (rnd() - .5) * .1, .3, .8, .6, .5, 1); });
+    part(.05, function () { var x = (rnd() - .5) * 1.1, y = HT * (.985 - Math.abs(x) * .06 * rnd()); on(x, y, (rnd() - .5) * .8, top, .8); }); // crown
+    var arc = function (cx, cy, w, h, n) { part(n, function () { var a = (200 + 140 * rnd()) * Math.PI / 180, v = rnd() * TAU, q = .036 * Math.sqrt(rnd()), x = cx + w * Math.cos(a) + q * Math.cos(v), y = cy + h * Math.sin(a) + q * Math.sin(v); on(x, y, front(x, y) + .05, ink, 1.35); }); };
+    arc(-.4, z0 + .06, .165, .13, .055); arc(.4, z0 + .06, .165, .13, .055); arc(0, z0 - .14, .075, .075, .024);
+    [-1, 1].forEach(function (s) { part(.016, function () { var r = Math.sqrt(rnd()), t = rnd() * TAU, x = s * .67 + .1 * r * Math.cos(t), y = z0 - .125 + .062 * r * Math.sin(t); on(x, y, front(x, y) + .04, [1, .26, .22], .9); }); });
+    part(.012, function () { var u = rnd(); on(.02 * Math.sin(3 * u) + (rnd() - .5) * .04, HT + .16 * u, (rnd() - .5) * .04, [.2, .8, .5], .9, 1); });
+    [-1, 1].forEach(function (s) { part(.05, function () { // two leaves
+      var u = rnd(), w = .125 * Math.pow(Math.sin(Math.PI * Math.pow(u, .85)), .8), v = rnd() * 2 - 1, x = .38 * u, y = .05 * Math.sin(Math.PI * u) + w * v, a = .46; on(s * (x * Math.cos(a) - y * Math.sin(a)) + .02, HT + .15 + x * Math.sin(a) + y * Math.cos(a), (rnd() - .5) * .05, Math.abs(v) < .1 ? [.3, .85, .58] : [.58, 1, .78], .9, 1); }); });
+    [[1.25, 1.35, .17], [1.5, 1.62, .23], [1.8, 1.95, .3]].forEach(function (q) { part(.007, function (u, i) { var e = rnd() * 3, x = e < 1 ? e : e < 2 ? 2 - e : e - 2, y = e < 1 ? 1 : e < 2 ? e - 1 : 0; if (e >= 1 && e < 2) x = y; on(q[0] + q[2] * x * .8, q[1] + q[2] * y, .1, [.55, .95, .85], .8, 1); }); }); // z z z
   }
   function twin(put) { // the app's twin: strands wound both ways, two layers inside them, growth rings and what it has learned
     var n = 10, R = 1.42, cols = [[.93, 1, .97], [.72, .68, 1], [.24, .88, .6]], ca = Math.cos(.55), sa = Math.sin(.55);
@@ -119,7 +123,7 @@
     });
     part(.15, function (u, i) { var s = i % 2 ? 1 : -1, l = .25 + 5.2 * Math.pow(rnd(), .8), a = (rnd() + rnd() - 1) * .085, b = (rnd() + rnd() - 1) * .07, f = .85 / (1 + l * .5); put(s * l, l * b, l * a, 1 * f, .78 * f, .42 * f, .8, 2); });
   }
-  var shapes = [phone, compass, twin, moon, lighthouse].map(shape);
+  var shapes = [phone, sleeper, twin, moon, lighthouse].map(shape);
   var LAMP = 2.89;
 
   // ---- programs

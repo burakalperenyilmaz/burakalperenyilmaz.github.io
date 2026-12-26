@@ -23,6 +23,7 @@ Only needed to change a model, the waves, a still picture or the library:
 pip install bpy pillow numpy
 python tools/sea/models.py raw.glb                 # models, from the Blender scene in tools/film
 npx @gltf-transform/cli optimize raw.glb assets/sea/models.glb --compress meshopt --flatten false --join false --instance false --palette false --simplify false --texture-compress false
+python tools/sea/sleeper.py <app repo>/tool/render/sleeper.py raw.glb    # the mascot; optimise it the same way into assets/sea/sleeper.glb
 python tools/sea/waves.py assets/sea/waves.webp
 node tools/sea/stills.js out                      # 4K stills from the live scene, needs playwright; save as webp, plus a half-size `-1920` (land) and `-1080` (port)
 npm i three esbuild && npx esbuild tools/sea/three-parts.js --bundle --minify --format=esm --outfile=vendor/three.js
@@ -32,4 +33,8 @@ Deploy from branch: main / root.
 
 ## Widgets section
 
-`tools/pages/widgets.py` builds the three phones as HTML; `home.js` moves them with one slider. The texts inside the phones are the app's own (`ios/MeditativeWidget/MeditativeData.swift` and the ARB files), and `assets/widgets/` holds the 3x frames from the app repository's `experiments/widget-prototipleri/kareler/`. Update both when the app's widgets change.
+`tools/pages/widgets.py` builds the three phones as HTML; `home.js` moves them with one slider. The texts inside the phones are the app's own (`ios/MeditativeWidget/MeditativeData.swift` and the ARB files), and `assets/widgets/` holds the 3x frames from the app repository: `ios/MeditativeWidget/Assets.xcassets` (tide, mark, dial) and `experiments/widget-prototipleri/kareler/` (the rest). Update both when the app's widgets change.
+
+## Mascot
+
+The mascot is the app's sleeper (`lib/ui/living_core/sway_sleeper.dart`). It replaced the compass in a glass ball, which must not come back. Its texts are in `tools/pages/mascot.py`, its movement in `home.js`. The pictures in `assets/sleeper/` are the app's own render script at twice the size: copy `tool/render/sleeper.py` from the app repository, set `OPEN_CELL = (1600, 1280)` and run it with `out pose 48 0 3 4 5 6 7` (asleep, sprout, awake, yawn, happy, bloom) and `out open_night 48 0` (night), then save as webp. `app/mark.webp` (header) and `app/sleeper.webp` (day phone) are smaller copies of asleep with the sprout.
