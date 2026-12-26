@@ -131,7 +131,7 @@ function reflect() {
 const CLIP = [new T.Plane(new T.Vector3(0, 1, 0), .03)], NOCLIP = [];
 
 // ---- the cast
-let M = {}, orb, needle, ringU, tiles = [], comp = [], house, lampMat, winMat, moon, beam = G(), beamU, lampGlow, orbGlow;
+let M = {}, orb, ringU, tiles = [], comp = [], house, lampMat, winMat, moon, beam = G(), beamU, lampGlow, orbGlow, body, face = {}, poke = false, poked = -9, pokeX = 0, hopAt = -9;
 const TILE = [[-1.95, -.2, 1.95, .52], [1.75, .3, 2.45, .56], [-1.25, .9, 2.85, .56], [2.25, -.3, 1.35, .52], [-.35, 1.2, 3.3, .54], [.85, 1, 2.95, .6], [2.9, 1.6, 3.2, .62], [3.2, 2, 2, .64], [-1.42, -1.6, .62, .37], [1.55, -1.5, .62, .4], [-2.35, 1.2, .95, .5], [-2.6, 2.4, 3.2, .6], [1.9, 3, 3.9, .6], [4.2, 3.4, 3.6, .62]];
 const TILE_P = [[-1.95, -.3, 1.75, .62], [1.85, -.5, 2.05, .58], [-2.65, .7, .95, .72], [2.6, .5, 1.15, .78], [-.95, .9, 2.75, .6], [.75, 1, 3, .66], [-3.7, 1.8, 2.25, .8], [3.75, 1.7, 2.55, .82], [-1.55, -1.5, .72, .46], [1.65, -1.4, .75, .5], [-4.9, 3.4, 1.2, .9], [5.1, 3.2, 1.35, .95], [-2.2, 2.6, 3.9, .8], [2.4, 2.8, 4, .8]];
 const ORDER = [8, 9, 2, 3, 0, 1, 10, 11, 4, 5, 6, 7, 12, 13];
@@ -143,19 +143,32 @@ function glass(tint, k, lift = 1) { const m = shell(0, k); m.onBeforeCompile = s
 
 const paper = m => { m.envMapIntensity = .4; m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <emissivemap_fragment>", "float fc=abs(dot(normalize(vViewPosition),normalize(vNormal)));totalEmissiveRadiance*=.16+.84*pow(fc,1.7);"); }; m.customProgramCacheKey = () => "paper"; };
 
-function cast(gltf) {
+// The jelly's skin, as in the app: dark at the foot, bright at the crown, lit from inside.
+function jelly(m, g) {
+  g.computeBoundingBox(); const b = g.boundingBox; m.color.set("#35d088"); m.roughness = .3; m.emissive.set("#ffffff"); m.emissiveIntensity = 1; m.envMapIntensity = .55; m.clearcoat = 1; m.clearcoatRoughness = .1;
+  m.onBeforeCompile = s => {
+    s.vertexShader = "varying float hz;\n" + s.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>\nhz=mix(-.36,1.32,(position.z-(${b.min.z.toFixed(6)}))/${(b.max.z - b.min.z).toFixed(6)});`);
+    s.fragmentShader = "varying float hz;\n" + s.fragmentShader.replace("#include <emissivemap_fragment>", `vec3 foot=vec3(FOOT),mid=vec3(MID),top=vec3(TOP);
+vec3 skin=hz<.55?mix(foot,mid,clamp((hz-.02)/.53,0.,1.)):mix(mid,top,clamp((hz-.55)/.85,0.,1.));float fr=1.-abs(dot(normalize(vViewPosition),normalize(vNormal)));
+diffuseColor.rgb=skin*.5;totalEmissiveRadiance=skin*(.62+.22*pow(fr,2.5));`.replace("FOOT", lin("#0b7a4b")).replace("MID", lin("#35d088")).replace("TOP", lin("#a8f7cb")));
+  };
+}
+const lin = c => { const k = new T.Color(c); return [k.r, k.g, k.b].map(v => v.toFixed(4)).join(","); };
+
+function cast(gltf, sleeper) {
   const get = n => { const o = gltf.scene.getObjectByName(n); o.removeFromParent(); return o; };
   gltf.scene.traverse(o => { if (o.isMesh) { const m = o.material; if (m.isMeshPhysicalMaterial) { m.transmission = 0; } M[m.name] = m; m.envMapIntensity = 1; } });
-  // compass
-  orb = add(get("orb")); needle = orb.getObjectByName("e.001") || orb.getObjectByName("e001");
-  orb.traverse(o => { if (!o.isMesh) return; const n = o.material.name; if (n === "glass") { o.material = glass("#0a6b48", 1.3, .55); o.renderOrder = 5; } if (n === "tr") o.visible = false; if (n === "body") { o.material.color.set("#03150e"); o.material.envMapIntensity = .35; o.material.roughness = .5; } if (n === "gl") o.material.emissiveIntensity = 1.5; });
-  add(new T.Mesh(new T.SphereGeometry(.985, 64, 32), new T.MeshBasicMaterial({ color: "#01100b", side: T.BackSide })), orb);
-  orbGlow = halo("#13c06a", 1.9, orb, [0, -.62, -.02], .5);
+  // the sleeper: Sway's jelly mascot, afloat in its own ring
+  orb = add(G()); body = add(sleeper.getObjectByName("sleeper"), orb);
+  ["body", "cheeks", "shut", "open", "glad", "smile", "grin", "yawn", "sprout", "bloom"].forEach(n => { face[n] = body.getObjectByName(n); });
+  for (const n of ["sprout", "bloom"]) { const o = face[n], v = face[n] = add(G(), body); v.position.z = 1.29; o.removeFromParent(); v.add(o); o.position.z -= 1.29; } // they turn at the stem's foot
+  body.traverse(o => { if (!o.isMesh) return; const m = o.material, n = m.name.split(".")[0]; m.envMapIntensity = n === "ink" ? .8 : .3; if (n === "skin") jelly(m, o.geometry); });
+  orbGlow = halo("#13c06a", 4.6, orb, [0, .5, .35], .3);
   ringU = { p: { value: 0 } };
   const ring = add(new T.Mesh(new T.PlaneGeometry(3.6, 3.6), new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: ringU, vertexShader: "varying vec2 q;void main(){q=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
     fragmentShader: `uniform float p;varying vec2 q;void main(){float r=length(q),w=fwidth(r),a=atan(q.x,q.y);if(a<0.)a+=6.28319;float e=p*6.28319,d=abs(r-1.26);
 float line=(1.-smoothstep(.007-w*.5,.007+w,d))*.32;vec2 c0=vec2(0.,1.26),c1=1.26*vec2(sin(e),cos(e));float seg=a<e?d:min(length(q-c0),length(q-c1));
-float arc=1.-smoothstep(.022-w*.5,.022+w,seg);float gl=exp(-seg*13.)*.34;vec3 c=vec3(.10,.42,.29)*line*(1.-arc)+vec3(.07,.92,.45)*(arc*1.35+gl);gl_FragColor=vec4(c,1.);` + OUT + "}" })), orb); ring.rotation.x = Math.PI / 2; ring.position.y = -.1; ring.renderOrder = 6;
+float arc=1.-smoothstep(.022-w*.5,.022+w,seg);float gl=exp(-seg*13.)*.34;vec3 c=vec3(.10,.42,.29)*line*(1.-arc)+vec3(.07,.92,.45)*(arc*1.35+gl);gl_FragColor=vec4(c,1.);` + OUT + "}" })), orb); ring.rotation.x = Math.PI / 2; ring.position.set(0, .35, .62); ring.scale.setScalar(1.3); ring.renderOrder = 2;
   // tiles
   const proto = [...Array(10)].map((_, i) => get("tile" + i));
   TILE.forEach((p, i) => {
@@ -220,9 +233,17 @@ function pose(f, g, hour, now_) {
 
   const t = f, k1 = now_, near = g < .4;
   orb.visible = near && t < .9; if (orb.visible) {
-    const oz = mix(1.02, .8, a) + .045 * Math.sin(k1 * .9) + .02 * Math.sin(k1 * 1.7); orb.position.set(0, 0, oz); orb.rotation.set(.04 * Math.sin(k1 * .7), .06 * Math.sin(k1 * .55 + 1) * (1 - .6 * a), 0);
-    const loose = 1 - ss(.12, .46, t); needle.rotation.set(0, loose * (.72 + .5 * Math.sin(k1 * 1.1) + .3 * Math.sin(k1 * 2.7) + .5 * Math.sin(t * 58)) + .02 * Math.sin(k1 * 1.3), 0);
-    ringU.p.value = Math.max(.045, mix(.05, 1, ss(.16, .72, t))); orbGlow.material.opacity = mix(.3, .6, a) + .04 * Math.sin(k1 * 1.6);
+    // asleep while the notifications sink; when the ring is full it wakes, blooms and hops
+    const done = t > .585; if (done && hopAt < 0) hopAt = k1; if (!done) hopAt = -9;
+    if (poke) { poked = k1; poke = false; }
+    const since = k1 - poked, wob = since < 3 ? Math.exp(-since * 2.4) * Math.sin(since * 15) : 0, h = k1 - hopAt, hop = done && h < 6 ? Math.abs(Math.sin(h * 4.2)) * Math.exp(-h * .8) : 0;
+    const breath = .022 * Math.sin(k1 * TAU / 4), sq = 1 + breath - .17 * wob + .10 * hop, bob = .035 * Math.sin(k1 * .9) + .018 * Math.sin(k1 * 1.7);
+    orb.position.set(0, 0, mix(.12, .04, a)); body.position.z = bob + .42 * hop; body.scale.set(1 / Math.sqrt(sq), 1 / Math.sqrt(sq), sq);
+    body.rotation.set(.03 * Math.sin(k1 * .7), .045 * Math.sin(k1 * .55 + 1) + .16 * wob * pokeX, .05 * Math.sin(k1 * .4));
+    const up = since < 2.4, glad = done || up && since > .5, show = { shut: !glad && !up, open: up && !glad, glad, smile: !glad && !up, yawn: up && !glad, grin: glad, sprout: !done, bloom: done };
+    for (const n in show) face[n].visible = show[n];
+    const gr = mix(.62, 1, ss(.16, .57, t)); for (const n of ["sprout", "bloom"]) { const o = face[n]; o.scale.setScalar(n === "bloom" ? 1 : gr); o.rotation.set(0, .07 * Math.sin(k1 * 1.3) - .5 * wob * (pokeX || 1), 0); }
+    ringU.p.value = Math.max(.045, mix(.05, 1, ss(.16, .58, t))); orbGlow.material.opacity = mix(.2, .34, a) + .03 * Math.sin(k1 * 1.6);
   }
   const P = port ? TILE_P : TILE;
   tiles.forEach(d => {
@@ -287,12 +308,18 @@ function pace(raw) {
 }
 export async function start() {
   const loader = new T.GLTFLoader(); loader.setMeshoptDecoder(T.MeshoptDecoder);
-  const [gltf, waves] = await Promise.all([loader.loadAsync(base + "sea/models.glb"), tex("sea/waves.webp")]);
+  const [gltf, sleeper, waves] = await Promise.all([loader.loadAsync(base + "sea/models.glb?v=8"), loader.loadAsync(base + "sea/sleeper.glb"), tex("sea/waves.webp")]);
   waves.wrapS = waves.wrapT = T.RepeatWrapping; waves.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); waves.generateMipmaps = true; waves.minFilter = T.LinearMipmapLinearFilter; seaU.waves.value = waves;
-  scene.environment = studio(); cast(gltf); measure(); size(true);
-  comp.forEach(d => { d.o.visible = true; }); if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
+  scene.environment = studio(); cast(gltf, sleeper.scene); measure(); size(true);
+  comp.forEach(d => { d.o.visible = true; }); for (const n in face) face[n].visible = true; if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
   new ResizeObserver(measure).observe(document.body); addEventListener("resize", measure);
   if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", e => { tx = e.clientX / innerWidth * 2 - 1; ty = 1 - e.clientY / innerHeight * 2; }, { passive: true });
+  // a tap on the sleeper: it wobbles, wakes for a moment and goes back to sleep
+  addEventListener("pointerdown", e => {
+    if (box !== home || !orb.visible) return; const r = canvas.getBoundingClientRect(), v = new T.Vector3(), at = z => { v.set(0, z, 0).project(camera); return [(v.x + 1) / 2 * r.width + r.left, (1 - v.y) / 2 * r.height + r.top]; };
+    const c = at(.65), top = at(1.4), k = Math.hypot(top[0] - c[0], top[1] - c[1]) * 1.5; if (Math.hypot(e.clientX - c[0], e.clientY - c[1]) > k) return;
+    poke = true; pokeX = clamp((c[0] - e.clientX) / k, -1, 1);
+  }, { passive: true });
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); seen = false; root.classList.remove("live3d"); root.classList.add("flat"); });
   const inView = new Set(), io = new IntersectionObserver(es => { es.forEach(e => inView[e.isIntersecting ? "add" : "delete"](e.target)); seen = inView.size > 0; if (seen && !raf) { last = performance.now(); skip = 8; raf = requestAnimationFrame(draw); } });
   [home, lit, end].forEach(e => e && io.observe(e));

@@ -45,7 +45,7 @@
   // ---- widgets: one block and one night, moved by the same slider. It plays once when it comes into view.
   (function () {
     var sec = $("#widgets"), input = $("#wtime"), w = cfg.wid, all = function (s) { return $$(s, sec); }, one = function (s) { return $(s, sec); };
-    var tide = all(".w-tide > img"), lit = all(".lit"), clocks = all("[data-wclock]"), lefts = all("[data-left]"), today = all(".wl")[4], dial = one("[data-dial]"), marks = $$(":scope > path", dial), needle = $("g", dial), night = one(".w-night"), touched = false;
+    var tide = all(".w-tide > img"), lit = all(".lit"), clocks = all("[data-wclock]"), lefts = all("[data-left]"), today = all(".wl")[4], dial = one("[data-dial]"), marks = $$(":scope > path", dial), night = one(".w-night"), touched = false;
     var pad = function (n) { return ("0" + n).slice(-2); }, clock = function (m) { m = Math.floor(m + .001) % 1440; return Math.floor(m / 60) + ":" + pad(m % 60); }, put = function (el, t) { if (el.textContent !== t) el.textContent = t; };
     var hm = function (m) { return (m < 60 ? w.m : w.hm.replace("{}", Math.floor(m / 60))).replace("{}", m % 60); }, units = function (t) { return t.replace(/[^\d]+/g, "<small>$&</small>"); };
     function show(p) {
@@ -54,7 +54,7 @@
       tide.forEach(function (e, i) { e.classList.toggle("on", i <= k); }); lit.forEach(function (e) { e.classList.toggle("on", fin); });
       clocks.forEach(function (e) { put(e, now); }); lefts.forEach(function (e) { put(e, fin ? "✓" : left); }); input.setAttribute("aria-valuetext", now);
       put(one("[data-title]"), fin ? w.done : w.task); one("[data-big]").innerHTML = fin ? units(hm(25)) : left; one("[data-week]").innerHTML = units(hm(fin ? 425 : 400)); today.style.setProperty("--w", ((34 + 34 * (fin ? 1 : 95 / 120)) / 3.93).toFixed(2) + "cqw");
-      marks.forEach(function (e, i) { e.setAttribute("opacity", i / 24 < p ? 1 : .3); }); needle.setAttribute("transform", "rotate(" + (p * 360).toFixed(1) + " 36 36)");
+      marks.forEach(function (e, i) { e.setAttribute("opacity", i / 24 < p ? 1 : .3); });
       put(one("[data-nclock]"), clock(1410 + min)); put(one("[data-nday]"), w.d[min < 30 ? 0 : 1]); put(one("[data-nleft]"), hm(450 - min)); night.style.setProperty("--dawn", clamp((p - .72) / .28).toFixed(3));
     }
     input.addEventListener("input", function () { touched = true; show(input.value / 1000); });
@@ -68,9 +68,55 @@
     });
   })();
 
+  // ---- the mascot: a jelly on springs, as in the app. Touch squashes it, a pull stretches it, a stroke brings hearts.
+  (function () {
+    var sec = $("#pet"), stage = $("#petStage"), body = $(".pet-body", sec), air = $(".pet-air", sec), shade = $(".pet-shade", sec), pics = $$(":scope > img", body), leaf = $(".pet-leaf", body), tops = $$("img", leaf), btns = $$(".pet-moods button", sec), says = $$(".pet-say p", sec);
+    var mood = "asleep", face = "", until = 0, now = 0, lastAir = 0, hop = -9, held = null, rub = 0, rubX = 0;
+    var FACE = { asleep: "asleep", awake: "awake", breathe: "awake", bloom: "happy", night: "night" };
+    var S = { v: 0, x: 0, to: 0, hz: 2.5, d: .12 }, L = { v: 0, x: 0, to: 0, hz: 1.9, d: .1 }, F = { v: 0, x: 0, to: 0, hz: 1.4, d: .13 };
+    function spring(s, dt) { var w = s.hz * TAU, n = Math.ceil(dt / .004), h = dt / n; while (n--) { s.v += (w * w * (s.to - s.x) - 2 * s.d * w * s.v) * h; s.x += s.v * h; } }
+    function wear(n) { if (n === face) return; face = n; pics.forEach(function (e) { e.classList.toggle("on", e.getAttribute("data-p") === n); }); }
+    function bit(kind, x, y, s) { // a heart, a z or a bubble that floats up and is gone
+      if (still || air.childElementCount > 14) return; var e = document.createElement("i"); e.className = kind; e.style.cssText = "left:" + x + "%;top:" + y + "%;--s:" + s + ";--w:" + ((Math.random() - .5) * 40).toFixed(0) + "px";
+      e.addEventListener("animationend", function () { e.remove(); }); air.appendChild(e);
+    }
+    function react(n, sec_) { wear(n); until = now + sec_; }
+    btns.forEach(function (b, i) { b.addEventListener("click", function () {
+      mood = b.getAttribute("data-m"); sec.setAttribute("data-mood", mood); until = 0; wear(FACE[mood]);
+      btns.forEach(function (e) { e.setAttribute("aria-pressed", e === b); }); says.forEach(function (e, j) { e.classList.toggle("on", j === i); });
+      tops.forEach(function (e, j) { e.classList.toggle("on", mood !== "night" && j === (mood === "bloom" ? 1 : 0)); }); S.v -= 1.5; F.v += 3; if (mood === "bloom") hop = now;
+    }); });
+    var at = function (e) { var r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5]; };
+    stage.addEventListener("pointerdown", function (e) { held = { p: at(e), far: 0 }; if (e.pointerType === "mouse") { e.preventDefault(); stage.setPointerCapture(e.pointerId); } S.to = -.1; });
+    stage.addEventListener("pointermove", function (e) {
+      var p = at(e);
+      if (held) { var dx = p[0] - held.p[0], dy = p[1] - held.p[1]; held.far = Math.max(held.far, Math.hypot(dx, dy)); L.to = clamp(dx, -.45, .45) * .95; S.to = clamp(-dy * .9 - .06, -.34, .42); return; }
+      rub += Math.abs(p[0] - rubX); rubX = p[0]; if (rub > 1.1) { rub = 0; heart(p); }
+    });
+    function heart(p) { bit("heart", 50 + p[0] * 60, 34, (.8 + Math.random() * .5).toFixed(2)); if (mood !== "night" && mood !== "bloom") react(mood === "asleep" ? "asleep" : "happy", 1.4); }
+    function let_go(e) {
+      if (!held) return; var tap = held.far < .03, p = held.p; held = null; S.to = L.to = 0;
+      if (e.type !== "pointerup") return;
+      if (tap) { S.v -= 5.2; L.v -= p[0] * 5; F.v -= (p[0] < 0 ? -1 : 1) * 4; if (mood === "asleep") react("yawn", 1.3); else if (mood === "awake" || mood === "breathe") react("happy", 1.3); else if (mood === "bloom") { hop = now; heart(p); } }
+      else if (mood === "asleep") react("awake", 1.1);
+    }
+    ["pointerup", "pointercancel"].forEach(function (n) { stage.addEventListener(n, let_go); });
+    wear("asleep");
+    function pose(t) {
+      var slow = mood === "breathe", b = slow ? .075 * Math.sin(t * TAU / 8) : .017 * Math.sin(t * TAU / 4), h = t - hop, up = h < 3 ? Math.abs(Math.sin(h * 4.6)) * Math.exp(-h * 1.3) : 0;
+      var y = clamp(1 + b + S.x, .5, 1.6), x = 1 / Math.sqrt(y);
+      body.style.transform = "translate3d(0," + (-up * 20).toFixed(2) + "%,0) skewX(" + (-L.x * 34).toFixed(2) + "deg) scale(" + x.toFixed(4) + "," + y.toFixed(4) + ")"; shade.style.transform = "scale(" + (x * (1 - up * .3)).toFixed(3) + ")"; shade.style.opacity = 1 - up * .5;
+    }
+    if (still) return;
+    live(stage, function (t) {
+      var dt = Math.min(.05, t - now); now = t; spring(S, dt); spring(L, dt); F.to = L.x * 1.2 + .035 * Math.sin(t * 1.3); spring(F, dt); leaf.style.transform = "rotate(" + (F.x * 40).toFixed(2) + "deg)"; if (until && t > until && !held) { until = 0; wear(FACE[mood]); S.v -= .8; } pose(t);
+      if (t - lastAir > (mood === "breathe" ? .5 : 1.7)) { lastAir = t; if ((mood === "asleep" || mood === "night") && face !== "yawn") bit("z", 80, 30, .8 + Math.random() * .5); if (mood === "breathe" && Math.cos(t * TAU / 8) < -.2) bit("bub", 57 + Math.random() * 6, 62, (.6 + Math.random() * .7).toFixed(2)); }
+    });
+  })();
+
   // ---- entrances
   (function () {
-    var groups = [".show h2", ".modes h2,.mode-row article", ".twin-copy>*", ".guess-copy>*,.gcard", ".letter-copy>*", ".duo h2,.duo-top p,.duo article", ".wid-top>*,.wrow figcaption", ".year-copy>*", ".priv h2,.priv article", ".price>div", ".faq h2,details"];
+    var groups = [".show h2", ".modes h2,.mode-row article", ".twin-copy>*", ".guess-copy>*,.gcard", ".letter-copy>*", ".duo h2,.duo-top p,.duo article", ".pet-top>*", ".wid-top>*,.wrow figcaption", ".year-copy>*", ".priv h2,.priv article", ".price>div", ".faq h2,details"];
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -9% 0px" });
     groups.forEach(function (g) { $$(g).forEach(function (el, i) { el.classList.add("rise"); el.style.setProperty("--i", Math.min(i, 5)); io.observe(el); }); });
     var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("seen"); }); }, { threshold: .35 });

@@ -20,7 +20,6 @@ for i,(ro,ms,p,*_) in enumerate(TILES):
     for c in ro.children:
         if c.type=='MESH': c.name=f'badge{k}'
 for n,c in zip(['lantern','crescent','drop','buoy','jelly','planet'],COMP): name(c[0],n)
-name(ORB,'orb')
 lh=empty((0,0,0))
 for o in list(bpy.context.scene.objects):
     if o.type!='MESH' or not o.data.materials or o in keep: continue
@@ -37,7 +36,7 @@ for o in keep:
 for o in keep:
     if o in drop: continue
     o.hide_set(False); o.select_set(True)
-bpy.context.view_layer.objects.active=ORB
+bpy.context.view_layer.objects.active=keep[0]
 bpy.ops.object.convert(target='MESH')
 # join by material inside each root
 for r in [o for o in bpy.data.objects if o.type=='EMPTY' and o.select_get()]:

@@ -1,7 +1,7 @@
 """Writes the home page in every language, the /en/ redirect and sitemap.xml: python3 tools/pages/build.py"""
 import json,os,html
 from copy_main import C
-import widgets
+import widgets, mascot
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))+"/"   # the repository
 AP='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>'
 URL='https://apps.apple.com/app/id6758890250'
@@ -23,12 +23,11 @@ def page(k):
     glyph={'chat':'<path d="M5 6.5A2.5 2.5 0 0 1 7.500 4h9A2.500 2.500 0 0 1 19 6.500v6a2.500 2.500 0 0 1-2.500 2.500H11l-4 4v-4a2 2 0 0 1-2-2z"/>','play':'<path d="M8 5.500v13l11-6.500z"/>','heart':'<path d="M12 19.500S4.500 15 4.500 9.500a4 4 0 0 1 7.500-2 4 4 0 0 1 7.500 2C19.500 15 12 19.500 12 19.500z"/>','bolt':'<path d="M13 3 5.500 13.500H11L10 21l8-11h-5.500z"/>'}
     app=lambda n,col:f'<i class="app" style="--c:{col}"><svg viewBox="0 0 24 24">{glyph[n]}</svg></i>'
     apps=app('heart','#e0285a')+app('play','#e23a24')+app('chat','#1fa968')
-    comp=f'<img src="{a}core.webp" width="640" height="640" alt="">'
     ap=f'{a}app/{sc}-'
     shot=lambda n,x='':f'<img class="shot" src="{ap}{n}.webp" srcset="{ap}{n}.webp 800w, {ap}{n}-2x.webp 1200w" sizes="min(33svh,460px)" width="800" height="1738" alt="" loading="lazy" decoding="async"{x}>'
     screens=[
      f'<div class="scr s-wake">{shot("wake")}<div class="note"><img src="{a}app-icon.png" width="96" height="96" alt=""><div><b>Sway</b><small>{p["now"]}</small><p>{p["wakeb"]}</p></div></div></div>',
-     f'<div class="scr s-focus"><div class="tide"><img src="{a}app/water.webp" width="1200" height="2463" alt="" loading="lazy" decoding="async"></div><div class="orb"><img src="{a}app/core.webp" width="360" height="360" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle class="arc" cx="100" cy="100" r="92" pathLength="100"/></svg></div><div class="t" data-timer>50:00</div><p>{p["focus"]}</p><span class="grip">{p["ctl"]}</span></div>',
+     f'<div class="scr s-focus"><div class="tide"><img src="{a}app/water.webp" width="1200" height="2463" alt="" loading="lazy" decoding="async"></div><div class="orb"><img src="{a}app/sleeper.webp" width="480" height="430" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle class="arc" cx="100" cy="100" r="92" pathLength="100"/></svg></div><div class="t" data-timer>50:00</div><p>{p["focus"]}</p><span class="grip">{p["ctl"]}</span></div>',
      f'<div class="scr">{shot("open")}</div>',
      f'<div class="scr">{shot("shield")}</div>',
      f'<div class="scr s-sleep">{"".join(shot(f"sleep{i}") for i in range(4))}</div>',
@@ -52,17 +51,17 @@ def page(k):
   <link rel="preload" href="{a}fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{a}sea/poster-land-1920.webp" imagesrcset="{a}sea/poster-land-1920.webp 1920w, {a}sea/poster-land.webp 3840w" imagesizes="max(100vw,178svh)" as="image" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
   <link rel="preload" href="{a}sea/poster-port-1080.webp" imagesrcset="{a}sea/poster-port-1080.webp 1080w, {a}sea/poster-port.webp 2160w" imagesizes="max(100vw,57svh)" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="stylesheet" href="{b}home.css?v=7">
+  <link rel="stylesheet" href="{b}home.css?v=8">
   <meta property="og:title" content="{c['title']}">
   <meta property="og:description" content="{c['ogdesc']}">
-  <meta property="og:image" content="https://swayfocus.com/assets/og-image-2.jpg">
+  <meta property="og:image" content="https://swayfocus.com/assets/og-image-3.jpg">
   <meta property="og:url" content="{can}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="{OG[k]}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{c['title']}">
   <meta name="twitter:description" content="{c['ogdesc']}">
-  <meta name="twitter:image" content="https://swayfocus.com/assets/og-image-2.jpg">
+  <meta name="twitter:image" content="https://swayfocus.com/assets/og-image-3.jpg">
   <script type="application/ld+json">{ld}</script>
   <script>(function(d){{d.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("still")}})(document.documentElement)</script>{GO if k=='en' else ''}
 </head>
@@ -70,7 +69,7 @@ def page(k):
   <a class="skip" href="#main">{c['skip']}</a>
 
   <header class="nav" id="nav">
-    <a class="logo" href="{c['home']}" aria-label="Sway"><img src="{a}app-icon.png" alt="" width="36" height="36"><span>Sway</span></a>
+    <a class="logo pet-mark" href="{c['home']}" aria-label="Sway"><img src="{a}app/mark.webp" alt="" width="144" height="129"><span>Sway</span></a>
     <nav aria-label="{c['navl']}">
       <a href="#dia">{c['n1']}</a><a href="#gemeo">{c['n2']}</a><a href="#mar">{c['n3']}</a><a href="#noite">{c['n4']}</a><a href="#preco">{c['n5']}</a>
     </nav>
@@ -122,7 +121,7 @@ def page(k):
       <div class="fan" id="fan" tabindex="0" role="group" aria-labelledby="showh">{''.join(f'<figure class="p{i}" style="--d:{i-2}"><img src="{ap}ph-{n}.webp" width="1216" height="2400" loading="lazy" decoding="async" alt="{c["show"][n][2]}"><figcaption><h3>{c["show"][n][0]}</h3><p>{c["show"][n][1]}</p></figcaption></figure>' for i,n in enumerate(['stats','routines','home','twin','profile']))}</div>
     </section>
 
-    <section class="modes" aria-labelledby="modesh">
+    {mascot.section(k,a)}<section class="modes" aria-labelledby="modesh">
       <h2 id="modesh">{c['modesh']}</h2>
       <div class="mode-row">{''.join(f'<article style="--n:{i+1}"><div class="lock" aria-hidden="true"><i></i><i></i><i></i></div><h3>{h}</h3><p>{x}</p></article>' for i,(h,x) in enumerate(c['modes']))}</div>
     </section>
@@ -209,13 +208,13 @@ def page(k):
     </section>
   </main>
 
-  <footer><a class="logo" href="{c['home']}" aria-label="Sway"><img src="{a}app-icon.png" alt="" width="36" height="36" loading="lazy"><span>Sway</span></a>
+  <footer><a class="logo pet-mark" href="{c['home']}" aria-label="Sway"><img src="{a}app/mark.webp" alt="" width="144" height="129" loading="lazy"><span>Sway</span></a>
     <nav><a href="{b}privacy.html">{c['f1']}</a><a href="{b}support.html">{c['f2']}</a><a href="{b}terms.html">{c['f3']}</a><a href="mailto:hello@swayfocus.com">{c['f4']}</a></nav><small>© 2026 Sway</small></footer>
 
   <script type="application/json" id="cfg">{cfg}</script>
-  <script src="{b}film.js?v=7" defer></script>
-  <script src="{b}home.js?v=7" defer></script>
-  <script src="{b}dust.js?v=7" defer></script>
+  <script src="{b}film.js?v=8" defer></script>
+  <script src="{b}home.js?v=8" defer></script>
+  <script src="{b}dust.js?v=8" defer></script>
 </body>
 </html>
 '''
