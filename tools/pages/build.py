@@ -26,7 +26,7 @@ def page(k):
     ap=f'{a}app/{sc}-'
     shot=lambda n,x='':f'<img class="shot" src="{ap}{n}.webp" srcset="{ap}{n}.webp 800w, {ap}{n}-2x.webp 1200w" sizes="min(33svh,460px)" width="800" height="1738" alt="" loading="lazy" decoding="async"{x}>'
     screens=[
-     f'<div class="scr s-wake">{shot("wake")}<div class="note"><img src="{a}app-icon.png" width="96" height="96" alt=""><div><b>Sway</b><small>{p["now"]}</small><p>{p["wakeb"]}</p></div></div></div>',
+     f'<div class="scr s-wake">{shot("wake")}<div class="note"><img src="{a}app-icon.png?v=2" width="96" height="96" alt=""><div><b>Sway</b><small>{p["now"]}</small><p>{p["wakeb"]}</p></div></div></div>',
      f'<div class="scr s-focus"><div class="tide"><img src="{a}app/water.webp" width="1200" height="2463" alt="" loading="lazy" decoding="async"></div><div class="orb"><img src="{a}app/sleeper.webp" width="480" height="430" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle class="arc" cx="100" cy="100" r="92" pathLength="100"/></svg></div><div class="t" data-timer>50:00</div><p>{p["focus"]}</p><span class="grip">{p["ctl"]}</span></div>',
      f'<div class="scr">{shot("open")}</div>',
      f'<div class="scr">{shot("shield")}</div>',
@@ -45,23 +45,23 @@ def page(k):
   <meta name="theme-color" content="#03110f">
   <meta name="robots" content="index, follow">
   <meta name="apple-itunes-app" content="app-id=6758890250">
-  <link rel="icon" type="image/png" href="{a}favicon.png">
-  <link rel="apple-touch-icon" href="{a}app-icon.png">
+  <link rel="icon" type="image/png" href="{a}favicon.png?v=2">
+  <link rel="apple-touch-icon" href="{a}app-icon.png?v=2">
   <link rel="canonical" href="{can}">{ALT}
   <link rel="preload" href="{a}fonts/InterDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{a}sea/poster-land-1920.webp" imagesrcset="{a}sea/poster-land-1920.webp 1920w, {a}sea/poster-land.webp 3840w" imagesizes="max(100vw,178svh)" as="image" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
   <link rel="preload" href="{a}sea/poster-port-1080.webp" imagesrcset="{a}sea/poster-port-1080.webp 1080w, {a}sea/poster-port.webp 2160w" imagesizes="max(100vw,57svh)" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="stylesheet" href="{b}home.css?v=8">
+  <link rel="stylesheet" href="{b}home.css?v=9">
   <meta property="og:title" content="{c['title']}">
   <meta property="og:description" content="{c['ogdesc']}">
-  <meta property="og:image" content="https://swayfocus.com/assets/og-image-3.jpg">
+  <meta property="og:image" content="https://swayfocus.com/assets/og-image-3.jpg?v=2">
   <meta property="og:url" content="{can}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="{OG[k]}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{c['title']}">
   <meta name="twitter:description" content="{c['ogdesc']}">
-  <meta name="twitter:image" content="https://swayfocus.com/assets/og-image-3.jpg">
+  <meta name="twitter:image" content="https://swayfocus.com/assets/og-image-3.jpg?v=2">
   <script type="application/ld+json">{ld}</script>
   <script>(function(d){{d.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("still")}})(document.documentElement)</script>{GO if k=='en' else ''}
 </head>
@@ -69,7 +69,7 @@ def page(k):
   <a class="skip" href="#main">{c['skip']}</a>
 
   <header class="nav" id="nav">
-    <a class="logo pet-mark" href="{c['home']}" aria-label="Sway"><img src="{a}app/mark.webp" alt="" width="144" height="129"><span>Sway</span></a>
+    <a class="logo" href="{c['home']}" aria-label="Sway"><img src="{a}app/mark.webp?v=2" alt="" width="360" height="286"><span>Sway</span></a>
     <nav aria-label="{c['navl']}">
       <a href="#dia">{c['n1']}</a><a href="#gemeo">{c['n2']}</a><a href="#mar">{c['n3']}</a><a href="#noite">{c['n4']}</a><a href="#preco">{c['n5']}</a>
     </nav>
@@ -208,7 +208,7 @@ def page(k):
     </section>
   </main>
 
-  <footer><a class="logo pet-mark" href="{c['home']}" aria-label="Sway"><img src="{a}app/mark.webp" alt="" width="144" height="129" loading="lazy"><span>Sway</span></a>
+  <footer><a class="logo" href="{c['home']}" aria-label="Sway"><img src="{a}app/mark.webp?v=2" alt="" width="360" height="286" loading="lazy"><span>Sway</span></a>
     <nav><a href="{b}privacy.html">{c['f1']}</a><a href="{b}support.html">{c['f2']}</a><a href="{b}terms.html">{c['f3']}</a><a href="mailto:hello@swayfocus.com">{c['f4']}</a></nav><small>© 2026 Sway</small></footer>
 
   <script type="application/json" id="cfg">{cfg}</script>
